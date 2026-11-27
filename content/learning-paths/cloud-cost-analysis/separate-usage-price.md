@@ -2,6 +2,19 @@
 title: "Separate volume from unit price"
 summary: "Decompose a bill movement into the quantity consumed and the rate paid."
 order: 2
+visual:
+  title: Two effects explain the 70-unit increase
+  layout: join
+  steps:
+  - label: Volume +100
+    icon: chart
+    note: The extra 50 units, valued at the original price of 2, add 100 to the bill.
+  - label: Rate −30
+    icon: chart
+    note: The price fell by 0.2 on each of the current 150 units. That offsets 30.
+  - label: Net +70
+    icon: check
+    note: Adding the two effects gives +70, matching the move from 200 to 270.
 ---
 
 ## Start with two values

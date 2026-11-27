@@ -1,0 +1,25 @@
+.study-cover, .study .teaching-svg { display:block; width:100%; height:auto; aspect-ratio:600/275; object-fit:contain; background:#202a28; border-radius:5px; }
+.walkthrough { margin:1.5rem 0 2rem; padding:clamp(.85rem,2.1vw,1.55rem); border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+.walkthrough h2 { margin:0 0 1rem; font-size:clamp(1.4rem,2.4vw,2rem); line-height:1.14; letter-spacing:-.045em; }
+.walkthrough .teaching-svg { display:block; width:100%; max-height:20rem; background:#202a28; border-radius:5px; }
+.walk-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin:1rem 0 .75rem; }
+.walk-controls button { color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:4px; min-height:38px; padding:.35rem .7rem; font-weight:600; cursor:pointer; }
+.walk-controls button:disabled { opacity:.45; cursor:default; }
+.walk-controls [data-play] { background:var(--ink); color:var(--paper); }
+.walk-controls span { font:.8rem var(--mono); color:var(--quiet); margin-left:auto; }
+.walk-notes { padding-left:1.4rem; }
+.walk-notes li { padding:.2rem 0; }
+.walk-controls:not([hidden]) + .walk-notes { list-style:none; padding:0; margin:0; }
+.walk-notes strong, .walk-notes span { display:block; }
+.walk-notes span { color:var(--quiet); max-width:65ch; }
+.teaching-svg .current .node-face { stroke:#ffb183; stroke-width:3; fill:#454339; }
+.teaching-svg g.current[data-edge-to] path:first-child { stroke:#ffd6af; stroke-width:3; }
+@media(prefers-reduced-motion:no-preference) {
+  .teaching-svg .node-face { transition:fill .3s,stroke .3s; }
+  .teaching-svg g.current[data-edge-to] path:first-child { animation:trace-edge .75s ease-out; }
+  @keyframes trace-edge { from {stroke-dasharray:4 6;stroke-dashoffset:35} to {stroke-dasharray:4 0;stroke-dashoffset:0} }
+}
+@media(max-width:500px) { .walk-controls span { margin-left:0; } }
+
+.walk-scroll { overflow-x:auto; border-radius:5px; background:#202a28; }
+.walk-scroll .teaching-svg { min-width:var(--diagram-min); }

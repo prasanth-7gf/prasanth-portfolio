@@ -2,6 +2,19 @@
 title: "Read a plan before approving it"
 summary: "Separate additions, in-place updates and replacements in a proposed change."
 order: 1
+visual:
+  title: Reading a replacement in a plan
+  layout: flow
+  steps:
+  - label: Find address
+    icon: search
+    note: Locate the resource address marked for replacement in the plan.
+  - label: Count actions
+    icon: chart
+    note: One replacement accounts for both one new resource and one destroyed resource in the totals.
+  - label: Check order
+    icon: clock
+    note: Read the individual action order and identify dependants before approving the change.
 ---
 
 ## Read the action first

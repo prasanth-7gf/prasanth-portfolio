@@ -11,6 +11,7 @@
     } catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
   </script>
   <link rel="stylesheet" href="{{ link('assets/theme.css') }}"><link rel="stylesheet" href="{{ link('assets/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ link('assets/walkthrough.css') }}">
   <script defer src="{{ link('assets/site.js') }}"></script>
   {% block scripts %}{% endblock %}
 </head>

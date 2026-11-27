@@ -3,8 +3,24 @@ title: "When a service needs another replica"
 summary: "Making CPU requests and a staging autoscaling target describe the same workload."
 category: "Platform delivery"
 tags: ["Kubernetes","HPA","CPU requests"]
-art: "operations"
 order: 4
+visual:
+  title: How the autoscaler reads CPU
+  layout: flow
+  steps:
+  - label: CPU sample
+    icon: gauge
+    note: Average observed usage is 140 millicores per pod in this example.
+  - label: CPU request
+    icon: box
+    note: Each pod requests 200 millicores. Dividing 140 by 200 gives 70% utilization.
+  - label: HPA target
+    icon: target
+    note: The example is at the 70% target. HPA compares the observed value with the target before deciding
+      whether to change replicas.
+cover:
+  file: staging-autoscaling.svg
+  alt: A CPU utilization gauge shows 140 millicores used against 200 requested, or 70 percent.
 ---
 
 ## The staging change

@@ -2,6 +2,19 @@
 title: "Interpret a CPU scaling signal"
 summary: "Calculate utilization using the pod request and explain what the number means."
 order: 3
+visual:
+  title: The same CPU usage can produce two percentages
+  layout: fork
+  steps:
+  - label: 140m average
+    icon: gauge
+    note: Two pods use 120m and 160m. Their average CPU usage is 140m.
+  - label: 200m request
+    icon: box
+    note: 140 divided by 200 equals 0.70, or 70% utilization.
+  - label: 400m request
+    icon: box
+    note: 140 divided by 400 equals 0.35, or 35% utilization. Only the baseline changed.
 ---
 
 ## Use the request as the baseline

@@ -2,6 +2,20 @@
 title: "Read a rollout"
 summary: "Tell the difference between a running container and a ready replica."
 order: 1
+visual:
+  title: Running pods and ready replicas answer different questions
+  layout: flow
+  steps:
+  - label: Deployment
+    icon: document
+    note: The desired state calls for three replicas using the new pod template.
+  - label: Updated pods
+    icon: box
+    note: Three updated pods show that the controller created workloads from that template.
+  - label: Ready pods
+    icon: check
+    note: Only two are ready in the exercise. Inspect the remaining pod's probe and events before calling
+      the rollout complete.
 ---
 
 ## Follow the controller

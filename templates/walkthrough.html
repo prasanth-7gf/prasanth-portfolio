@@ -1,0 +1,15 @@
+{% macro walkthrough(v) %}
+{% if v %}
+<figure class="walkthrough" data-walkthrough>
+  <figcaption><h2>{{ v.title }}</h2></figcaption>
+  <div class="walk-scroll" tabindex="0" role="region" aria-label="{{ v.title }}">{{ v.svg }}</div>
+  <div class="walk-controls" hidden>
+    <button type="button" data-play>Play walkthrough</button>
+    <button type="button" data-prev aria-label="Previous diagram step">Previous</button>
+    <button type="button" data-next aria-label="Next diagram step">Next</button>
+    <span data-position aria-live="off"></span>
+  </div>
+  <ol class="walk-notes">{% for step in v.steps %}<li><strong>{{ step.label }}</strong><span>{{ step.note }}</span></li>{% endfor %}</ol>
+</figure>
+{% endif %}
+{% endmacro %}

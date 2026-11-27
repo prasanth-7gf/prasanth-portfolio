@@ -84,58 +84,10 @@ function renderTerrain() {
   }
 }
 
-function renderArt(canvas) {
-  const {ctx,w,h}=drawing(canvas);
-  if (!ctx || !w || !h) return;
-  const kind=canvas.dataset.art;
-  const palettes={platform:['#47624e','#adc6a6','#81a081','#58765b'],delivery:['#555675','#c1bfda','#a19fc0','#737494'],operations:['#8c5845','#e6b394','#ce9173','#b0765f']};
-  const [outline,top,left,right]=palettes[kind];
-  const scale=Math.min(w/350,h/150);
-  ctx.translate(w/2,h*.52);ctx.scale(scale,scale);
-  const iso=(x,y,z=0)=>[(x-y)*.93,(x+y)*.38-z];
-  const gridLine=(a,b)=>path(ctx,[iso(...a),iso(...b)],outline+'25',null,.7);
-  for(let i=-176;i<=176;i+=22) {
-    gridLine([i,-176,-27],[i,176,-27]);gridLine([-176,i,-27],[176,i,-27]);
-  }
-  function box(x,y,z,a,b,depth) {
-    const p=iso(x,y,z),q=iso(x+a,y,z),r=iso(x+a,y+b,z),s=iso(x,y+b,z);
-    const lower=([u,v])=>[u,v+depth];
-    path(ctx,[s,r,lower(r),lower(s)],outline,left);
-    path(ctx,[q,r,lower(r),lower(q)],outline,right);
-    path(ctx,[p,q,r,s],outline,top);
-  }
-  if(kind==='platform') {
-    for(const z of [-19,-1,18]) box(-48,-48,z,96,96,5);
-    for(let n=-38;n<42;n+=10) {
-      path(ctx,[iso(n,-38,18),iso(n,38,18)],outline+'55',null,.7);
-      path(ctx,[iso(-38,n,18),iso(38,n,18)],outline+'55',null,.7);
-    }
-    for(const [x,y] of [[-26,-25],[5,-25],[-26,7],[5,7]]) box(x,y,28,18,18,10);
-  } else if(kind==='delivery') {
-    for(const y of [-8,0,8]) {
-      path(ctx,[[-137,y],[-103,y],[-83,y-14],[-53,y-14],[-30,y],[32,y],[54,y+15],[86,y+15],[106,y],[139,y]],outline,null,1.1);
-    }
-    for(const [x,y] of [[-76,-13],[0,0],[76,14]]) {
-      ctx.save();ctx.translate(x,y);
-      box(-17,-17,5,34,34,9);box(-11,-11,14,22,22,8);
-      path(ctx,[iso(-5,0,14),iso(0,5,14),iso(6,-5,14)],outline,null,1.5);
-      ctx.restore();
-    }
-  } else {
-    for(let row=0;row<2;row++) for(let col=0;col<4;col++) {
-      const x=col*29-54,y=row*29-22,levels=[1,2,3,5][col]-row;
-      box(x,y,-12,22,22,4);
-      for(let level=0;level<levels;level++) box(x,y,-5+level*9,22,22,6);
-    }
-  }
-}
-const panels=document.querySelectorAll('canvas');
-const repaint=canvas=>canvas===terrain ? renderTerrain() : renderArt(canvas);
-panels.forEach(repaint);
+renderTerrain();
 if ('ResizeObserver' in window) {
-  const observer=new ResizeObserver(entries=>entries.forEach(entry=>repaint(entry.target)));
-  panels.forEach(canvas=>observer.observe(canvas));
-} else window.addEventListener('resize',()=>panels.forEach(repaint));
+  new ResizeObserver(renderTerrain).observe(terrain);
+} else window.addEventListener('resize',renderTerrain);
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
   projection=button.dataset.view;
   document.querySelectorAll('[data-view]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));

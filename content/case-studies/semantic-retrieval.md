@@ -3,8 +3,25 @@ title: "Connecting a language model to stored documents"
 summary: "Building the retrieval and tool-integration pieces of an AI-assisted workflow."
 category: "Application platforms"
 tags: ["Python","Amazon Bedrock","PGVector","LangChain"]
-art: "platform"
 order: 5
+visual:
+  title: Follow a question to its source passage
+  layout: flow
+  steps:
+  - label: Question
+    icon: search
+    note: Represent the question as an embedding so it can be compared with stored document embeddings.
+  - label: Passage search
+    icon: database
+    note: PGVector returns candidate passages that are close to the query in the embedding space. Inspect
+      what was returned.
+  - label: Model context
+    icon: document
+    note: Supply the selected passages with the question. If the expected passage never reached this step,
+      investigate retrieval first.
+cover:
+  file: semantic-retrieval.svg
+  alt: Document pages pass through semantic search to a highlighted source passage.
 ---
 
 ## The engineering problem

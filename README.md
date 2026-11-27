@@ -25,17 +25,20 @@ summary: How schema checks fit into a release.
 category: Platform delivery
 tags: [PostgreSQL, Kubernetes]
 order: 7
-art: platform
 ---
 ```
 
-Write the article underneath using Markdown headings, paragraphs, lists, links or fenced code. The filename determines its URL. Lower order values appear first. The first three studies appear on the dashboard. The optional art field accepts `platform`, `delivery` or `operations`.
+Write the article underneath using Markdown headings, paragraphs, lists, links or fenced code. The filename determines its URL. Lower order values appear first. The first three studies appear on the dashboard. For a content-specific thumbnail and animated diagram, add the visual fields described below.
 
 ## Add a learning path or module
 
 Copy a folder in `content/learning-paths/` for a new track. Its `index.md` contains the track title, summary, level, order and introduction. Each additional Markdown file becomes a module. Module headers use `title`, `summary` and a positive `order`. Use distinct order values within each path.
 
 Navigation menus, filter options, counts, reading times, article sidebars and previous/next links are rebuilt from these files. Update `content/profile.md` for the dashboard introduction and experience summary.
+
+## Illustrate the content
+
+Follow [the Markdown illustration skill](skills/illustrate-portfolio-markdown/SKILL.md) to add a labeled diagram and an optional custom cover. Each step's note also becomes the caption during playback. A diagram is sufficient to generate a case-study thumbnail. Plain Markdown without visual metadata continues to build.
 
 ## GitHub Pages
 

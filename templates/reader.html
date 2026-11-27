@@ -1,10 +1,13 @@
 {% extends "base.html" %}
+{% from "walkthrough.html" import walkthrough %}
+{% block scripts %}<script defer src="{{ link('assets/walkthrough.js') }}"></script>{% endblock %}
 {% block main %}<div class="shell page">
 <a class="crumb" href="{{ link(track.url if track else 'case-studies/index.html') }}">{{ track.title if track else 'All case studies' }}</a>
 <div class="reader-layout"><article>
 <header class="page-heading"><p class="eyebrow"><span class="dash"></span>{{ entry.category if kind == 'case' else 'Module ' ~ (position + 1) ~ ' of ' ~ siblings|length }} · {{ entry.minutes }} min read</p>
 <h1>{{ entry.title }}<b>.</b></h1><p class="intro">{{ entry.summary }}</p></header>
 {% if kind == 'case' %}<p class="tech">{{ entry.tags|join(' · ') }}</p>{% endif %}
+{{ walkthrough(entry.visual) }}
 <div class="prose">{{ entry.body }}</div>
 <nav class="pager" aria-label="Reading order">{% if position > 0 %}<a href="{{ link(siblings[position-1].url) }}"><small>Previous</small>{{ siblings[position-1].title }}</a>{% endif %}
 {% if position + 1 < siblings|length %}<a href="{{ link(siblings[position+1].url) }}"><small>Next</small>{{ siblings[position+1].title }}</a>{% else %}<a href="{{ link('learning-paths/index.html' if track else 'case-studies/index.html') }}"><small>Back to library</small>{{ section }}</a>{% endif %}</nav>

@@ -1,8 +1,11 @@
 {% extends "base.html" %}
+{% from "walkthrough.html" import walkthrough %}
+{% block scripts %}<script defer src="{{ link('assets/walkthrough.js') }}"></script>{% endblock %}
 {% block main %}<div class="shell page reading-width">
 <a class="crumb" href="{{ link('learning-paths/index.html') }}">Learning paths</a>
 <header class="page-heading"><p class="eyebrow"><span class="dash"></span>{{ track.level }} · {{ track.lessons|length }} modules</p>
 <h1>{{ track.title }}<b>.</b></h1><p class="intro">{{ track.summary }}</p></header>
+{{ walkthrough(track.visual) }}
 <div class="prose">{{ track.body }}</div><div class="section-title"><h2>Modules</h2></div>
 {% for lesson in track.lessons %}<a class="track-row" href="{{ link(lesson.url) }}"><span class="track-code">Module {{ loop.index }}</span><div><h3>{{ lesson.title }}</h3><p>{{ lesson.summary }}</p></div><span class="module-count">{{ lesson.minutes }} min read</span></a>{% endfor %}
 </div>{% endblock %}

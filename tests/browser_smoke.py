@@ -42,6 +42,9 @@ def check(browser, base, width):
     original_count = cards.count()
     assert original_count
     search = page.get_by_role("searchbox")
+    for cover in page.locator("img.study-cover").all():
+        expect(cover).to_be_visible()
+        assert cover.evaluate("(img) => img.complete && img.naturalWidth > 0")
     first_title = cards.first.locator("h3").inner_text()
     search.fill(first_title)
     expect(cards.first).to_contain_text(first_title)
@@ -66,6 +69,30 @@ def check(browser, base, width):
     page.reload()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(base + "case-studies/staging-autoscaling/index.html")
+    fig = page.locator("[data-walkthrough]")
+    expect(fig.locator(".walk-notes li:visible")).to_contain_text("140")
+    fig.get_by_role("button", name="Next diagram step").click()
+    expect(fig.locator("[data-position]")).to_have_text("Step 2 of 3")
+    fig.get_by_role("button", name="Previous diagram step").click()
+    expect(fig.locator("[data-node].current")).to_have_attribute("data-node", "0")
+    fig.get_by_role("button", name="Play walkthrough").click()
+    fig.get_by_role("button", name="Pause", exact=True).click()
+    if width == 390:
+        fig.get_by_role("button", name="Play walkthrough").click()
+        expect(fig.get_by_role("button", name="Replay walkthrough")).to_be_visible(timeout=10000)
+        expect(fig.locator("[data-position]")).to_have_text("Step 3 of 3")
+    page.emulate_media(reduced_motion="reduce")
+    expect(fig.locator("[data-play]")).to_be_hidden()
+    expect(fig.get_by_role("button", name="Previous diagram step")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if width == 320:
+        static = browser.new_context(java_script_enabled=False, viewport={"width": width, "height": 900})
+        reader = static.new_page()
+        reader.goto(base + "learning-paths/kubernetes-delivery/interpret-cpu/index.html")
+        expect(reader.locator(".walk-notes li:visible")).to_have_count(3)
+        expect(reader.locator(".walk-controls")).to_be_hidden()
+        static.close()
     assert not errors, errors
     context.close()
 

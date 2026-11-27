@@ -2,6 +2,19 @@
 title: "Build a fair comparison"
 summary: "Choose billing windows and units that make a trend interpretable."
 order: 1
+visual:
+  title: Convert both totals to a daily rate
+  layout: join
+  steps:
+  - label: 300 over 30d
+    icon: clock
+    note: The previous period covers 30 days. Its daily cost is 300 ÷ 30 = 10.
+  - label: 180 over 15d
+    icon: clock
+    note: The current period covers 15 days. Its daily cost is 180 ÷ 15 = 12.
+  - label: 20% increase
+    icon: chart
+    note: The daily rate rose from 10 to 12. Comparing raw totals would hide that increase.
 ---
 
 ## Set the baseline

@@ -10,6 +10,7 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
+from visuals import cover_info, prepare_visual
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -31,7 +32,8 @@ def read_page(source, fields):
         raise ValueError(f"{source}: use a lowercase hyphenated filename")
     md = markdown.Markdown(extensions=["fenced_code", "tables", "toc"])
     html = md.convert(body)
-    return {**meta, "slug": slug, "body": Markup(html), "toc": md.toc_tokens,
+    return {**meta, "visual": prepare_visual(meta, source),
+            "cover": cover_info(meta, source, ROOT / "assets"), "slug": slug, "body": Markup(html), "toc": md.toc_tokens,
             "minutes": max(1, math.ceil(len(body.split()) / 190))}
 
 
@@ -42,11 +44,8 @@ def ordered(items):
 def collect():
     cases = ordered(read_page(p, ("title", "summary", "category", "tags", "order"))
                     for p in (CONTENT / "case-studies").glob("*.md"))
-    for index, case in enumerate(cases):
+    for case in cases:
         case["url"] = f"case-studies/{case['slug']}/index.html"
-        case.setdefault("art", ["platform", "delivery", "operations"][index % 3])
-        if case["art"] not in {"platform", "delivery", "operations"}:
-            raise ValueError(f"Unknown illustration: {case['art']}")
     tracks = []
     for folder in sorted((CONTENT / "learning-paths").iterdir()):
         if not folder.is_dir():
