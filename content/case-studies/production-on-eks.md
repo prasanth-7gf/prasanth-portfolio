@@ -1,0 +1,24 @@
+---
+title: "Taking a release into production"
+summary: "Eight services needed a production home. The database needed its schema and an empty starting point."
+category: "Platform delivery"
+tags: ["Amazon EKS","Terraform","GitHub Actions","PostgreSQL"]
+art: "platform"
+order: 1
+---
+
+## The release boundary
+
+The application was already running outside production. The first production release had two different jobs. It needed to bring up the services and prepare the database for new users. Copying staging records would have carried test data into that environment.
+
+## What I delivered
+
+I provisioned AWS infrastructure with Terraform and used GitHub Actions for application delivery to EKS. I deployed eight services and created the required PostgreSQL schemas. I kept the application rollout separate from the decision to import data.
+
+## What I check after deployment
+
+A healthy pod answers only part of the release question. I look at whether the deployment has the expected replicas, the Service has ready endpoints and an application request reaches the intended backend. The database check is separate again. A reachable server still needs the right schemas and permissions.
+
+## What carried forward
+
+The team could begin onboarding against a clean database. Explicitly recording the scope of the database change made it easier to tell the difference between an intentional empty table and a missed migration.

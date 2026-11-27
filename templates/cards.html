@@ -1,0 +1,10 @@
+{% macro case_card(c, link) %}
+<article class="card study" data-category="{{ c.category }}" data-keywords="{{ c.tags|join(' ') }}">
+  <div class="art {{ c.art }}"><canvas data-art="{{ c.art }}" aria-hidden="true"></canvas></div>
+  <span class="work-kind">{{ c.category }}</span><h3><a href="{{ link(c.url) }}">{{ c.title }}</a></h3>
+  <p>{{ c.summary }}</p><div class="tech">{{ c.tags|join(' · ') }}</div>
+</article>
+{% endmacro %}
+{% macro track_row(t, link) %}
+<a class="track-row" href="{{ link(t.url) }}"><span class="track-code">{{ t.level }}</span><div><h3>{{ t.title }}</h3><p>{{ t.summary }}</p></div><span class="module-count">{{ t.lessons|length }} modules</span></a>
+{% endmacro %}

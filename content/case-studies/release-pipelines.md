@@ -1,0 +1,24 @@
+---
+title: "Following a release across its handoffs"
+summary: "From a built image to a reachable application, each release stage has a separate result to check."
+category: "Platform delivery"
+tags: ["GitHub Actions","Docker","Jenkins","Azure DevOps"]
+art: "delivery"
+order: 6
+---
+
+## The handoffs
+
+Across different environments I built deployment pipelines with Jenkins, Azure DevOps and GitHub Actions. The release path connected source changes, build outputs and running services on EC2 or EKS.
+
+## Package and deliver
+
+I containerized workloads with Docker and maintained automated build and deployment workflows. In other environments I deployed .NET Core and Node.js applications behind Nginx and Apache. Those delivery targets need different verification steps even when the build itself is successful.
+
+## Diagnose the right layer
+
+An image build tells me the application packaged successfully. A deployment rollout tells me whether the new workload became ready. A request through the public route checks the listener, routing and application together. Keeping these observations separate narrows the investigation when a release fails.
+
+## What the pipeline gives the team
+
+Automation made build and deployment steps repeatable. A useful release record connects the source revision, the deployed artifact and the environment so the team can reconstruct what changed.

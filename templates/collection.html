@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "cards.html" import case_card, track_row %}
+{% block scripts %}{% if section == 'Case studies' %}<script defer src="{{ link('assets/illustrations.js') }}"></script>{% endif %}{% endblock %}
+{% block main %}
+<div class="shell page">
+  <header class="page-heading"><p class="eyebrow"><span class="dash"></span>Engineering portfolio</p><h1>{{ section }}<b>.</b></h1><p class="intro">{{ description }}</p></header>
+  {% if section == 'Case studies' %}
+  <div class="filter-bar" data-filters hidden><label>Search case studies<input type="search" id="search" placeholder="Search a problem or technology"></label>
+  <label>Discipline<select id="category"><option value="">All disciplines</option>{% for cat in categories %}<option>{{ cat }}</option>{% endfor %}</select></label></div>
+  <p class="result" aria-live="polite" id="result">{{ cases|length }} case studies</p>
+  <div class="grid catalog">{% for c in cases %}{{ case_card(c,link) }}{% endfor %}</div>
+  <div id="no-results" hidden><p>No case studies match these filters.</p><button class="reset" type="button">Clear filters</button></div>
+  {% else %}{% for t in tracks %}{{ track_row(t,link) }}{% endfor %}{% endif %}
+</div>{% endblock %}
