@@ -1,25 +1,48 @@
-.study-cover, .study .teaching-svg { display:block; width:100%; height:auto; aspect-ratio:600/275; object-fit:contain; background:#202a28; border-radius:5px; }
-.walkthrough { margin:1.5rem 0 2rem; padding:clamp(.85rem,2.1vw,1.55rem); border:1px solid var(--line); border-radius:8px; background:var(--panel); }
-.walkthrough h2 { margin:0 0 1rem; font-size:clamp(1.4rem,2.4vw,2rem); line-height:1.14; letter-spacing:-.045em; }
-.walkthrough .teaching-svg { display:block; width:100%; max-height:20rem; background:#202a28; border-radius:5px; }
-.walk-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin:1rem 0 .75rem; }
-.walk-controls button { color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:4px; min-height:38px; padding:.35rem .7rem; font-weight:600; cursor:pointer; }
-.walk-controls button:disabled { opacity:.45; cursor:default; }
-.walk-controls [data-play] { background:var(--ink); color:var(--paper); }
-.walk-controls span { font:.8rem var(--mono); color:var(--quiet); margin-left:auto; }
-.walk-notes { padding-left:1.4rem; }
-.walk-notes li { padding:.2rem 0; }
-.walk-controls:not([hidden]) + .walk-notes { list-style:none; padding:0; margin:0; }
-.walk-notes strong, .walk-notes span { display:block; }
-.walk-notes span { color:var(--quiet); max-width:65ch; }
-.teaching-svg .current .node-face { stroke:#ffb183; stroke-width:3; fill:#454339; }
-.teaching-svg g.current[data-edge-to] path:first-child { stroke:#ffd6af; stroke-width:3; }
-@media(prefers-reduced-motion:no-preference) {
-  .teaching-svg .node-face { transition:fill .3s,stroke .3s; }
-  .teaching-svg g.current[data-edge-to] path:first-child { animation:trace-edge .75s ease-out; }
-  @keyframes trace-edge { from {stroke-dasharray:4 6;stroke-dashoffset:35} to {stroke-dasharray:4 0;stroke-dashoffset:0} }
+.study-cover { display:block; width:100%; height:auto; aspect-ratio:600/275; object-fit:contain; border-radius:5px; }
+.motion-study { margin:1.25rem 0 2rem; }
+.scene-art {
+  --scene-ink:#f6f1e4; --scene-muted:#b5b9aa; --scene-accent:#ffac75;
+  position:relative; isolation:isolate; overflow:hidden; min-height:12rem; padding:1.25rem;
+  display:grid; place-items:center; color:var(--scene-ink); border-radius:8px;
+  background:radial-gradient(ellipse at 50% 122%,#484536,transparent 69%),#202723;
 }
-@media(max-width:500px) { .walk-controls span { margin-left:0; } }
-
-.walk-scroll { overflow-x:auto; border-radius:5px; background:#202a28; }
-.walk-scroll .teaching-svg { min-width:var(--diagram-min); }
+.scene-art::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.3; background:radial-gradient(#818775 1px,transparent 1px) 0 0/18px 18px; }
+.motion-study figcaption { text-transform:none; letter-spacing:0; color:var(--quiet); font:1rem/1.55 var(--sans); margin-top:.65rem; max-width:72ch; }
+.meter { width:13rem; display:grid; justify-items:center; }
+.dial { width:12rem; height:6rem; position:relative; overflow:hidden; }
+.dial::before { content:""; position:absolute; inset:0 0 -100%; border-radius:50%; background:conic-gradient(from 270deg,#f8ad77 0deg,#e68b58 var(--sweep),#505b50 var(--sweep) 180deg,transparent 180deg); mask:radial-gradient(transparent 59%,black 60%); }
+.dial i { position:absolute; width:42%; height:3px; left:8%; bottom:0; transform-origin:100% 50%; transform:rotate(var(--sweep)); background:var(--scene-ink); border-radius:100%; }
+.meter strong { font:600 1.65rem var(--mono); margin:.45rem 0 0; }
+.bars { width:min(100%,27rem); display:grid; gap:1rem; }
+.bar-row { display:grid; grid-template-columns:minmax(5rem,1fr) minmax(4rem,2fr) auto; align-items:center; gap:.75rem; font:500 .94rem var(--sans); }
+.bar-row b { min-width:3ch; text-align:right; font:600 1rem var(--mono); }
+.bar-track { height:.82rem; background:#465045; border-radius:10px; }
+.bar-track i { display:block; height:100%; border-radius:inherit; background:var(--scene-accent); transform-origin:left; }
+.bar-row:nth-child(2) .bar-track i { background:#b3ceb4; }
+.rack,.paper { border:1px solid #697364; background:linear-gradient(135deg,#384339,#2d362e); box-shadow:0 8px 20px #0c120d55; border-radius:.65rem; padding:1rem 1.1rem; }
+.rack { width:min(100%,16rem); }
+.rack-head { display:flex; justify-content:space-between; align-items:center; color:var(--scene-muted); font:.85rem var(--mono); margin-bottom:1rem; }
+.rack-head i { width:1.3rem; height:2px; background:#939e88; }
+.slots { display:flex; flex-wrap:wrap; gap:.5rem; }
+.slot { flex:0 0 calc(25% - .4rem); height:1.45rem; border:1px solid #81917c; border-radius:3px; }
+.slot.ready { background:#a9c0a1; border-color:#bfd0b7; box-shadow:inset 0 -4px 0 #728b70; }
+.slot.waiting { border-style:dashed; }
+.paper-stack,.passage { width:min(100%,17rem); }
+.paper-stack { position:relative; }
+.paper-stack::before {content:""; position:absolute; inset:0; transform:rotate(-4deg); border:1px solid #687262; background:#353c33; border-radius:.65rem; z-index:-1;}
+.paper strong { display:block; font:600 1rem var(--sans); color:var(--scene-ink); margin-bottom:.65rem; }
+.paper-row { display:flex; gap:.6rem; align-items:center; color:var(--scene-muted); font:.875rem/1.65 var(--mono); }
+.paper-row i { width:.65rem; height:.35rem; border:solid #b1d1ac; border-width:0 0 2px 2px; transform:rotate(-45deg); }
+.ink-line { background:#71816f; width:81%; height:4px; margin:.65rem 0; border-radius:3px; }.ink-line.short{width:54%}
+.found-line { display:inline-block; background:linear-gradient(90deg,#fac397,#fac397) left/100% 100% no-repeat; color:#2c2b23; font:.94rem/1.6 var(--mono); padding:0 .3rem; border-radius:2px; }
+@media(prefers-reduced-motion:no-preference) {
+  .in-view .dial i { animation:needle 1.65s cubic-bezier(.22,.82,.25,1) both; }
+  .in-view .bar-track i { animation:grow-bar 1.35s ease-out both; }
+  .in-view .bar-row:nth-child(2) i { animation-delay:.22s; }
+  .in-view .slot.ready,.in-view .paper-row { animation:arrive .65s var(--delay,0s) ease-out both; }
+  .in-view .found-line { animation:highlight 1.4s ease-out both; }
+  @keyframes needle { from {transform:rotate(0deg)} to {transform:rotate(var(--sweep))} }
+  @keyframes grow-bar { from {transform:scaleX(.03)} to {transform:scaleX(1)} }
+  @keyframes arrive { from {opacity:.15;translate:0 4px} to {opacity:1;translate:0 0} }
+  @keyframes highlight { from {background-size:0% 100%;color:#e8ddc8} to {background-size:100% 100%;color:#2c2b23} }
+}

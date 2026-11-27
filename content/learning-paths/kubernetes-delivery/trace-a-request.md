@@ -1,21 +1,13 @@
 ---
-title: "Trace a request through a Service"
-summary: "Use labels, ready endpoints and target ports to locate a routing mismatch."
+title: Trace a request through a Service
+summary: Use labels, ready endpoints and target ports to locate a routing mismatch.
 order: 2
 visual:
-  title: Where the sample request loses its backend
-  layout: flow
-  steps:
-  - label: Selector
-    icon: search
-    note: 'The Service selects app: api-v2. Kubernetes looks for pods matching that label.'
-  - label: Pod label
-    icon: box
-    note: 'The example pod is labeled app: api. It can be ready and still fail that selector.'
-  - label: EndpointSlice
-    icon: network
-    note: With no matching pods, the Service has no endpoint for this workload. Matching port numbers
-      cannot fix the label mismatch.
+  scene: search
+  caption: 'The ready pod is labeled app: api. The Service asks for app: api-v2, so this pod never becomes
+    one of its endpoints.'
+  label: Service selector
+  focus: 'app: api-v2'
 ---
 
 ## Trace the route

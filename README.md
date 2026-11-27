@@ -28,7 +28,7 @@ order: 7
 ---
 ```
 
-Write the article underneath using Markdown headings, paragraphs, lists, links or fenced code. The filename determines its URL. Lower order values appear first. The first three studies appear on the dashboard. For a content-specific thumbnail and animated diagram, add the visual fields described below.
+Write the article underneath using Markdown headings, paragraphs, lists, links or fenced code. The filename determines its URL. Lower order values appear first. The first three studies appear on the dashboard. For a content-specific thumbnail and short animation, add the visual fields described below.
 
 ## Add a learning path or module
 
@@ -38,7 +38,7 @@ Navigation menus, filter options, counts, reading times, article sidebars and pr
 
 ## Illustrate the content
 
-Follow [the Markdown illustration skill](skills/illustrate-portfolio-markdown/SKILL.md) to add a labeled diagram and an optional custom cover. Each step's note also becomes the caption during playback. A diagram is sufficient to generate a case-study thumbnail. Plain Markdown without visual metadata continues to build.
+Follow [the Markdown illustration skill](skills/illustrate-portfolio-markdown/SKILL.md) to select a meter, comparison, rollout, checklist or highlighted passage. Each scene plays once as it comes into view. Its caption and final illustration work with reduced motion and JavaScript disabled. A custom image is optional for a case-study cover.
 
 ## GitHub Pages
 

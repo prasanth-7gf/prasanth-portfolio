@@ -1,29 +1,22 @@
 ---
-title: "Choosing a migration path"
-summary: "How dependency maps and cost assumptions informed a workload-by-workload AWS assessment."
-category: "Migration planning"
-tags: ["AWS MAP","TCO","Amazon RDS","Amazon EKS"]
+title: Choosing a migration path
+summary: How dependency maps and cost assumptions informed a workload-by-workload AWS assessment.
+category: Migration planning
+tags:
+- AWS MAP
+- TCO
+- Amazon RDS
+- Amazon EKS
 order: 3
 visual:
-  title: A dependency map informs three options
-  layout: fork
-  steps:
-  - label: Discovery
-    icon: network
-    note: Start with the application, its dependencies and recovery needs. These determine which moves
-      are feasible.
-  - label: Rehost
-    icon: box
-    note: Move the existing workload with relatively few changes when preserving its current operation
-      is the priority.
-  - label: Replatform
-    icon: database
-    note: Consider a managed service when it can take over an operational responsibility the team currently
-      owns.
-  - label: Refactor
-    icon: code
-    note: Consider changing the application design when its current architecture conflicts with the target
-      requirements. These are alternatives for assessment.
+  scene: page
+  caption: These are three options for the same workload. Its dependencies and recovery needs guide the
+    choice.
+  label: Migration options
+  items:
+  - Rehost
+  - Replatform
+  - Refactor
 cover:
   file: migration-assessment.svg
   alt: A dependency map branches into rehost, replatform and refactor options.

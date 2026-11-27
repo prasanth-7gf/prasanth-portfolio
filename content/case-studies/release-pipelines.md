@@ -1,24 +1,22 @@
 ---
-title: "Following a release across its handoffs"
-summary: "From a built image to a reachable application, each release stage has a separate result to check."
-category: "Platform delivery"
-tags: ["GitHub Actions","Docker","Jenkins","Azure DevOps"]
+title: Following a release across its handoffs
+summary: From a built image to a reachable application, each release stage has a separate result to check.
+category: Platform delivery
+tags:
+- GitHub Actions
+- Docker
+- Jenkins
+- Azure DevOps
 order: 6
 visual:
-  title: Three results to verify in a release
-  layout: flow
-  steps:
-  - label: Commit
-    icon: code
-    note: Identify the source revision selected for the release. It is the starting point for tracing
-      the change.
-  - label: Image
-    icon: box
-    note: The build produces a container image. Record which artifact belongs to this source revision.
-  - label: Service
-    icon: network
-    note: Check the workload and send a request through its route. A built image alone cannot establish
-      that the application is reachable.
+  scene: page
+  caption: A green build tells you an image exists. A request through the live route tells you whether
+    the new service can answer.
+  label: Release record
+  items:
+  - Source revision
+  - Container image
+  - Reachable service
 cover:
   file: release-pipelines.svg
   alt: A source revision becomes a container image and then a running service.

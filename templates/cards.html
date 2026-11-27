@@ -1,7 +1,8 @@
+{% from "walkthrough.html" import walkthrough %}
 {% macro case_card(c, link) %}
 <article class="card study" data-category="{{ c.category }}" data-keywords="{{ c.tags|join(' ') }}">
   {% if c.cover %}<img class="study-cover" src="{{ link(c.cover.url) }}" alt="{{ c.cover.alt }}" width="600" height="275" decoding="async">
-  {% elif c.visual %}{{ c.visual.svg }}{% endif %}
+  {% elif c.visual %}{{ walkthrough(c.visual) }}{% endif %}
   <span class="work-kind">{{ c.category }}</span><h3><a href="{{ link(c.url) }}">{{ c.title }}</a></h3>
   <p>{{ c.summary }}</p><div class="tech">{{ c.tags|join(' · ') }}</div>
 </article>

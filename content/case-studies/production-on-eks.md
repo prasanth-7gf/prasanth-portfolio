@@ -1,25 +1,21 @@
 ---
-title: "Taking a release into production"
-summary: "Eight services needed a production home. The database needed its schema and an empty starting point."
-category: "Platform delivery"
-tags: ["Amazon EKS","Terraform","GitHub Actions","PostgreSQL"]
+title: Taking a release into production
+summary: Eight services needed a production home. The database needed its schema and an empty starting
+  point.
+category: Platform delivery
+tags:
+- Amazon EKS
+- Terraform
+- GitHub Actions
+- PostgreSQL
 order: 1
 visual:
-  title: One release, two separate jobs
-  layout: fork
-  steps:
-  - label: Release scope
-    icon: document
-    note: The production release included the application services and the database structure. The team
-      wanted new users to start with empty tables.
-  - label: Eight services
-    icon: box
-    note: Terraform provisioned infrastructure and GitHub Actions delivered the application workloads
-      to EKS. Ready replicas and a request through the route are separate checks.
-  - label: Empty schema
-    icon: database
-    note: PostgreSQL needed the tables and permissions the application expected. Creating that structure
-      did not require copying staging records.
+  scene: rollout
+  caption: Eight services went live on EKS. The database launched with its schema in place and its tables
+    empty.
+  label: Production release
+  ready: 8
+  total: 8
 cover:
   file: production-on-eks.svg
   alt: A release branches to eight application services on EKS and a separately prepared empty PostgreSQL

@@ -1,20 +1,15 @@
 ---
-title: "Write the review note"
-summary: "Make the target, expected impact and verification steps explicit."
+title: Write the review note
+summary: Make the target, expected impact and verification steps explicit.
 order: 3
 visual:
-  title: Review a listener rule with two requests
-  layout: fork
-  steps:
-  - label: Listener rule
-    icon: network
-    note: Record the original routing behavior and the matching path for the new rule.
-  - label: New path
-    icon: target
-    note: Send a request that should match the new rule. Check its status and which backend answered.
-  - label: Existing path
-    icon: check
-    note: Send a request to a previously working route. It should still reach the original backend.
+  scene: page
+  caption: A new listener rule should route the new path correctly while existing traffic still reaches
+    its original backend.
+  label: Listener verification
+  items:
+  - Request the new path
+  - Retest an existing path
 ---
 
 ## Make the change reviewable
