@@ -1,0 +1,91 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What turns an Ingress rule into working traffic routing?",
+    "hint": "Think of the worker who uses the door sign.",
+    "explanation": "A compatible controller configures the infrastructure.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "An Ingress controller",
+        "feedback": "Correct. It applies the routing rules."
+      },
+      {
+        "label": "The YAML filename",
+        "feedback": "The filename does not install a controller."
+      },
+      {
+        "label": "The app's ConfigMap",
+        "feedback": "It configures the app rather than the front door."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which object attaches the /menu rule to the Gateway?",
+    "hint": "Find the paper with the path on it.",
+    "explanation": "The HTTPRoute holds the match and backend reference.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "GatewayClass",
+        "feedback": "It identifies the implementation."
+      },
+      {
+        "label": "HTTPRoute",
+        "feedback": "Correct. It attaches to a Gateway and routes requests."
+      },
+      {
+        "label": "Secret",
+        "feedback": "It holds sensitive settings."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which port belongs in the HTTPRoute's backendRef?",
+    "hint": "The route names the Service, not the app container.",
+    "explanation": "Use the Service port 8080.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "80",
+        "feedback": "This is the app port and also the listener port in this example."
+      },
+      {
+        "label": "8080",
+        "feedback": "Correct. This is the port declared by pizza-menu Service."
+      }
+    ],
+    "code": "backendRefs:\n  - name: pizza-menu\n    port: ???"
+  },
+  {
+    "type": "boolean",
+    "prompt": "An Ingress accepted by a server dry run proves traffic is reaching the app.",
+    "hint": "What did the dry run actually do?",
+    "explanation": "It verified the request without storing it or handling traffic.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A dry run only checks the API request."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. A working controller and a real request establish the traffic path."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order a request through the Gateway.",
+    "hint": "Start with the connection at the door.",
+    "steps": [
+      "Connect to the Gateway listener",
+      "Match the /menu rule",
+      "Select the referenced Service backend",
+      "Receive the menu"
+    ],
+    "explanation": "The listener handles the connection and the route picks the backend."
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which setting belongs in this lesson's ConfigMap?",
+    "hint": "Think of information that can sit on the recipe card.",
+    "explanation": "A ConfigMap holds ordinary settings.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The pizza menu name",
+        "feedback": "Correct. It is ordinary configuration."
+      },
+      {
+        "label": "The real owner password",
+        "feedback": "Use a Secret with suitable access controls."
+      },
+      {
+        "label": "The container process itself",
+        "feedback": "An image supplies the running program."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A ConfigMap update changes environment variables in an already running app.",
+    "hint": "The cook copied the recipe at the start of the shift.",
+    "explanation": "The environment value was set at startup. A new container can receive the changed value.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Updating a ConfigMap does not rewrite an existing process environment."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Restart or replace the workload to read a new environment value."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads the value inside the practice Pod?",
+    "hint": "Ask the app's environment.",
+    "explanation": "printenv asks for a particular environment variable.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default get pods",
+        "feedback": "This lists Pod state."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default exec pizza-config-reader -- printenv MENU_NAME",
+        "feedback": "Correct. It reads the value in the container."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get nodes",
+        "feedback": "This lists machines."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "The ConfigMap contains a key called menu. What should key be in this reference?",
+    "hint": "The selected name must exist in data.",
+    "explanation": "Use menu, the key stored on the card.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "menu",
+        "feedback": "Correct. This is the data key."
+      },
+      {
+        "label": "MENU_NAME",
+        "feedback": "That is the new environment variable name."
+      },
+      {
+        "label": "pizza-settings",
+        "feedback": "That is the ConfigMap object name."
+      }
+    ],
+    "code": "env:\n  - name: MENU_NAME\n    valueFrom:\n      configMapKeyRef:\n        name: pizza-settings\n        key: ???"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a change to a setting passed as an environment variable.",
+    "hint": "Save the card before you start the new reader.",
+    "steps": [
+      "Update the ConfigMap",
+      "Replace the practice Pod",
+      "Wait for the new Pod",
+      "Read MENU_NAME inside it"
+    ],
+    "explanation": "The new container reads the setting after it starts."
+  }
+]

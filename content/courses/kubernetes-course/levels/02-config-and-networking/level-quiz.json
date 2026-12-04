@@ -1,0 +1,234 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which object should hold the pizza menu name?",
+    "hint": "The ordinary recipe card is public to the kitchen.",
+    "explanation": "A ConfigMap holds ordinary settings.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "A ConfigMap",
+        "feedback": "Correct. The menu name suits ordinary configuration."
+      },
+      {
+        "label": "A Node",
+        "feedback": "The node runs workloads."
+      },
+      {
+        "label": "A Service",
+        "feedback": "The Service provides a stable network address."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "When does this Pod read a ConfigMap value used as an environment variable?",
+    "hint": "The cook copies the recipe at startup.",
+    "explanation": "The variable gets its value when the container starts.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Whenever someone updates the ConfigMap",
+        "feedback": "A running process's environment stays the same."
+      },
+      {
+        "label": "At container startup",
+        "feedback": "Correct. Replace the Pod to pick up a new value."
+      },
+      {
+        "label": "Whenever the Service receives a request",
+        "feedback": "The Service does not read the app's environment."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Base64 by itself protects a Secret from a caller who can read it.",
+    "hint": "Can the reader reverse the format?",
+    "explanation": "Base64 is reversible. Access controls and encryption are separate.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A caller can decode it."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Protect read access and stored values."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command finds the addresses behind pizza-menu?",
+    "hint": "Find the EndpointSlices for the right Service.",
+    "explanation": "EndpointSlices show locations set aside for this Service.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net get endpointslice -l kubernetes.io/service-name=pizza-menu",
+        "feedback": "Correct. It reads backend addresses."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net get secret",
+        "feedback": "This lists Secret records."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get nodes",
+        "feedback": "This lists machines rather than Service backends."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Where does traffic go after reaching this Service's port 8080?",
+    "hint": "Read targetPort and the app's named port.",
+    "explanation": "The selected Pod receives the traffic on its named http port, which is 80.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The selected Pod's port 80",
+        "feedback": "Correct. This is the target port."
+      },
+      {
+        "label": "The selected Pod's port 8080",
+        "feedback": "The client uses 8080 to reach the Service."
+      },
+      {
+        "label": "A random NodePort",
+        "feedback": "This is a ClusterIP port mapping."
+      }
+    ],
+    "code": "ports:\n  - port: 8080\n    targetPort: http\n# the container's port named http is 80"
+  },
+  {
+    "type": "choice",
+    "prompt": "A local LoadBalancer Service stays pending. What is the first thing to check?",
+    "hint": "Who provides the front desk address?",
+    "explanation": "A supported implementation or local tunnel must make the address available.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Whether the app image has a new tag",
+        "feedback": "The image tag does not assign an external address."
+      },
+      {
+        "label": "Whether a load balancer implementation or local tunnel is present",
+        "feedback": "Correct. This is what supplies the route."
+      },
+      {
+        "label": "Whether the app listens on exactly port 443",
+        "feedback": "The Service can expose supported TCP ports without choosing 443."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which name identifies pizza-menu across namespaces?",
+    "hint": "Include the target namespace.",
+    "explanation": "pizza-menu.pizza-net names the Service and its namespace.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "pizza-menu.pizza-net",
+        "feedback": "Correct. It identifies both."
+      },
+      {
+        "label": "pizza-net",
+        "feedback": "This omits the service name."
+      },
+      {
+        "label": "pizza-menu.default",
+        "feedback": "This identifies the wrong namespace."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "In Gateway API, which object names the backend for /menu?",
+    "hint": "The listener and the path rule live in separate resources.",
+    "explanation": "The HTTPRoute selects the Service backend for the host or path.",
+    "answer": 2,
+    "options": [
+      {
+        "label": "GatewayClass",
+        "feedback": "It names the controller implementation."
+      },
+      {
+        "label": "Gateway",
+        "feedback": "It declares listeners."
+      },
+      {
+        "label": "HTTPRoute",
+        "feedback": "Correct. It attaches to a Gateway and describes the match."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the steps to prove the NetworkPolicy works.",
+    "hint": "You need a baseline to compare.",
+    "steps": [
+      "Test both clients before the rule",
+      "Apply the policy",
+      "Test each client again",
+      "Compare the allowed and blocked results"
+    ],
+    "explanation": "You need a working baseline. Then compare what each client can do after the rule is in place."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which Pods does the top-level selector protect?",
+    "hint": "Read the label under spec.podSelector.",
+    "explanation": "The policy protects the menu Pods with the matching label.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Pods with app=pizza-menu",
+        "feedback": "Correct. These Pods have their incoming traffic selected."
+      },
+      {
+        "label": "Only Pods with role=counter-client",
+        "feedback": "That label belongs to the allowed source."
+      },
+      {
+        "label": "All Pods on the node",
+        "feedback": "Node placement does not define this policy's scope."
+      }
+    ],
+    "code": "spec:\n  podSelector:\n    matchLabels:\n      app: pizza-menu"
+  },
+  {
+    "type": "order",
+    "prompt": "Put the browser trace in order.",
+    "hint": "Walk from the client toward the worker.",
+    "steps": [
+      "Open the browser entrance URL",
+      "Reach the Service",
+      "Connect to a ready Pod",
+      "Match the ticket in the Pod log"
+    ],
+    "explanation": "A unique ticket and serving Pod name let you prove the request completed."
+  },
+  {
+    "type": "choice",
+    "prompt": "What should you check if a Service is present but has no ready endpoints?",
+    "hint": "Compare the tags and check whether the cooks are taking orders.",
+    "explanation": "Selectors and Pod readiness determine which backends can serve.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "The browser's zoom setting",
+        "feedback": "Zoom cannot give a Service any backends."
+      },
+      {
+        "label": "The Service selector, Pod labels, and readiness",
+        "feedback": "Correct. Verify those match the intended app."
+      },
+      {
+        "label": "Whether etcd uses a different image tag",
+        "feedback": "Start with direct evidence about the Service's endpoints."
+      }
+    ]
+  }
+]

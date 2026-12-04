@@ -1,0 +1,95 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which port should the in-cluster client use?",
+    "hint": "Ask at the Service counter.",
+    "explanation": "The Service accepts requests on 8080.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "80",
+        "feedback": "That is the app's port inside the Pod."
+      },
+      {
+        "label": "8080",
+        "feedback": "Correct. This is the Service port."
+      },
+      {
+        "label": "Any port",
+        "feedback": "The client needs the port configured on the Service."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "The Service name has to change every time a Pod is replaced.",
+    "hint": "Guests keep returning to the same counter.",
+    "explanation": "Replacement changes endpoints. The Service name and virtual IP stay while that Service exists.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Clients normally keep using the stable Service."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. The matching backend addresses can change."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command lists the destinations behind pizza-menu?",
+    "hint": "Find the EndpointSlice selected by Service name.",
+    "explanation": "EndpointSlices show backend addresses and ports.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net get endpointslice -l kubernetes.io/service-name=pizza-menu",
+        "feedback": "Correct. It filters EndpointSlices by this Service."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get nodes",
+        "feedback": "This lists cluster machines."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net get configmap",
+        "feedback": "This lists ordinary settings."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which field should match the named container port http?",
+    "hint": "Find the destination field in the Service port record.",
+    "explanation": "targetPort can name a container port.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "targetPort",
+        "feedback": "Correct. This sets the destination port."
+      },
+      {
+        "label": "port",
+        "feedback": "This is the port used by clients."
+      },
+      {
+        "label": "metadata.name",
+        "feedback": "This names the Service itself."
+      }
+    ],
+    "code": "ports:\n  - port: 8080\n    targetPort: http"
+  },
+  {
+    "type": "order",
+    "prompt": "Order the path for a request inside the cluster.",
+    "hint": "The client talks to the counter first.",
+    "steps": [
+      "Send to pizza-menu on port 8080",
+      "Select an available backend",
+      "Connect to that Pod on port 80",
+      "Receive the menu"
+    ],
+    "explanation": "The Service exposes the client port and directs traffic to a suitable Pod at its target port."
+  }
+]

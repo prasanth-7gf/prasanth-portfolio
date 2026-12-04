@@ -1,0 +1,91 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What must enforce NetworkPolicy for traffic to change?",
+    "hint": "A rule in the API needs someone to do the door work.",
+    "explanation": "The network plugin must implement policy enforcement.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Pod names",
+        "feedback": "Names help identity. They do not enforce connections."
+      },
+      {
+        "label": "A policy-capable network plugin",
+        "feedback": "Correct. This lab uses Calico."
+      },
+      {
+        "label": "A ConfigMap",
+        "feedback": "It holds ordinary configuration."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which Pods does the top-level selector protect?",
+    "hint": "Read app=pizza-menu.",
+    "explanation": "The selector identifies destination Pods for this ingress policy.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Pods labeled app=pizza-menu",
+        "feedback": "Correct. These are the Pods the rule protects."
+      },
+      {
+        "label": "Only visitors",
+        "feedback": "Visitors are one source group."
+      },
+      {
+        "label": "All Pods in all namespaces",
+        "feedback": "A named namespace and matching labels limit selection."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which port is allowed at the menu Pod?",
+    "hint": "Check the app's incoming port.",
+    "explanation": "This lab's menu Pod listens on TCP 80.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "8080",
+        "feedback": "That is the Service port used by the client."
+      },
+      {
+        "label": "80",
+        "feedback": "Correct. This is the app's destination port."
+      }
+    ],
+    "code": "ports:\n  - protocol: TCP\n    port: 80"
+  },
+  {
+    "type": "boolean",
+    "prompt": "A second policy that allows the visitor can change the result of this lab.",
+    "hint": "Think about how multiple allowances combine.",
+    "explanation": "Allowances from applicable policies are combined.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Correct. This rule does not cancel an allow from a different policy."
+      },
+      {
+        "label": "False",
+        "feedback": "An additional matching policy can allow more traffic."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order a fair test of the rule.",
+    "hint": "Check you had a working path before applying the restriction.",
+    "steps": [
+      "Verify both clients can reach the app",
+      "Apply the NetworkPolicy",
+      "Try a new request from each client",
+      "Compare the results"
+    ],
+    "explanation": "The before and after tests help show that the policy changed the connection."
+  }
+]

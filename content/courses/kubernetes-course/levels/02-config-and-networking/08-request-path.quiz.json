@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What ties the browser request to a specific log line?",
+    "hint": "Use the ticket number.",
+    "explanation": "A unique query value lets you match the request with its receipt.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The ticket query value",
+        "feedback": "Correct. The path and ticket appear in the access log."
+      },
+      {
+        "label": "The NodePort range",
+        "feedback": "That range does not identify one request."
+      },
+      {
+        "label": "The ConfigMap name",
+        "feedback": "That name identifies the app settings."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Where do you look after the Service has no matching endpoints?",
+    "hint": "Compare the counter rule with tray tags.",
+    "explanation": "Check the selector against labels and check readiness.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Rebuild both container images",
+        "feedback": "Image rebuilding does not fix a wrong Service selector."
+      },
+      {
+        "label": "Compare the selector and Pod labels",
+        "feedback": "Correct. Make sure there is a matching ready backend."
+      },
+      {
+        "label": "Change the browser's zoom",
+        "feedback": "That will not change the route."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command lists logs from the chosen group?",
+    "hint": "Use -l to select the menu Pods.",
+    "explanation": "The label selector reads both backend logs, and the prefix identifies the source.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net logs -l app=pizza-menu --prefix=true --tail=20",
+        "feedback": "Correct. It checks the group."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get nodes",
+        "feedback": "This lists the machines."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net get service pizza-node",
+        "feedback": "This reads the Service, not app logs."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A successful menu response names which Pod answered in this lab.",
+    "hint": "Read the response after the words Pizza menu from.",
+    "explanation": "NGINX uses the Pod's default hostname in the response.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Correct. The response and log prefix can match."
+      },
+      {
+        "label": "False",
+        "feedback": "This lab is configured to include the serving Pod's hostname."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the checks for a missing browser reply.",
+    "hint": "Start at the entrance the client used.",
+    "steps": [
+      "Verify the browser URL and port",
+      "Inspect the Service and ready backends",
+      "Look for the ticket in the Pod logs",
+      "Fix the first broken step and retry"
+    ],
+    "explanation": "Work from the caller toward the backend. That helps you narrow the cause."
+  }
+]

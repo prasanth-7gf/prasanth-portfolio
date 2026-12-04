@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What does DNS do here?",
+    "hint": "The customer knows the counter's name.",
+    "explanation": "Cluster DNS translates the Service name into its address.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Starts Pods",
+        "feedback": "Controllers handle the desired count."
+      },
+      {
+        "label": "Finds the address for a Service name",
+        "feedback": "Correct. This is a name lookup."
+      },
+      {
+        "label": "Approves all network traffic",
+        "feedback": "Network and access rules are separate."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which name can identify pizza-menu in pizza-net from another namespace?",
+    "hint": "Include the target shelf.",
+    "explanation": "A namespace-qualified name identifies the right Service.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "pizza-menu.pizza-net",
+        "feedback": "Correct. It includes the namespace."
+      },
+      {
+        "label": "pizza-net",
+        "feedback": "This is just the namespace name."
+      },
+      {
+        "label": "pizza-menu.default",
+        "feedback": "That looks for the named Service in default."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which invocation from the dns-here Pod performs a name lookup?",
+    "hint": "Use nslookup inside that Pod.",
+    "explanation": "Run nslookup in the same environment as the client.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net get service pizza-menu",
+        "feedback": "This shows the Service record but does not test Pod DNS."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net exec dns-here -- nslookup pizza-menu",
+        "feedback": "Correct. It looks up the name from that Pod."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net logs dns-here",
+        "feedback": "This reads logs."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "If DNS returns an address, the HTTP request is guaranteed to work.",
+    "hint": "The directory can be right while the counter is closed.",
+    "explanation": "A working lookup does not prove the network path or app works.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The request still needs a working port, route, and backend."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Test the HTTP request as its own step."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order an in-cluster call made by Service name.",
+    "hint": "The client has to find an address first.",
+    "steps": [
+      "Ask cluster DNS for the Service name",
+      "Get the Service address",
+      "Connect to the Service port",
+      "Read the menu response"
+    ],
+    "explanation": "DNS provides the address. HTTP then uses it to reach the app."
+  }
+]

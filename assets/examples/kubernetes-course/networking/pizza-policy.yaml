@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pizza-counter-only
+  namespace: pizza-net
+spec:
+  podSelector:
+    matchLabels:
+      app: pizza-menu
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              role: counter-client
+      ports:
+        - protocol: TCP
+          port: 80

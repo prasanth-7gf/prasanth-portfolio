@@ -54,3 +54,21 @@ pod-template: {term: Pod template, kitchen: Pattern for a tray, meaning: The ins
 revision: {term: Revision, kitchen: Saved menu version, meaning: A saved version of a Deployment's Pod template., icon: image}
 rolling-update: {term: Rolling update, kitchen: Replace trays in stages, meaning: Brings up the new Pods and scales down the old ones in steps., icon: pod}
 rollback: {term: Rollback, kitchen: Return to an earlier menu, meaning: Requests an earlier saved Pod template for a Deployment., icon: api}
+environment-variable: {term: Environment variable, kitchen: A copy of a recipe setting, meaning: A named value a running process can read from its environment., icon: image}
+token: {term: Token, kitchen: Staff pass, meaning: A value an app presents to prove its identity or permissions., icon: api}
+volume: {term: Volume, kitchen: A shared shelf beside a tray, meaning: A place for files that can be mounted inside a container., icon: image}
+cluster-ip: {term: ClusterIP, kitchen: Internal counter address, meaning: The virtual network address of a Service inside the cluster., icon: network}
+target-port: {term: Target port, kitchen: Station door behind the counter, meaning: The port on the chosen backend Pod that receives Service traffic., icon: network}
+endpoint-slice: {term: EndpointSlice, kitchen: List of stations that can take orders, meaning: A record of addresses and ports that a Service can use as backends., icon: api}
+node-port: {term: NodePort, kitchen: Numbered entrance on a building, meaning: A Service type that makes an assigned port available on cluster nodes., icon: node}
+load-balancer: {term: LoadBalancer, kitchen: Front desk that sends people to a working counter, meaning: An entry address supplied by a platform for a Service when a compatible implementation is installed., icon: network}
+dns: {term: DNS, kitchen: Address directory, meaning: Converts names into network addresses., icon: api}
+coredns: {term: CoreDNS, kitchen: Worker at the address directory, meaning: A DNS server commonly used to resolve names inside a Kubernetes cluster., icon: api}
+ingress-controller: {term: Ingress controller, kitchen: Worker who applies the front door rules, meaning: Software that configures traffic routing from supported Ingress resources., icon: api}
+gateway: {term: Gateway, kitchen: The front door, meaning: A Gateway API resource that declares listeners and uses a compatible controller., icon: network}
+httproute: {term: HTTPRoute, kitchen: Web path sign at the door, meaning: Matches HTTP requests and sends them toward an app backend., icon: api}
+listener: {term: Listener, kitchen: Door that accepts arrivals, meaning: Accepts traffic at a specified protocol and port., icon: network}
+network-policy: {term: NetworkPolicy, kitchen: Door permission sheet, meaning: Limits supported network connections to or from selected Pods when the network plugin enforces it., icon: api}
+ingress-traffic: {term: Ingress traffic, kitchen: People entering a station, meaning: Network traffic coming into a selected Pod., icon: network}
+egress-traffic: {term: Egress traffic, kitchen: People leaving a station, meaning: Network traffic leaving a selected Pod., icon: network}
+request-log: {term: Request log, kitchen: Receipt book, meaning: An app record that can show what request arrived and how it answered., icon: image}

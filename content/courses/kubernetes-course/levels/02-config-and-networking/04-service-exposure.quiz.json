@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What do you need to connect through a NodePort from outside?",
+    "hint": "Find a reachable building and its numbered door.",
+    "explanation": "Use a reachable node address and the assigned NodePort.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "A Pod name only",
+        "feedback": "That name is not an outside network route."
+      },
+      {
+        "label": "A node address and the assigned NodePort",
+        "feedback": "Correct. This identifies the node entrance."
+      },
+      {
+        "label": "The ConfigMap name",
+        "feedback": "That is used for settings."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What usually explains a pending LoadBalancer address on a local cluster?",
+    "hint": "The platform must provide the front desk.",
+    "explanation": "A LoadBalancer needs an implementation to assign a reachable address.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The platform has not provided an address.",
+        "feedback": "Correct. Check the integration or local tunnel."
+      },
+      {
+        "label": "The Pod must change its container port.",
+        "feedback": "The Service can use the existing app port."
+      },
+      {
+        "label": "The Service name contains a dash.",
+        "feedback": "Dashes are fine in these resource names."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command prints a local Minikube route to pizza-node?",
+    "hint": "Ask Minikube for the Service URL.",
+    "explanation": "minikube service --url prints the route for the selected profile and namespace.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab get nodes",
+        "feedback": "This lists nodes."
+      },
+      {
+        "label": "minikube -p pizza-lab service pizza-node -n pizza-net --url",
+        "feedback": "Correct. It prints a reachable route for this lab."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-net describe configmap pizza-menu-nginx",
+        "feedback": "This reads configuration."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Using a Minikube NodePort URL publishes the app to the internet.",
+    "hint": "A route on your own machine has a limited scope.",
+    "explanation": "A Minikube route does not by itself create public internet access.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Public access would require outside routing and permissions."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. This lab keeps its route local."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Compare the NodePort entrance with the backend.",
+    "hint": "Read the assigned entrance before visiting it.",
+    "steps": [
+      "Apply the exposure Services",
+      "Read the assigned NodePort",
+      "Open the Minikube URL with /menu",
+      "Check the response from the app"
+    ],
+    "explanation": "The Service allocates its entrance before Minikube can provide a URL."
+  }
+]
