@@ -1,0 +1,90 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What does horizontal scaling change?",
+    "hint": "Think of the number of cooks.",
+    "explanation": "It changes replica count.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "How many Pods run",
+        "feedback": "Correct. More or fewer replicas can serve the app."
+      },
+      {
+        "label": "The CPU request of each Pod",
+        "feedback": "Vertical scaling changes resource settings."
+      },
+      {
+        "label": "The NodePort number",
+        "feedback": "Autoscaling replicas does not change that port."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "A Pod uses 50m CPU with a 100m request. What is utilization?",
+    "hint": "Divide usage by request.",
+    "explanation": "50m divided by 100m is 50%.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "50%",
+        "feedback": "Correct. The target compares usage with the request."
+      },
+      {
+        "label": "5%",
+        "feedback": "This is one tenth of the correct value."
+      },
+      {
+        "label": "100%",
+        "feedback": "That would require 100m of usage for this request."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What can make HPA CPU utilization unknown?",
+    "hint": "Check that the controller has both parts of the calculation.",
+    "explanation": "Metrics and CPU requests are needed for this target.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Missing CPU metrics or required CPU requests",
+        "feedback": "Correct. Start by checking both."
+      },
+      {
+        "label": "A CronJob missing its time zone",
+        "feedback": "That does not supply CPU data to this HPA."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which resource describes a KEDA cron trigger?",
+    "hint": "Look for the object that names the source.",
+    "explanation": "A ScaledObject describes the target and triggers.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "ScaledObject",
+        "feedback": "Correct. It configures activation and scaling."
+      },
+      {
+        "label": "StorageClass",
+        "feedback": "This provides a storage recipe."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order a scale-up using CPU utilization.",
+    "hint": "The controller needs data before it changes replicas.",
+    "steps": [
+      "Measure app CPU usage",
+      "Compare usage against requests and target",
+      "Update the desired replica count",
+      "The Deployment brings up more Pods"
+    ],
+    "explanation": "The signal leads to a change in desired count and the app controller acts on it."
+  }
+]

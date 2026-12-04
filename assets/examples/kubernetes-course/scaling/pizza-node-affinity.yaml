@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pizza-oven-required
+spec:
+  automountServiceAccountToken: false
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: course.pizza/oven
+                operator: In
+                values: [brick]
+  containers:
+    - name: cook
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pizza-oven-preferred
+spec:
+  automountServiceAccountToken: false
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 50
+          preference:
+            matchExpressions:
+              - key: course.pizza/oven
+                operator: In
+                values: [brick]
+  containers:
+    - name: cook
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]

@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which probe gives a slow app time to start?",
+    "hint": "This check gates the other two.",
+    "explanation": "Startup can protect the initialization window.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Startup",
+        "feedback": "Correct. It must pass before configured readiness and liveness checks begin."
+      },
+      {
+        "label": "Readiness",
+        "feedback": "Readiness controls whether the app is ready for requests."
+      },
+      {
+        "label": "Liveness",
+        "feedback": "Liveness checks whether to restart a stuck app."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which outcome follows a failed readiness check?",
+    "hint": "The app can keep running.",
+    "explanation": "The Pod becomes unready. Readiness failure alone does not restart the container.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "The app must be restarted.",
+        "feedback": "That would be a liveness outcome."
+      },
+      {
+        "label": "The Pod becomes unready.",
+        "feedback": "Correct. Normal Service routing won't select this unready endpoint."
+      },
+      {
+        "label": "A new node is added.",
+        "feedback": "Probe failure does not provision nodes."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which marker makes the sample liveness probe fail?",
+    "hint": "Read the file named by that probe.",
+    "explanation": "Removing /tmp/alive makes that probe's test fail.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "/tmp/alive",
+        "feedback": "Correct. That is the liveness marker."
+      },
+      {
+        "label": "/tmp/ready",
+        "feedback": "This tests readiness."
+      },
+      {
+        "label": "/tmp/started",
+        "feedback": "This is the startup marker."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Running always means ready to serve traffic.",
+    "hint": "The columns report different things.",
+    "explanation": "One describes lifecycle state. The other reports readiness.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A running Pod can show 0/1 Ready."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Check the Ready condition separately."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order recovery from a stuck app.",
+    "hint": "Remove the liveness signal after startup.",
+    "steps": [
+      "Wait for startup and readiness",
+      "Remove the liveness marker",
+      "The kubelet restarts the container after failed checks",
+      "The new process creates the markers and becomes ready"
+    ],
+    "explanation": "The restarted process runs the startup steps again."
+  }
+]

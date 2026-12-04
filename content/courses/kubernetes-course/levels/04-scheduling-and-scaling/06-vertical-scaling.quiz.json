@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What is vertical scaling?",
+    "hint": "You resize the cook's workbench.",
+    "explanation": "It changes resources for each copy.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Change CPU or memory per Pod",
+        "feedback": "Correct. The size of each worker changes."
+      },
+      {
+        "label": "Change the number of replicas only",
+        "feedback": "That is horizontal scaling."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does Off mode do in this lab?",
+    "hint": "The sizing helper only advises.",
+    "explanation": "Off writes recommendations without automatically adjusting Pods.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Collects and shows sizing advice",
+        "feedback": "Correct. Inspect the status, then decide."
+      },
+      {
+        "label": "Automatically recreates every Pod",
+        "feedback": "Off mode does not apply recommendations."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Where can you read a VPA's proposed settings?",
+    "hint": "Read the object after metrics arrive.",
+    "explanation": "The VPA status includes container recommendations.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "VPA status or describe output",
+        "feedback": "Correct. Look for recommendation targets."
+      },
+      {
+        "label": "The NodePort number",
+        "feedback": "Ports do not describe sizing advice."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A CPU request change can influence a CPU-utilization HPA.",
+    "hint": "Utilization divides by a request.",
+    "explanation": "A different denominator can change utilization even when CPU usage stays the same.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Correct. Review the interaction before combining them."
+      },
+      {
+        "label": "False",
+        "feedback": "The CPU request is part of the utilization calculation."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order a safe sizing review.",
+    "hint": "Start with observations before making changes.",
+    "steps": [
+      "Ensure the workload and metrics are available",
+      "Collect VPA advice in Off mode",
+      "Compare advice with workload history",
+      "Choose whether to change requests"
+    ],
+    "explanation": "Advice is most useful after you verify the input and consider its effects."
+  }
+]

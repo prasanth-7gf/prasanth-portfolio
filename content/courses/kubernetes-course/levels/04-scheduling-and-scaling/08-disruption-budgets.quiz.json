@@ -1,0 +1,90 @@
+[
+  {
+    "type": "choice",
+    "prompt": "At two healthy Pods and minAvailable: 2, how many are allowed to be disrupted?",
+    "hint": "How many can leave while two stay?",
+    "explanation": "With exactly the minimum healthy count there is no slack.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "0",
+        "feedback": "Correct. Both healthy Pods are needed."
+      },
+      {
+        "label": "1",
+        "feedback": "That would leave only one healthy Pod."
+      },
+      {
+        "label": "2",
+        "feedback": "That would leave no healthy Pods."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What changes after a third Pod becomes healthy?",
+    "hint": "Keep two healthy and count the extra.",
+    "explanation": "One healthy Pod can now be allowed to leave through the eviction path.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "One disruption is allowed.",
+        "feedback": "Correct. Three minus two is one."
+      },
+      {
+        "label": "The minimum automatically changes to three.",
+        "feedback": "The configured minAvailable stays two."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which operation respects a PDB?",
+    "hint": "Look for the API that checks disruption budgets.",
+    "explanation": "A normal eviction is evaluated against the applicable PDB.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "A budget-aware Eviction API request",
+        "feedback": "Correct. This is how a normal drain tries to remove Pods."
+      },
+      {
+        "label": "A direct Pod delete",
+        "feedback": "Direct deletion can bypass the PDB."
+      },
+      {
+        "label": "A physical node losing power",
+        "feedback": "An involuntary failure is outside the API's control."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A PDB prevents outages caused by a sudden node failure.",
+    "hint": "The rule governs planned eviction.",
+    "explanation": "A PDB cannot prevent involuntary node loss.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Failure can still remove Pods without an eviction request."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Also plan spread and recovery."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order a maintenance budget check.",
+    "hint": "Check health before disruption.",
+    "steps": [
+      "Select the matching app and budget",
+      "Check the number of healthy replicas",
+      "Read the allowed disruption count",
+      "Proceed with planned eviction only when there is room"
+    ],
+    "explanation": "Ready replicas provide evidence for the allowance."
+  }
+]

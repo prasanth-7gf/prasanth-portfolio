@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What does a required node affinity rule do?",
+    "hint": "A brick oven is a must for this order.",
+    "explanation": "It removes nonmatching nodes from the feasible set.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "It excludes nodes that do not match.",
+        "feedback": "Correct. This is a hard placement rule."
+      },
+      {
+        "label": "It adds a small score only.",
+        "feedback": "That describes a preference."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Can the preferred Pod use an otherwise suitable node with no brick label?",
+    "hint": "The rule is a preference.",
+    "explanation": "It can run on a feasible node without that preferred label.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Yes",
+        "feedback": "Correct. It might score lower but remains eligible."
+      },
+      {
+        "label": "No",
+        "feedback": "A required rule would be needed to exclude it."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What should you read first when the required Pod is Pending?",
+    "hint": "Find the scheduling verdict.",
+    "explanation": "The Pod's events can reveal the label mismatch.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The Pod's scheduling events",
+        "feedback": "Correct. Describe shows why nodes were filtered out."
+      },
+      {
+        "label": "The image's fallback color",
+        "feedback": "Image display has nothing to do with placement."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Removing a matching node label always evicts a Pod running under IgnoredDuringExecution.",
+    "hint": "The rule's name tells you when it matters.",
+    "explanation": "The placement rule is applied when scheduling; that label change alone does not evict the running Pod.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The lab uses IgnoredDuringExecution."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. The existing Pod is not evicted for that change alone."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order a placement decision.",
+    "hint": "Find feasible nodes before scoring them.",
+    "steps": [
+      "Read the Pod's requirements",
+      "Filter incompatible nodes",
+      "Score the feasible nodes",
+      "Assign the Pod"
+    ],
+    "explanation": "The scheduler picks among nodes that passed the required constraints."
+  }
+]

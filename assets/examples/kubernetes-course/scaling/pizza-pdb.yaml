@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pizza-maintenance
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pizza-maintenance
+  template:
+    metadata:
+      labels:
+        app: pizza-maintenance
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: nginx:1.28-alpine
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pizza-maintenance
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: pizza-maintenance

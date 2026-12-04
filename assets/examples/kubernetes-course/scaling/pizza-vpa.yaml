@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pizza-sizing
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pizza-sizing
+  template:
+    metadata:
+      labels:
+        app: pizza-sizing
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: nginx:1.28-alpine
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: pizza-sizing
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pizza-sizing
+  updatePolicy:
+    updateMode: "Off"

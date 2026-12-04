@@ -1,0 +1,233 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which value is used to decide whether a Pod fits on an existing node?",
+    "hint": "Read the amount booked before the cook starts.",
+    "explanation": "The scheduler accounts for the request.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The CPU request",
+        "feedback": "Correct. It is part of scheduling."
+      },
+      {
+        "label": "The container's live CPU sample",
+        "feedback": "Placement uses requests rather than that sample."
+      },
+      {
+        "label": "The Service's listening port",
+        "feedback": "That does not contribute CPU requests."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which rule excludes a node without the requested oven label?",
+    "hint": "Look for a rule that must match.",
+    "explanation": "Required affinity blocks nonmatching nodes.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "PreferredDuringScheduling",
+        "feedback": "A preference can be missed."
+      },
+      {
+        "label": "requiredDuringSchedulingIgnoredDuringExecution",
+        "feedback": "Correct. A node must match for scheduling."
+      },
+      {
+        "label": "A ConfigMap key",
+        "feedback": "That is a configuration value."
+      }
+    ],
+    "code": "nodeAffinity:\n  requiredDuringSchedulingIgnoredDuringExecution:\n    nodeSelectorTerms: [...]"
+  },
+  {
+    "type": "choice",
+    "prompt": "What does a matching toleration do?",
+    "hint": "The badge makes a station eligible.",
+    "explanation": "It lets the Pod pass the taint check. Other reasons may still keep it off the node.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Guarantees this node is selected",
+        "feedback": "A many-node cluster may choose another suitable node."
+      },
+      {
+        "label": "Permits placement if other rules also fit",
+        "feedback": "Correct. It removes one obstacle."
+      },
+      {
+        "label": "Removes the taint from the node",
+        "feedback": "The node's taint stays in place."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which probe failure can make a Pod stop taking new traffic without restarting it?",
+    "hint": "Ask whether it can serve now.",
+    "explanation": "Readiness failure marks the Pod unready.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Readiness",
+        "feedback": "Correct. A running container can stay up."
+      },
+      {
+        "label": "Liveness",
+        "feedback": "Repeated liveness failures can restart the container."
+      },
+      {
+        "label": "Startup",
+        "feedback": "A startup failure can eventually restart startup."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "A container uses 50m CPU and requests 100m. What utilization does that represent?",
+    "hint": "Divide measured CPU by requested CPU.",
+    "explanation": "50 divided by 100 equals 50%.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "50%",
+        "feedback": "Correct. The numerator is one half of the denominator."
+      },
+      {
+        "label": "100%",
+        "feedback": "That would require 100m of usage."
+      },
+      {
+        "label": "5%",
+        "feedback": "That would require 5m of usage."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which object ties a KEDA trigger to its scaling target?",
+    "hint": "Find the object linking the schedule to the app.",
+    "explanation": "KEDA reads triggers from a ScaledObject.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "A PodDisruptionBudget",
+        "feedback": "That handles planned disruption."
+      },
+      {
+        "label": "A ScaledObject",
+        "feedback": "Correct. It names a target and its triggers."
+      },
+      {
+        "label": "A StatefulSet claim template",
+        "feedback": "This configures storage per replica."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does VPA Off mode provide?",
+    "hint": "The assistant gives advice only.",
+    "explanation": "Off creates recommendations without automatic changes to Pods.",
+    "answer": 2,
+    "options": [
+      {
+        "label": "A new node on every recommendation",
+        "feedback": "VPA does not provision nodes."
+      },
+      {
+        "label": "A different replica count",
+        "feedback": "That is horizontal scaling."
+      },
+      {
+        "label": "Sizing recommendations in status",
+        "feedback": "Correct. You can review them without applying them."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which observation suggests adding a node could help?",
+    "hint": "Read the FailedScheduling event and check the rules.",
+    "explanation": "A new eligible node can make a second hostname available.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Required Pod anti-affinity with only one eligible node",
+        "feedback": "Correct. The second replica can land on another hostname."
+      },
+      {
+        "label": "A wrong container image tag",
+        "feedback": "Adding a node does not fix a tag typo."
+      },
+      {
+        "label": "An impossible label no permitted node can have",
+        "feedback": "The placement rule would still fail."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "How many voluntary disruptions are allowed with three healthy Pods and minAvailable: 2?",
+    "hint": "Keep two serving and count the extra.",
+    "explanation": "The healthy count exceeds the minimum by one.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "2",
+        "feedback": "That leaves just one healthy Pod."
+      },
+      {
+        "label": "1",
+        "feedback": "Correct. That leaves two healthy Pods."
+      },
+      {
+        "label": "0",
+        "feedback": "That would apply when there are only two healthy matching Pods."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A PDB can stop a node from failing unexpectedly.",
+    "hint": "Planned eviction and sudden failure differ.",
+    "explanation": "A PDB cannot prevent involuntary disruption.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Unexpected failures do not ask the Eviction API."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Plan for recovery and spreading workloads."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the process for an oversized or badly placed Pod.",
+    "hint": "Find the exact reason it waits.",
+    "steps": [
+      "Read the Pending Pod's events",
+      "Identify the unmet request or placement rule",
+      "Choose a feasible node or correct the app configuration",
+      "Verify Ready on the intended node"
+    ],
+    "explanation": "Use evidence to find the missing constraint, then confirm the result after addressing it."
+  },
+  {
+    "type": "order",
+    "prompt": "Order the safe use of a maintenance budget.",
+    "hint": "Do not remove capacity before checking headroom.",
+    "steps": [
+      "Check matching Pods and readiness",
+      "Read the allowed disruption count",
+      "Add healthy headroom if the budget blocks planned work",
+      "Verify the allowance before eviction"
+    ],
+    "explanation": "A budget helps you check how many healthy Pods can voluntarily leave."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which field does the scheduler use to decide whether this Pod fits?",
+    "hint": "Read the placement ticket.",
+    "explanation": "Requests are used for placement.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "requests",
+        "feedback": "Correct. The scheduler accounts for these values."
+      },
+      {
+        "label": "The container's live CPU usage",
+        "feedback": "Current usage is not the main input for request-based placement."
+      },
+      {
+        "label": "Pod name",
+        "feedback": "Naming does not reserve CPU."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What is 100m CPU?",
+    "hint": "m stands for thousandths of one core.",
+    "explanation": "100 millicores is one tenth of a core.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "One tenth of a core",
+        "feedback": "Correct. 100 divided by 1,000 is 0.1."
+      },
+      {
+        "label": "One hundred cores",
+        "feedback": "A bare number uses cores. The m changes the unit."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which evidence explains the oversized Pod's Pending state?",
+    "hint": "Read the scheduler's event.",
+    "explanation": "Pod events show whether a node could fit the request.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "FailedScheduling with Insufficient cpu",
+        "feedback": "Correct. This directly describes the constraint."
+      },
+      {
+        "label": "The fit Pod's application logs",
+        "feedback": "A different app's logs do not describe placement for this Pod."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Reaching a CPU limit always kills the container.",
+    "hint": "CPU overuse and memory overuse behave differently.",
+    "explanation": "An enforced CPU limit can throttle rather than kill a process.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "CPU limiting normally restricts CPU time."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Check for throttling when the app slows down."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the path for a Pod that fits.",
+    "hint": "Check capacity before starting the process.",
+    "steps": [
+      "Declare container requests",
+      "Compare them against node budgets",
+      "Assign the Pod to a node",
+      "Enforce configured limits at runtime"
+    ],
+    "explanation": "Requests guide the placement decision. Limits operate as the containers run."
+  }
+]

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pizza-lunch-shift
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: pizza-lunch-shift
+  template:
+    metadata:
+      labels:
+        app: pizza-lunch-shift
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: cook
+          image: busybox:1.37.0
+          command: ["sleep", "3600"]
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: pizza-lunch-shift
+spec:
+  scaleTargetRef:
+    name: pizza-lunch-shift
+  minReplicaCount: 0
+  maxReplicaCount: 3
+  triggers:
+    - type: cron
+      metadata:
+        timezone: Etc/UTC
+        start: "0 11 * * *"
+        end: "0 14 * * *"
+        desiredReplicas: "2"

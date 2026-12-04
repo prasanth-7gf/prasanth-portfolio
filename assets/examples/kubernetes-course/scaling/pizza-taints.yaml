@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pizza-walk-in
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: cook
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pizza-reserved-cook
+spec:
+  automountServiceAccountToken: false
+  tolerations:
+    - key: course.pizza/oven
+      operator: Equal
+      value: reserved
+      effect: NoSchedule
+  containers:
+    - name: cook
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]

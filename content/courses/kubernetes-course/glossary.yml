@@ -94,3 +94,27 @@ cron-job: {"term":"CronJob","kitchen":"Calendar of future report tasks","meaning
 cron-schedule: {"term":"Cron schedule","kitchen":"Clock rule on the kitchen calendar","meaning":"A five-field expression for minute, hour, day of month, month, and day of week.","icon":"image"}
 concurrency-policy: {"term":"Concurrency policy","kitchen":"Rule for overlapping report tasks","meaning":"Controls whether the same CronJob's scheduled runs can overlap.","icon":"api"}
 starting-deadline: {"term":"Starting deadline","kitchen":"Latest time to begin a late report","meaning":"Limits how late a missed CronJob occurrence may start.","icon":"api"}
+resource-request: {"term":"Resource request","kitchen":"Room the cook asks for","meaning":"CPU or memory that the scheduler accounts for when placing a container.","icon":"api"}
+resource-limit: {"term":"Resource limit","kitchen":"Maximum oven time or space","meaning":"A runtime boundary for a resource such as CPU or memory.","icon":"container"}
+allocatable: {"term":"Allocatable","kitchen":"Station space available to cooks","meaning":"Node resources that Kubernetes makes available for Pods.","icon":"node"}
+cpu-throttling: {"term":"CPU throttling","kitchen":"Pauses when oven time runs out","meaning":"A process receives less CPU time when a CPU limit is enforced.","icon":"container"}
+node-affinity: {"term":"Node affinity","kitchen":"Rule that chooses stations","meaning":"Matches node labels using hard rules or scoring preferences.","icon":"node"}
+taint: {"term":"Taint","kitchen":"Sign reserving a station","meaning":"A node rule that repels Pods unless they tolerate it.","icon":"node"}
+toleration: {"term":"Toleration","kitchen":"Badge that passes the sign","meaning":"Lets a Pod pass a matching taint check.","icon":"api"}
+startup-probe: {"term":"Startup probe","kitchen":"Is the oven heated?","meaning":"A check that must succeed before other configured probes begin.","icon":"container"}
+readiness-probe: {"term":"Readiness probe","kitchen":"Can the cook take orders?","meaning":"Reports whether a Pod is ready for new traffic.","icon":"api"}
+liveness-probe: {"term":"Liveness probe","kitchen":"Has the cook stopped making progress?","meaning":"Can cause the kubelet to restart the container after repeated failures.","icon":"api"}
+horizontal-autoscaling: {"term":"HorizontalPodAutoscaler","kitchen":"Manager who changes the cook count","meaning":"Changes a workload's desired replica count based on metrics.","icon":"pod"}
+metrics-server: {"term":"Metrics Server","kitchen":"Kitchen activity meter","meaning":"Supplies recent CPU and memory metrics for Kubernetes workloads.","icon":"api"}
+cpu-utilization: {"term":"CPU utilization","kitchen":"Used oven time compared with booked time","meaning":"For an HPA CPU utilization target it compares measured CPU to requested CPU.","icon":"container"}
+keda: {"term":"KEDA","kitchen":"Staffing helper that reads event signals","meaning":"Adds event signals and scaling controls for workloads.","icon":"api"}
+scaled-object: {"term":"ScaledObject","kitchen":"Staffing rule linked to a signal","meaning":"KEDA resource that connects a scale target to configured triggers.","icon":"api"}
+vertical-autoscaling: {"term":"VerticalPodAutoscaler","kitchen":"Station sizing helper","meaning":"Recommends resource settings for the containers in a workload and can apply them in supported modes.","icon":"container"}
+recommendation: {"term":"VPA recommendation","kitchen":"Suggested station size","meaning":"CPU or memory advice for a particular container.","icon":"api"}
+update-mode: {"term":"VPA update mode","kitchen":"Permission to resize a station","meaning":"Controls how VPA recommendations can change a workload.","icon":"api"}
+node-autoscaling: {"term":"Node autoscaling","kitchen":"Add or remove kitchen stations","meaning":"Changes available node capacity in response to scheduling needs and policy.","icon":"node"}
+unschedulable: {"term":"Unschedulable","kitchen":"No suitable station for the ticket","meaning":"The scheduler cannot currently find a node satisfying the Pod's requirements.","icon":"pod"}
+pod-anti-affinity: {"term":"Pod anti-affinity","kitchen":"Keep matching cooks apart","meaning":"Places or prefers matching Pods in separate topology locations.","icon":"pod"}
+disruption-budget: {"term":"PodDisruptionBudget","kitchen":"Minimum working counters for maintenance","meaning":"Limits how many matching Pods may be voluntarily evicted through the Eviction API.","icon":"api"}
+voluntary-disruption: {"term":"Voluntary disruption","kitchen":"Planned interruption","meaning":"Maintenance can deliberately interrupt Pods through a budget-aware path.","icon":"node"}
+eviction: {"term":"Eviction","kitchen":"Request to close one counter","meaning":"An API operation that removes a Pod and can check its disruption budget.","icon":"api"}

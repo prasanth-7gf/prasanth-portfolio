@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Where do you set a taint?",
+    "hint": "The sign sits at the station.",
+    "explanation": "The taint is a rule on the node.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "On the node",
+        "feedback": "Correct. It can repel Pods."
+      },
+      {
+        "label": "On the Pod",
+        "feedback": "The Pod carries the toleration."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Does a matching toleration guarantee the Pod will run on that node?",
+    "hint": "A badge is permission.",
+    "explanation": "It removes one obstacle. Other rules and scoring still apply.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Yes",
+        "feedback": "Capacity and other placement rules still matter."
+      },
+      {
+        "label": "No",
+        "feedback": "Correct. It only tolerates the matching taint."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which effect blocks new placement without evicting existing Pods for that taint?",
+    "hint": "The lab adds a rule for arrivals.",
+    "explanation": "NoSchedule filters new placements.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "NoSchedule",
+        "feedback": "Correct. It blocks new unmatched scheduling."
+      },
+      {
+        "label": "NoExecute",
+        "feedback": "This can also affect Pods already running."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What explains the walk-in staying Pending here?",
+    "hint": "Read the node sign and the Pod's rules.",
+    "explanation": "The single node's taint is not tolerated by that Pod.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "An untolerated taint",
+        "feedback": "Correct. The Pod lacks the matching rule."
+      },
+      {
+        "label": "A missing Service",
+        "feedback": "A Service is not required for scheduling this Pod."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the one-node taint exercise.",
+    "hint": "Set the reserved sign first.",
+    "steps": [
+      "Taint the practice node",
+      "Create both Pods",
+      "Observe the unmatched Pod Pending",
+      "Remove the lab taint and watch it schedule"
+    ],
+    "explanation": "The before and after results isolate the taint as the placement obstacle."
+  }
+]

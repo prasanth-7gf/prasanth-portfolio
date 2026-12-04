@@ -1,0 +1,86 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What changes when a node autoscaler scales up?",
+    "hint": "The empty kitchen needs another station.",
+    "explanation": "It adds node capacity.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The number or capacity of nodes",
+        "feedback": "Correct. New Pods can be placed if a node fits."
+      },
+      {
+        "label": "Only the Deployment's replica field",
+        "feedback": "HPA changes replica count."
+      },
+      {
+        "label": "Only Service DNS",
+        "feedback": "Node scaling does not change the Service's DNS name."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Why does the second Pod wait in this lab?",
+    "hint": "Look at the one-per-hostname rule.",
+    "explanation": "The required anti-affinity needs another node.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "There is only one eligible hostname.",
+        "feedback": "Correct. The other Pod occupies that location."
+      },
+      {
+        "label": "Two replicas must share one hostname.",
+        "feedback": "The rule requires separation."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Can adding a node help any Pending Pod?",
+    "hint": "What if no permitted new node matches?",
+    "explanation": "A new node only helps when it can satisfy the waiting Pod.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Yes",
+        "feedback": "An impossible placement requirement stays impossible."
+      },
+      {
+        "label": "No",
+        "feedback": "Correct. Read the reason and model a suitable node first."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which resource requests guide capacity planning?",
+    "hint": "The scheduler works from explicit reservations.",
+    "explanation": "The scheduler uses Pod requests with placement rules.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "CPU and memory requests",
+        "feedback": "Correct. They help determine if a Pod can fit."
+      },
+      {
+        "label": "The spelling of the Pod name",
+        "feedback": "A name does not reserve capacity."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order a scale-up diagnosis.",
+    "hint": "Read why the Pod is waiting before adding a machine.",
+    "steps": [
+      "Read the FailedScheduling event",
+      "Check whether a new node can satisfy the rule",
+      "Add allowed node capacity",
+      "Verify the Pod landed on a suitable node"
+    ],
+    "explanation": "Adding capacity is useful when it removes the actual placement obstacle."
+  }
+]
