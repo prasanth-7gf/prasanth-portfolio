@@ -23,3 +23,5 @@ Use the [beginner Kubernetes lab](../kubernetes-beginners/index.html) to run NGI
 | Inspect a Helm release or diagnose CI access | [Helm and OIDC](helm-and-oidc/index.html) |
 | Check host or database symptoms | [Linux and PostgreSQL checks](linux-and-database/index.html) |
 | Find a command or flag quickly | [Kubernetes command reference](command-reference/index.html) |
+
+See the [Kubernetes concept roadmap](../kubernetes-roadmap/index.html) for the full checklist, advanced labs and 60-day study plan.

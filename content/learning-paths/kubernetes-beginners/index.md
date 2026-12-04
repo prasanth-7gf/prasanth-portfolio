@@ -16,3 +16,5 @@ You'll build a small Kubernetes lab on your own computer, deploy a web server, a
 Start with the first lesson if Kubernetes is new to you. The lab uses Minikube and Docker Desktop, so you can practice without an AWS account. Basic terminal commands are enough to get started.
 
 After the lab, continue with [Kubernetes from rollout to request](../kubernetes-delivery/index.html) to learn about rollout status, request routing, and autoscaling.
+
+See the [Kubernetes concept roadmap](../kubernetes-roadmap/index.html) for the full checklist, advanced labs and 60-day study plan.
