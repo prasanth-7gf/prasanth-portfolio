@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Why can both teams use the name lunch-tray?",
+    "hint": "The full address includes a shelf.",
+    "explanation": "A Pod name is scoped to its namespace.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "They use different namespaces.",
+        "feedback": "Correct. The Pod names are in separate scopes."
+      },
+      {
+        "label": "Pods can duplicate names anywhere.",
+        "feedback": "Names must be unique for that kind within a namespace."
+      },
+      {
+        "label": "The namespace creates a new cluster.",
+        "feedback": "Both namespaces are in the same cluster."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which item is cluster scoped?",
+    "hint": "It represents a machine in the cluster.",
+    "explanation": "Nodes belong to the cluster rather than one namespace.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "A Pod",
+        "feedback": "A Pod belongs to a namespace."
+      },
+      {
+        "label": "A Node",
+        "feedback": "Correct. A node can run workload Pods from multiple namespaces."
+      },
+      {
+        "label": "A namespaced Service",
+        "feedback": "A Service belongs to a namespace."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command lists Pods in all namespaces?",
+    "hint": "Use the flag that means all namespaces.",
+    "explanation": "-A includes Pods from all namespaces you can list.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab get pods -A",
+        "feedback": "Correct. This includes all namespaces."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get pods",
+        "feedback": "This selects only default."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get namespaces",
+        "feedback": "This lists namespaces without listing the Pods inside."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A fresh namespace alone stops traffic from another namespace.",
+    "hint": "A shelf label does not lock a door.",
+    "explanation": "Use a suitable network policy to restrict traffic.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Naming scope alone does not block that traffic."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Network rules do that separately."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Identify the right lunch-tray before changing it.",
+    "hint": "Start with the widest part of the address.",
+    "steps": [
+      "Confirm the pizza-lab context",
+      "Choose the team namespace",
+      "Find the Pod name in that namespace",
+      "Make the intended change"
+    ],
+    "explanation": "A cluster, namespace, and name together identify the Pod you want."
+  }
+]

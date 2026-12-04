@@ -1,0 +1,90 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What should you wait for in this one-time baking lab?",
+    "hint": "The cook should finish and stop.",
+    "explanation": "Wait for the Pod's Succeeded phase.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Succeeded",
+        "feedback": "Correct. The work finished normally."
+      },
+      {
+        "label": "Pending",
+        "feedback": "The tray is still waiting."
+      },
+      {
+        "label": "Ready forever",
+        "feedback": "This task exits after it finishes."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which container starts after the regular init container finishes?",
+    "hint": "Read the names prep and bake.",
+    "explanation": "The app container named bake starts after prep completes.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "prep",
+        "feedback": "This is the first container to run."
+      },
+      {
+        "label": "bake",
+        "feedback": "Correct. This is the app container."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads the prep container's output?",
+    "hint": "Choose a container with -c.",
+    "explanation": "The -c prep flag reads the specified setup container.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default get pod lifecycle-tray",
+        "feedback": "This shows the Pod list."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default logs lifecycle-tray -c prep",
+        "feedback": "Correct. It selects prep by name."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default logs lifecycle-tray -c bake",
+        "feedback": "This reads the bake output."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Completed is the API phase name for this Pod.",
+    "hint": "Compare the get table with .status.phase.",
+    "explanation": "Completed is a display value. The API phase is Succeeded.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Look for Succeeded in the phase field."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. The table can show extra information."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put the one-time tray in order.",
+    "hint": "Setup has to finish before baking starts.",
+    "steps": [
+      "Submit the Pod",
+      "Run the regular init step",
+      "Run the bake container",
+      "Record a Succeeded phase"
+    ],
+    "explanation": "The init step must succeed before app containers start. The successful app exit finishes this Pod."
+  }
+]

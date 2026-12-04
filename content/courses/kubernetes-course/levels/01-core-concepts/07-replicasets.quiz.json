@@ -1,0 +1,95 @@
+[
+  {
+    "type": "choice",
+    "prompt": "A ReplicaSet asks for two Pods and sees one. What does it do?",
+    "hint": "It compares the count with the shift sheet.",
+    "explanation": "It creates a matching Pod from the template.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "It creates one matching Pod.",
+        "feedback": "Correct. That closes the gap toward two."
+      },
+      {
+        "label": "It changes the requested count to one.",
+        "feedback": "Observed state does not normally change the desired count."
+      },
+      {
+        "label": "It recreates the deleted Pod under the same name.",
+        "feedback": "A replacement gets its own generated name."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which part describes a new Pod's containers?",
+    "hint": "Think of the pattern for a new tray.",
+    "explanation": "The Pod template is the pattern for each replacement.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "The selector",
+        "feedback": "It describes what matches."
+      },
+      {
+        "label": "The Pod template",
+        "feedback": "Correct. The template defines what a new Pod looks like."
+      },
+      {
+        "label": "The replica count",
+        "feedback": "The count says how many copies you want."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which pair must match for the file to be accepted?",
+    "hint": "A new tray's tag must satisfy the set's rule.",
+    "explanation": "The selector must match the Pod template labels.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Selector app: other and template app: pizza-crew.",
+        "feedback": "Those values do not match."
+      },
+      {
+        "label": "Selector app: pizza-crew and template app: pizza-crew.",
+        "feedback": "Correct. Each template Pod satisfies this rule."
+      },
+      {
+        "label": "Selector app: pizza-crew and metadata.name: pizza-crew.",
+        "feedback": "The set's name does not set its Pods' labels."
+      }
+    ],
+    "code": "spec:\n  selector:\n    matchLabels:\n      app: pizza-crew\n  template:\n    metadata:\n      labels:\n        app: pizza-crew"
+  },
+  {
+    "type": "boolean",
+    "prompt": "Deleting a managed Pod usually removes the ReplicaSet too.",
+    "hint": "The shift sheet is still there.",
+    "explanation": "Deleting a Pod leaves the ReplicaSet's requested count in place.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The resource being deleted is the child Pod."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. The set still manages its Pods."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the replacement after a Pod goes away.",
+    "hint": "Start with what changed.",
+    "steps": [
+      "Remove one managed Pod",
+      "Observe fewer matching Pods",
+      "Create one Pod from the template",
+      "Return to the requested count"
+    ],
+    "explanation": "The controller sees the actual state and creates a new resource when it sees a gap."
+  }
+]

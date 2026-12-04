@@ -104,7 +104,7 @@ def check_course(browser, base, width):
     home = base + "cource/kubernetes-course/"
     page.goto(home)
     expect(page.locator("[data-course-lesson]")).to_have_count(65)
-    expect(page.locator("[data-course-lesson-link]")).to_have_count(8)
+    expect(page.locator("[data-course-lesson-link]")).to_have_count(15)
     expect(page.locator("[data-course-resume]")).to_have_text("Start learning")
     page.locator("[data-course-search]").fill("nginx-no-match")
     expect(page.locator("[data-course-search-status]")).to_have_text("0 matching lessons")
@@ -180,13 +180,13 @@ def check_course(browser, base, width):
 
 
 
-def check_foundations(browser, base):
+def check_level(browser, base, level, lesson_count):
     context = browser.new_context(viewport={"width": 320, "height": 900}, color_scheme="dark")
     page = context.new_page()
     home = base + "cource/kubernetes-course/"
     page.goto(home)
-    level_links = page.locator("#level-0 [data-course-lesson-link]").evaluate_all("(links) => links.map(link => link.href)")
-    assert len(level_links) == 7
+    level_links = page.locator(f"#level-{level} [data-course-lesson-link]").evaluate_all("(links) => links.map(link => link.href)")
+    assert len(level_links) == lesson_count
     for href in level_links:
         page.goto(href)
         expect(page.locator("figure[data-course-diagram] svg[role=img]")).to_have_count(2)
@@ -196,7 +196,7 @@ def check_foundations(browser, base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         for download in page.locator("a[download]").evaluate_all("(links) => links.map(link => link.href)"):
             assert page.request.get(download).ok
-    page.get_by_role("link", name="Take the Level 0 test").click()
+    page.get_by_role("link", name=f"Take the Level {level} test").click()
     quiz = page.locator("[data-quiz]")
     questions = json.loads(quiz.locator("[data-quiz-questions]").text_content())
     assert len(questions) == 12
@@ -228,8 +228,8 @@ def check_foundations(browser, base):
     expect(quiz.locator("[data-quiz-body] h3")).to_have_text("Score: 12 of 12")
     expect(quiz.locator("[data-quiz-body]")).to_contain_text("Next level badge unlocked")
     page.goto(home)
-    expect(page.locator("[data-level-score=level-0]")).to_have_text("Best: 12/12")
-    expect(page.locator("[data-level-badge=level-0]")).to_have_text("✓ Badge unlocked")
+    expect(page.locator(f"[data-level-score=level-{level}]")).to_have_text("Best: 12/12")
+    expect(page.locator(f"[data-level-badge=level-{level}]")).to_have_text("✓ Badge unlocked")
     context.close()
 
 
@@ -244,7 +244,8 @@ if __name__ == "__main__":
                 check(browser, base, width)
                 check_course(browser, base, width)
                 print(f"Passed at {width}px")
-            check_foundations(browser, base)
+            check_level(browser, base, 0, 7)
+            check_level(browser, base, 1, 8)
         finally:
             browser.close()
             server.shutdown()

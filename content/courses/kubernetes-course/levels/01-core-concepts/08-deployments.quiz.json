@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which change starts a Deployment rollout?",
+    "hint": "Look for an edit inside the tray pattern.",
+    "explanation": "Changing the Pod template starts a rollout.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Change an environment value in the Pod template.",
+        "feedback": "Correct. The Pod template now differs."
+      },
+      {
+        "label": "Read the Deployment's history.",
+        "feedback": "This does not change the template."
+      },
+      {
+        "label": "Read the Pod logs.",
+        "feedback": "This just reads output."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which object creates the application's Pods under a Deployment?",
+    "hint": "The manager gives the headcount sheet its goal.",
+    "explanation": "The Deployment manages ReplicaSets, which create their Pods.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The Deployment's ReplicaSet",
+        "feedback": "Correct. It reconciles its Pod count."
+      },
+      {
+        "label": "A Service",
+        "feedback": "It routes traffic to a group of selected Pods."
+      },
+      {
+        "label": "An image registry",
+        "feedback": "It stores images."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command asks for the previous revision?",
+    "hint": "Choose the command that undoes a saved rollout.",
+    "explanation": "rollout undo requests the earlier Pod template.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default rollout history deployment/pizza-release",
+        "feedback": "This lists revisions."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default rollout undo deployment/pizza-release",
+        "feedback": "Correct. This requests a rollback."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default rollout status deployment/pizza-release",
+        "feedback": "This watches the current rollout."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A Deployment rollback undoes all database edits made by the app.",
+    "hint": "Think about what a Pod template can change.",
+    "explanation": "The rollback restores a template, not external side effects.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Database writes need their own recovery plan."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. A rollback changes how new Pods run."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put a safe rollback in order.",
+    "hint": "Review what changed before deciding to undo it.",
+    "steps": [
+      "Inspect rollout history",
+      "Request the rollback",
+      "Wait for rollout status",
+      "Verify the restored setting and app health"
+    ],
+    "explanation": "Use the saved revision, wait for its Pods, and verify what the restored app does."
+  }
+]

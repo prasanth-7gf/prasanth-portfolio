@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pizza-release
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: pizza-release
+  template:
+    metadata:
+      labels:
+        app: pizza-release
+    spec:
+      containers:
+        - name: pizza-web
+          image: nginx:1.28-alpine
+          env:
+            - name: MENU_VERSION
+              value: "v1"
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80

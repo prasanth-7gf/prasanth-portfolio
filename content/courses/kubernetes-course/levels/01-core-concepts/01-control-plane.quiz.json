@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which part receives a normal kubectl request?",
+    "hint": "Find the order window.",
+    "explanation": "The API server accepts cluster API requests.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "etcd",
+        "feedback": "etcd stores the underlying records."
+      },
+      {
+        "label": "API server",
+        "feedback": "This is the API front door."
+      },
+      {
+        "label": "scheduler",
+        "feedback": "The scheduler chooses nodes for Pods."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What is etcd in the pizza story?",
+    "hint": "Think about where the desk keeps records.",
+    "explanation": "etcd stores Kubernetes cluster data.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The record book",
+        "feedback": "Yes. It stores the cluster's records."
+      },
+      {
+        "label": "The station picker",
+        "feedback": "That role belongs to the scheduler."
+      },
+      {
+        "label": "The container kitchen kit",
+        "feedback": "The kit is a container image."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "The scheduler directly starts the container process.",
+    "hint": "A decision about the station and the cook's work are separate.",
+    "explanation": "The scheduler assigns a node. The agent on that node arranges container startup.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The scheduler records placement instead."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Startup happens on the node."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command checks local API readiness?",
+    "hint": "The readiness URL is /readyz.",
+    "explanation": "The raw endpoint checks whether the API server is ready to accept traffic.",
+    "answer": 2,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab get nodes",
+        "feedback": "This returns node records."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n kube-system get pods",
+        "feedback": "This lists system Pods."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get --raw=/readyz",
+        "feedback": "Correct. It queries the API server's readiness path."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the path for a new managed app.",
+    "hint": "Before choosing a station, the cluster needs a Pod to place.",
+    "steps": [
+      "Submit the desired resources",
+      "Save the request through the API",
+      "Create an unscheduled Pod",
+      "Assign the Pod to a node"
+    ],
+    "explanation": "The controllers create the Pod from the requested state. The scheduler sees the new Pod and assigns it."
+  }
+]

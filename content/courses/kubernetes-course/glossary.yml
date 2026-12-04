@@ -43,3 +43,14 @@ manifest: {term: Manifest, kitchen: Order slip for the restaurant, meaning: A fi
 desired-state: {term: Desired state, kitchen: Requested headcount, meaning: What you asked Kubernetes to create or keep running., icon: image}
 controller: {term: Controller, kitchen: Manager who checks the kitchen, meaning: A program that tries to move the cluster from its current state toward the requested state., icon: api}
 context: {term: Context, kitchen: Address on the order, meaning: A named choice of cluster and user settings that kubectl can use., icon: node}
+controller-manager: {term: Controller manager, kitchen: Desk hosting the supervisors, meaning: Runs controllers that check and reconcile different parts of the cluster., icon: api}
+container-runtime: {term: Container runtime, kitchen: Cook who opens and uses the kit, meaning: Software on a node that runs containers., icon: container}
+kube-proxy: {term: kube-proxy, kitchen: Counter routing rules, meaning: A component that helps implement Service routes on some clusters., icon: network}
+network-plugin: {term: Network plugin, kitchen: Paths between stations, meaning: Sets up networking so Pods can send and receive traffic., icon: network}
+pod-phase: {term: Pod phase, kitchen: Broad stage of an order, meaning: A high-level summary of the Pod's lifecycle., icon: pod}
+restart-policy: {term: Restart policy, kitchen: Rule for trying the cook's task again, meaning: Helps decide when to restart a container that has exited., icon: api}
+replica: {term: Replica, kitchen: One matching tray, meaning: One copy of a workload., icon: pod}
+pod-template: {term: Pod template, kitchen: Pattern for a tray, meaning: The instructions a controller uses to create new Pods., icon: image}
+revision: {term: Revision, kitchen: Saved menu version, meaning: A saved version of a Deployment's Pod template., icon: image}
+rolling-update: {term: Rolling update, kitchen: Replace trays in stages, meaning: Brings up the new Pods and scales down the old ones in steps., icon: pod}
+rollback: {term: Rollback, kitchen: Return to an earlier menu, meaning: Requests an earlier saved Pod template for a Deployment., icon: api}

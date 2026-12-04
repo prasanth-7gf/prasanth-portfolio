@@ -1,0 +1,233 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which control-plane part chooses a node for a new Pod?",
+    "hint": "Find the station picker.",
+    "explanation": "The scheduler selects a node for a Pod that needs an assignment.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubelet",
+        "feedback": "It looks after Pods after a node is chosen."
+      },
+      {
+        "label": "scheduler",
+        "feedback": "Correct. It records which node should run the Pod."
+      },
+      {
+        "label": "etcd",
+        "feedback": "It stores cluster records."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which pair keeps the records and accepts requests to read them?",
+    "hint": "Match the record book and order window.",
+    "explanation": "The API server accepts requests; etcd stores cluster data.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "etcd and API server",
+        "feedback": "Correct. They fill those roles."
+      },
+      {
+        "label": "kube-proxy and scheduler",
+        "feedback": "Those roles handle Service routing and placement."
+      },
+      {
+        "label": "kubelet and container runtime",
+        "feedback": "These help run Pods on a node."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "How do you see the node that runs worker-tray?",
+    "hint": "Ask for the wide Pod listing.",
+    "explanation": "The wide output includes a NODE column.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default logs worker-tray",
+        "feedback": "This reads app output."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get pod worker-tray -o wide",
+        "feedback": "Correct. It reads status and placement."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get --raw=/readyz",
+        "feedback": "This checks the API server."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does a Pod place together?",
+    "hint": "The tray can carry more than one working kit.",
+    "explanation": "A Pod groups containers on one node.",
+    "answer": 2,
+    "options": [
+      {
+        "label": "Namespaces on several nodes",
+        "feedback": "Namespaces are logical areas in a cluster."
+      },
+      {
+        "label": "Several independent clusters",
+        "feedback": "A Pod is a workload object in one cluster."
+      },
+      {
+        "label": "One or more containers on one node",
+        "feedback": "Correct. Kubernetes places the whole Pod together."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "The kubectl STATUS column must always equal the Pod phase.",
+    "hint": "Remember the finished baking lab.",
+    "explanation": "The table can show Completed while the phase is Succeeded.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The column may show a more useful display reason."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Compare .status.phase when you need the API value."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What happens when you change station=prep to station=counter?",
+    "hint": "A filter reads the new tag.",
+    "explanation": "The Pod begins to match the counter selector.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "It joins the counter selector result.",
+        "feedback": "Correct. The value now matches."
+      },
+      {
+        "label": "Its name changes to counter.",
+        "feedback": "A label does not change the object's name."
+      },
+      {
+        "label": "It switches namespaces.",
+        "feedback": "Changing a label does not move the resource."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command checks lunch-tray on Team B's shelf?",
+    "hint": "Use the name and the correct namespace.",
+    "explanation": "-n pizza-team-b selects the intended scope.",
+    "answer": 2,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default get pod lunch-tray",
+        "feedback": "This searches default."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-team-a get pod lunch-tray",
+        "feedback": "This selects Team A."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n pizza-team-b get pod lunch-tray",
+        "feedback": "Correct. It selects Team B's Pod."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "What fixes this ReplicaSet template?",
+    "hint": "The new Pod must satisfy the selector.",
+    "explanation": "Set the template's app label to pizza-crew.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Change the template app label to pizza-crew.",
+        "feedback": "Correct. The new Pods match the selector."
+      },
+      {
+        "label": "Change the ReplicaSet name to other.",
+        "feedback": "The set's name does not set its Pods' labels."
+      },
+      {
+        "label": "Remove the template labels.",
+        "feedback": "The template would still fail to match the selector."
+      }
+    ],
+    "code": "spec:\n  selector:\n    matchLabels:\n      app: pizza-crew\n  template:\n    metadata:\n      labels:\n        app: other"
+  },
+  {
+    "type": "order",
+    "prompt": "Order the work that starts a Pod on a node.",
+    "hint": "An assignment comes before the runtime's work.",
+    "steps": [
+      "The scheduler assigns the Pod",
+      "The kubelet sees the assignment",
+      "The runtime starts the container",
+      "The kubelet reports status"
+    ],
+    "explanation": "The scheduler assigns the Pod. The kubelet coordinates local startup and reports what happened."
+  },
+  {
+    "type": "choice",
+    "prompt": "What happens when you delete one Pod managed by a ReplicaSet?",
+    "hint": "The required count still exists.",
+    "explanation": "The ReplicaSet restores the count by creating a fresh Pod.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Its template is automatically rolled back.",
+        "feedback": "Deleting one Pod does not change the template."
+      },
+      {
+        "label": "A replacement Pod is created.",
+        "feedback": "Correct. The ReplicaSet still wants the same count."
+      },
+      {
+        "label": "The count permanently drops by one.",
+        "feedback": "The observed count drops for a time. The requested count stays the same."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put the release check and rollback in order.",
+    "hint": "A rollback starts a rollout of its own.",
+    "steps": [
+      "Apply the new Pod template",
+      "Inspect the rollout and app response",
+      "Request the previous revision if needed",
+      "Wait and verify the restored app"
+    ],
+    "explanation": "Verify changes using rollout status and app behavior, including after an undo."
+  },
+  {
+    "type": "choice",
+    "prompt": "What does a Deployment rollback restore?",
+    "hint": "Think of the shift manager's saved menu.",
+    "explanation": "It restores a saved Pod template.",
+    "answer": 2,
+    "options": [
+      {
+        "label": "All external database writes",
+        "feedback": "Those require their own recovery plan."
+      },
+      {
+        "label": "The same Pod identities from the old release",
+        "feedback": "A rollout can create new Pods from that template."
+      },
+      {
+        "label": "An earlier Pod template",
+        "feedback": "Correct. The earlier instructions are requested again."
+      }
+    ]
+  }
+]

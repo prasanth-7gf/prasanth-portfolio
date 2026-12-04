@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which node program asks the runtime to start a container?",
+    "hint": "Think of the station supervisor.",
+    "explanation": "The kubelet looks after Pods assigned to its node.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The kubelet",
+        "feedback": "Correct. It works with the container runtime."
+      },
+      {
+        "label": "etcd",
+        "feedback": "That stores cluster data."
+      },
+      {
+        "label": "The scheduler",
+        "feedback": "It selects the node but does not start containers."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which tool does the actual work of starting a container?",
+    "hint": "It runs images at the node.",
+    "explanation": "The container runtime starts container processes.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The container runtime",
+        "feedback": "Correct. Examples include containerd and CRI-O."
+      },
+      {
+        "label": "A Service",
+        "feedback": "A Service offers a stable address."
+      },
+      {
+        "label": "The controller manager",
+        "feedback": "It runs cluster control loops."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "How does this lab show the node assigned to worker-tray?",
+    "hint": "Look for the Pod list with extra columns.",
+    "explanation": "The wide Pod listing includes a NODE column.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab get --raw=/readyz",
+        "feedback": "That reads API readiness."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get pod worker-tray -o wide",
+        "feedback": "Yes. The wide output includes the node."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default logs worker-tray",
+        "feedback": "This shows app output, not the placement column."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Every Kubernetes network implementation must run kube-proxy.",
+    "hint": "Some network implementations replace its Service rules.",
+    "explanation": "A supported alternate implementation can provide Service routing.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Some clusters use a replacement for kube-proxy."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Check the cluster's actual network setup."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the worker's startup job.",
+    "hint": "The station assignment comes first.",
+    "steps": [
+      "The Pod is assigned to a node",
+      "The kubelet observes the assignment",
+      "The runtime starts the containers",
+      "The kubelet reports their status"
+    ],
+    "explanation": "An assignment tells the kubelet which workload to start using its runtime."
+  }
+]

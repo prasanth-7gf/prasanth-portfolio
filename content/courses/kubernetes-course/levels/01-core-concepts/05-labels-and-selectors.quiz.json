@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which part of station=counter is the key?",
+    "hint": "Read the left side.",
+    "explanation": "The key names the category.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "station",
+        "feedback": "Yes. It names the category."
+      },
+      {
+        "label": "counter",
+        "feedback": "That is its value."
+      },
+      {
+        "label": "counter-tray",
+        "feedback": "That is a Pod name."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command lists matching counter Pods?",
+    "hint": "Use a selector with -l.",
+    "explanation": "Use -l station=counter to match that label.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default get pods -l station=counter",
+        "feedback": "Correct. It filters by this key and value."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get pod counter",
+        "feedback": "This attempts to look up one Pod by name."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get pods --show-labels",
+        "feedback": "This displays labels but does not choose a matching subset."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Can two Pods in one namespace have the same station label?",
+    "hint": "Both trays can go to the counter.",
+    "explanation": "Yes. Labels are meant to group resources.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "Yes",
+        "feedback": "Correct. Shared label values make grouping possible."
+      },
+      {
+        "label": "No",
+        "feedback": "Names have uniqueness rules. Labels can repeat."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What happens when prep-tray's station label changes to counter?",
+    "hint": "Run the same filter again.",
+    "explanation": "It starts matching the counter selector.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "The Pod is renamed.",
+        "feedback": "Changing a label does not change metadata.name."
+      },
+      {
+        "label": "The counter selector now includes it.",
+        "feedback": "Correct. The label matches."
+      },
+      {
+        "label": "Kubernetes must restart the app.",
+        "feedback": "Changing a Pod label does not by itself restart its containers."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Check a selector that returns nothing.",
+    "hint": "Look before you change a tag.",
+    "steps": [
+      "Read the selector rule",
+      "List the Pods and show labels",
+      "Compare keys and values",
+      "Correct the intended label or rule"
+    ],
+    "explanation": "Comparing the actual tags with the rule tells you which part is wrong."
+  }
+]
