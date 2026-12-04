@@ -2,7 +2,7 @@
 title: Kubernetes from rollout to request
 summary: Follow an image into a Deployment, through a Service, and into the autoscaler.
 level: Intermediate
-order: 2
+order: 3
 visual:
   scene: page
   caption: A pod can be running yet unreachable. Readiness, routing and CPU each answer a different question

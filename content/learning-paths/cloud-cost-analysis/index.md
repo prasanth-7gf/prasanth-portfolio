@@ -2,7 +2,7 @@
 title: Reading a cloud bill
 summary: Build a comparable baseline, explain a cost movement and document the evidence.
 level: Foundational
-order: 3
+order: 4
 visual:
   scene: page
   caption: A cost explanation starts with comparable periods and ends with a usage record that accounts
