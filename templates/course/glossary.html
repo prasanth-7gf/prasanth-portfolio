@@ -1,0 +1,18 @@
+{% extends "course/layout.html" %}
+{% block course_main %}
+<div class="course-article">
+  <header class="course-lesson-head">
+    <p class="course-label">Course glossary</p>
+    <h1>The pizza restaurant map</h1>
+    <p>Use the restaurant words to remember what each piece of Kubernetes does.</p>
+  </header>
+  <dl class="course-glossary">
+    {% for key, term in course.glossary|dictsort %}
+    <div id="{{ key }}" class="course-panel">
+      <dt>{{ term.term }}</dt>
+      <dd><strong>{{ term.kitchen }}</strong> · {{ term.meaning }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</div>
+{% endblock %}

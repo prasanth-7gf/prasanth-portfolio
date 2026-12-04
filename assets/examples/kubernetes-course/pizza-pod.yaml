@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pizza-tray
+spec:
+  containers:
+    - name: pizza-web
+      image: nginx:1.28-alpine
+      ports:
+        - containerPort: 80

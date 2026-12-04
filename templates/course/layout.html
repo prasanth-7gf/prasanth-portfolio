@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block scripts %}
+<link rel="stylesheet" href="{{ link('assets/learning.css') }}">
+<link rel="stylesheet" href="{{ link('assets/course/course.css') }}">
+<script defer src="{{ link('assets/course/progress.js') }}"></script>
+<script defer src="{{ link('assets/course/course.js') }}"></script>
+{% block course_scripts %}{% endblock %}
+{% endblock %}
+{% block main %}
+<div class="shell course-shell">
+  <nav class="course-crumb" aria-label="Course breadcrumbs">
+    <a href="{{ link('learning-paths/index.html') }}">Learning paths</a>
+    {% if url != course.url %}<a href="{{ link(course.url) }}">Course home</a>{% endif %}
+  </nav>
+  {% block course_main %}{% endblock %}
+</div>
+{% endblock %}

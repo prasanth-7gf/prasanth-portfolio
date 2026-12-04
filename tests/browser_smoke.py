@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import re
 import shutil
 from threading import Thread
 
@@ -93,6 +94,89 @@ def check(browser, base, width):
     context.close()
 
 
+
+def check_course(browser, base, width):
+    context = browser.new_context(viewport={"width": width, "height": 900}, color_scheme="light")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    home = base + "cource/kubernetes-course/"
+    page.goto(home)
+    expect(page.locator("[data-course-lesson]")).to_have_count(65)
+    expect(page.locator("[data-course-lesson-link]")).to_have_count(1)
+    page.locator("[data-course-search]").fill("nginx-no-match")
+    expect(page.locator("[data-course-search-status]")).to_have_text("0 matching lessons")
+    page.locator("[data-course-search]").fill("Pods")
+    assert page.locator("[data-course-lesson]:visible").count() < 65
+    page.locator("[data-course-search]").fill("")
+    page.locator("[data-course-resume]").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Pods: run your first order tray")
+    expect(page.locator("figure[data-course-diagram] svg[role=img]")).to_have_count(2)
+    expect(page.locator("a[download]")).to_have_attribute("href", re.compile(r"pizza-pod\.yaml$"))
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    sidebar = page.locator("[data-course-sidebar]")
+    if width < 861:
+        assert not sidebar.evaluate("(element) => element.open")
+        sidebar.locator("summary").press("Enter")
+        assert sidebar.evaluate("(element) => element.open")
+        sidebar.locator("summary").press("Enter")
+    else:
+        expect(sidebar.locator("a[aria-current=page]")).to_have_count(1)
+    scene = page.locator("[data-course-diagram]").first
+    scene.locator("[data-diagram-next]").press("Enter")
+    expect(scene.locator("[data-diagram-caption]")).to_contain_text("Step 2 of 4")
+    scene.locator("[data-diagram-back]").press("Enter")
+    expect(scene.locator("[data-diagram-caption]")).to_contain_text("Step 1 of 4")
+    page.get_by_role("button", name="Dark mode").click()
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    if width == 1440:
+        quiz = page.locator("[data-quiz]")
+        quiz.locator("[data-quiz-hint]").click()
+        expect(quiz.locator("[data-quiz-hint-box]")).to_be_visible()
+        for index in (0, 0, 0, 1):
+            quiz.get_by_role("radio").nth(index).check()
+            quiz.locator("[data-quiz-check]").click()
+            quiz.locator("[data-quiz-next]").click()
+        # Put the reversed steps in order using the same buttons a learner uses.
+        for item in ("Start the local pizza-lab cluster", "Apply the Pod manifest",
+                     "Wait for the Pod to be Ready"):
+            up = quiz.get_by_role("button", name=f"Move {item} up", exact=True)
+            while up.is_enabled():
+                rows = quiz.locator(".course-order li span").all_text_contents()
+                if rows.index(item) == ("Start the local pizza-lab cluster",
+                                        "Apply the Pod manifest",
+                                        "Wait for the Pod to be Ready").index(item):
+                    break
+                up.press("Enter")
+        quiz.locator("[data-quiz-check]").click()
+        quiz.locator("[data-quiz-next]").click()
+        expect(quiz.locator("[data-quiz-body] h3")).to_have_text("Score: 4 of 5")
+        quiz.locator("[data-quiz-retry]").click()
+        expect(quiz.locator("[data-quiz-body] h3")).to_have_text("Question 1 of 5")
+        quiz.get_by_role("radio").nth(1).check()
+        quiz.locator("[data-quiz-check]").click()
+        quiz.locator("[data-quiz-next]").click()
+        expect(quiz.locator("[data-quiz-body] h3")).to_have_text("Score: 5 of 5")
+
+    page.locator("[data-course-complete]").click()
+    page.reload()
+    expect(page.locator("[data-course-complete]")).to_contain_text("Lesson complete")
+    page.goto(home)
+    expect(page.locator("[data-course-total-label]")).to_have_text("1 of 65 complete")
+    expect(page.locator("[data-course-resume]")).to_have_text("Continue where you left off")
+    reset = page.locator("[data-course-reset]")
+    reset.locator("summary").click()
+    reset.locator("[data-cancel-reset]").click()
+    expect(page.locator("[data-course-total-label]")).to_have_text("1 of 65 complete")
+    reset.locator("summary").click()
+    reset.locator("[data-confirm-reset]").click()
+    expect(page.locator("[data-course-total-label]")).to_have_text("0 of 65 complete")
+    assert not errors, errors
+    context.close()
+
+
 if __name__ == "__main__":
     handler = partial(SimpleHTTPRequestHandler, directory=ROOT)
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as p:
@@ -102,6 +186,7 @@ if __name__ == "__main__":
         try:
             for width in [320, 390, 1440]:
                 check(browser, base, width)
+                check_course(browser, base, width)
                 print(f"Passed at {width}px")
         finally:
             browser.close()

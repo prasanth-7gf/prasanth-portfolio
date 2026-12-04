@@ -10,6 +10,7 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
+from courses import render_course
 from visuals import cover_info, prepare_visual
 
 ROOT = Path(__file__).resolve().parent
@@ -92,6 +93,7 @@ def build(out):
         for i, lesson in enumerate(track["lessons"]):
             render(lesson["url"], "reader.html", lesson["title"], "Learning paths", lesson["summary"],
                    entry=lesson, siblings=track["lessons"], position=i, kind="module", track=track)
+    render_course(CONTENT, render)
     shutil.copytree(ROOT / "assets", out / "assets")
     (out / ".nojekyll").touch()
 

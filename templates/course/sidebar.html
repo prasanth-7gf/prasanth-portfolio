@@ -1,0 +1,27 @@
+{% macro sidebar(course, url, link) %}
+<aside class="course-sidebar">
+  <details data-course-sidebar open>
+    <summary>Course lessons</summary>
+    <nav aria-label="Course lessons">
+      {% for level in course.levels %}
+      <div class="course-sidebar-level">
+        <h2>Level {{ level.number }} · {{ level.title }}</h2>
+        <ol>
+          {% for item in level.lessons %}
+          <li data-course-lesson="{{ item.id }}">
+            {% if item.url %}
+            <span class="course-tick" aria-hidden="true" data-course-tick>○</span>
+            <a href="{{ link(item.url) }}" data-course-lesson-link{% if item.url == url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+            <span class="course-sr" data-course-status>{{ "In progress" if item.url == url else "Not started" }}</span>
+            {% else %}
+            <span class="course-muted">{{ item.title }} <small>· Planned</small></span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </nav>
+  </details>
+</aside>
+{% endmacro %}

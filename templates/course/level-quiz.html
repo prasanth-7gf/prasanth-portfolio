@@ -1,0 +1,13 @@
+{% extends "course/layout.html" %}
+{% from "course/sidebar.html" import sidebar %}
+{% from "course/quiz.html" import quiz %}
+{% block course_scripts %}<script defer src="{{ link('assets/course/quiz.js') }}"></script>{% endblock %}
+{% block course_main %}
+<div class="course-reader">
+  {{ sidebar(course, url, link) }}
+  <article class="course-article">
+    <header class="course-lesson-head"><p class="course-label">Level {{ course_level.number }}</p><h1>{{ course_level.title }}</h1></header>
+    {{ quiz(course_level.id, "level", course_level.questions) }}
+  </article>
+</div>
+{% endblock %}

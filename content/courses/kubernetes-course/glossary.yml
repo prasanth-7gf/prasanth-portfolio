@@ -1,0 +1,28 @@
+cluster: {term: Cluster, kitchen: Restaurant, meaning: The machines and management tools that run your apps., icon: node}
+node: {term: Node, kitchen: Kitchen station, meaning: A machine where Pods can run., icon: node}
+control-plane: {term: Control plane, kitchen: Management desk, meaning: The parts of Kubernetes that accept instructions and manage the cluster., icon: api}
+api-server: {term: API server, kitchen: Order window, meaning: Receives requests to read or change Kubernetes resources., icon: api}
+etcd: {term: etcd, kitchen: Record book, meaning: Stores Kubernetes cluster data., icon: api}
+scheduler: {term: Scheduler, kitchen: Station picker, meaning: Assigns a suitable node to an unscheduled Pod., icon: node}
+kubelet: {term: Kubelet, kitchen: Station supervisor, meaning: Makes sure the assigned Pods have their containers running as requested., icon: node}
+image: {term: Container image, kitchen: Packed cooking kit, meaning: The packaged files and instructions used to start a container., icon: image}
+container: {term: Container, kitchen: Open kit at work, meaning: A running program with its own execution environment., icon: container}
+pod: {term: Pod, kitchen: Order tray, meaning: The smallest unit Kubernetes places. It holds one or more containers., icon: pod}
+init-container: {term: Init container, kitchen: Setup worker, meaning: A regular init container completes setup before the app containers start., icon: container}
+namespace: {term: Namespace, kitchen: Labeled section, meaning: Groups many kinds of resources and gives their names a scope., icon: api}
+deployment: {term: Deployment, kitchen: Shift manager, meaning: Manages updates and the desired number of app Pods through ReplicaSets., icon: api}
+replicaset: {term: ReplicaSet, kitchen: Headcount sheet, meaning: Keeps the requested number of matching Pods present., icon: pod}
+label: {term: Label, kitchen: Tray tag, meaning: A small key and value attached to a resource., icon: image}
+selector: {term: Selector, kitchen: Tag matching rule, meaning: A condition that finds resources by label., icon: image}
+service: {term: Service, kitchen: Front counter, meaning: Gives clients a stable way to reach an app while its Pods change., icon: network}
+ingress: {term: Ingress, kitchen: Front door routing rules, meaning: Describes HTTP routes to Services where an Ingress controller is available., icon: network}
+configmap: {term: ConfigMap, kitchen: Recipe card, meaning: Holds settings that are safe to share as ordinary configuration., icon: image}
+secret: {term: Secret, kitchen: Sealed envelope, meaning: Holds sensitive settings. Protect access and storage separately., icon: image}
+pvc: {term: PersistentVolumeClaim, kitchen: Fridge request ticket, meaning: Requests persistent storage with specific properties., icon: api}
+pv: {term: PersistentVolume, kitchen: Allocated fridge, meaning: Represents storage that a claim can use., icon: node}
+service-account: {term: ServiceAccount, kitchen: Staff badge, meaning: Gives a workload an identity in Kubernetes., icon: api}
+rbac: {term: RBAC, kitchen: Permission sheet, meaning: Describes who may take which actions against Kubernetes resources., icon: api}
+metric: {term: Metric, kitchen: Shift signal, meaning: A measurement such as CPU usage or request count., icon: network}
+hpa: {term: HorizontalPodAutoscaler, kitchen: Rule for adding cooks, meaning: Uses metrics to change the desired replica count within set bounds., icon: pod}
+kubectl: {term: kubectl, kitchen: Order slip sender, meaning: A program you type commands into to talk to the Kubernetes API., icon: api}
+port-forward: {term: Port forwarding, kitchen: Test window, meaning: Temporarily sends traffic from a port on your computer to a selected Pod., icon: network}

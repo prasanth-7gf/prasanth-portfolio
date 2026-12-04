@@ -1,0 +1,403 @@
+{
+  "title": "Kubernetes from the kitchen",
+  "summary": "Learn Kubernetes by running one busy pizza restaurant, from your first local app to a production system.",
+  "levels": [
+    {
+      "number": 0,
+      "slug": "foundations",
+      "title": "Foundations",
+      "goal": "Start with a server, the terminal, containers, and your first local cluster.",
+      "lessons": [
+        {
+          "slug": "programs-and-servers",
+          "title": "What a program, client, and server do",
+          "minutes": 12
+        },
+        {
+          "slug": "terminal",
+          "title": "Your first terminal session",
+          "minutes": 12
+        },
+        {
+          "slug": "container-images",
+          "title": "Containers and images",
+          "minutes": 12
+        },
+        {
+          "slug": "docker",
+          "title": "Build and run with Docker",
+          "minutes": 12
+        },
+        {
+          "slug": "yaml",
+          "title": "Read and write YAML",
+          "minutes": 12
+        },
+        {
+          "slug": "why-kubernetes",
+          "title": "Why Kubernetes exists",
+          "minutes": 12
+        },
+        {
+          "slug": "local-cluster",
+          "title": "Start Minikube and use kubectl",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "slug": "core-concepts",
+      "title": "Core concepts",
+      "goal": "See who runs the cluster and how Kubernetes keeps an app running.",
+      "lessons": [
+        {
+          "slug": "control-plane",
+          "title": "Meet the control plane",
+          "minutes": 12
+        },
+        {
+          "slug": "worker-nodes",
+          "title": "Inside a worker node",
+          "minutes": 12
+        },
+        {
+          "slug": "pods",
+          "title": "Pods: run your first order tray",
+          "minutes": 12
+        },
+        {
+          "slug": "pod-lifecycle",
+          "title": "Follow the Pod lifecycle",
+          "minutes": 12
+        },
+        {
+          "slug": "labels-and-selectors",
+          "title": "Find objects with labels and selectors",
+          "minutes": 12
+        },
+        {
+          "slug": "namespaces",
+          "title": "Group resources with namespaces",
+          "minutes": 12
+        },
+        {
+          "slug": "replicasets",
+          "title": "Keep the right count with ReplicaSets",
+          "minutes": 12
+        },
+        {
+          "slug": "deployments",
+          "title": "Roll out and roll back a Deployment",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "config-and-networking",
+      "title": "Configuration and networking",
+      "goal": "Give apps their settings and follow incoming traffic to a Pod.",
+      "lessons": [
+        {
+          "slug": "configmaps",
+          "title": "Give your app settings with ConfigMaps",
+          "minutes": 12
+        },
+        {
+          "slug": "secrets",
+          "title": "Pass a sensitive setting with a Secret",
+          "minutes": 12
+        },
+        {
+          "slug": "clusterip",
+          "title": "Give an app a stable address with ClusterIP",
+          "minutes": 12
+        },
+        {
+          "slug": "service-exposure",
+          "title": "Compare NodePort and LoadBalancer",
+          "minutes": 12
+        },
+        {
+          "slug": "cluster-dns",
+          "title": "Find a Service by name",
+          "minutes": 12
+        },
+        {
+          "slug": "ingress-and-gateway",
+          "title": "Route requests with Ingress and Gateway API",
+          "minutes": 12
+        },
+        {
+          "slug": "network-policy",
+          "title": "Choose who can connect with NetworkPolicy",
+          "minutes": 12
+        },
+        {
+          "slug": "request-path",
+          "title": "Trace a request from browser to Pod",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "storage-and-workloads",
+      "title": "Storage and workload types",
+      "goal": "Keep data safe and choose the right kind of workload.",
+      "lessons": [
+        {
+          "slug": "volumes",
+          "title": "Share files with Pod volumes",
+          "minutes": 12
+        },
+        {
+          "slug": "claims-and-volumes",
+          "title": "Request and attach persistent storage",
+          "minutes": 12
+        },
+        {
+          "slug": "storage-classes",
+          "title": "Choose a StorageClass",
+          "minutes": 12
+        },
+        {
+          "slug": "statefulsets",
+          "title": "Preserve identity with StatefulSets",
+          "minutes": 12
+        },
+        {
+          "slug": "daemonsets",
+          "title": "Run an agent per eligible node",
+          "minutes": 12
+        },
+        {
+          "slug": "jobs",
+          "title": "Finish a task with a Job",
+          "minutes": 12
+        },
+        {
+          "slug": "cronjobs",
+          "title": "Run a Job on a schedule",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "scheduling-and-scaling",
+      "title": "Scheduling and scaling",
+      "goal": "Place workloads, measure health, and add capacity when needed.",
+      "lessons": [
+        {
+          "slug": "requests-and-limits",
+          "title": "Reserve resources and set limits",
+          "minutes": 12
+        },
+        {
+          "slug": "scheduler",
+          "title": "Place a Pod using labels and affinity",
+          "minutes": 12
+        },
+        {
+          "slug": "taints-and-tolerations",
+          "title": "Reserve nodes with taints and tolerations",
+          "minutes": 12
+        },
+        {
+          "slug": "probes",
+          "title": "Ask three different health questions",
+          "minutes": 12
+        },
+        {
+          "slug": "replica-scaling",
+          "title": "Scale replicas with HPA and KEDA",
+          "minutes": 12
+        },
+        {
+          "slug": "vertical-scaling",
+          "title": "Size a Pod’s requests with VPA",
+          "minutes": 12
+        },
+        {
+          "slug": "node-autoscaling",
+          "title": "Add node capacity when Pods cannot fit",
+          "minutes": 12
+        },
+        {
+          "slug": "disruption-budgets",
+          "title": "Plan maintenance with a disruption budget",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "security",
+      "title": "Security",
+      "goal": "Control who can act, what Pods can do, and which images you ship.",
+      "lessons": [
+        {
+          "slug": "rbac",
+          "title": "Grant API permissions with RBAC",
+          "minutes": 12
+        },
+        {
+          "slug": "service-accounts",
+          "title": "Give a workload an identity",
+          "minutes": 12
+        },
+        {
+          "slug": "pod-security",
+          "title": "Set boundaries with Pod security",
+          "minutes": 12
+        },
+        {
+          "slug": "secrets-management",
+          "title": "Manage and rotate sensitive settings",
+          "minutes": 12
+        },
+        {
+          "slug": "image-scanning",
+          "title": "Scan container images",
+          "minutes": 12
+        },
+        {
+          "slug": "aws-workload-identity",
+          "title": "Give an EKS workload AWS permissions",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "slug": "observability",
+      "title": "Observability and troubleshooting",
+      "goal": "Use evidence to explain a failure and verify a recovery.",
+      "lessons": [
+        {
+          "slug": "logs-and-events",
+          "title": "Read logs and events",
+          "minutes": 12
+        },
+        {
+          "slug": "metrics-and-alerts",
+          "title": "Measure activity and set alerts",
+          "minutes": 12
+        },
+        {
+          "slug": "traces",
+          "title": "Follow one request across apps",
+          "minutes": 12
+        },
+        {
+          "slug": "slos",
+          "title": "Set a measurable reliability goal",
+          "minutes": 12
+        },
+        {
+          "slug": "restarting-containers",
+          "title": "Diagnose CrashLoopBackOff and OOMKilled",
+          "minutes": 12
+        },
+        {
+          "slug": "startup-failures",
+          "title": "Diagnose Pending and ImagePullBackOff",
+          "minutes": 12
+        },
+        {
+          "slug": "service-route-failures",
+          "title": "Find a broken Service route",
+          "minutes": 12
+        },
+        {
+          "slug": "node-playbook",
+          "title": "Follow the node troubleshooting playbook",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "slug": "delivery-and-production",
+      "title": "Delivery and production",
+      "goal": "Ship reviewed changes and plan a reliable EKS environment.",
+      "lessons": [
+        {
+          "slug": "helm",
+          "title": "Package and release an app with Helm",
+          "minutes": 12
+        },
+        {
+          "slug": "kustomize",
+          "title": "Reuse a Kubernetes base with Kustomize",
+          "minutes": 12
+        },
+        {
+          "slug": "gitops",
+          "title": "Reconcile Git with Argo CD or Flux",
+          "minutes": 12
+        },
+        {
+          "slug": "progressive-rollouts",
+          "title": "Compare rolling, canary, and blue-green releases",
+          "minutes": 12
+        },
+        {
+          "slug": "crds-and-operators",
+          "title": "Extend Kubernetes with CRDs and operators",
+          "minutes": 12
+        },
+        {
+          "slug": "eks-networking",
+          "title": "Design a multi-zone EKS network",
+          "minutes": 12
+        },
+        {
+          "slug": "eks-guardrails",
+          "title": "Protect access, capacity, and cost",
+          "minutes": 12
+        },
+        {
+          "slug": "eks-recovery",
+          "title": "Plan backups, restores, and recovery drills",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "slug": "specialisation",
+      "title": "Specialisation",
+      "goal": "Use Kubernetes for small edge sites, telemetry, and model serving.",
+      "lessons": [
+        {
+          "slug": "edge",
+          "title": "Keep an edge site working offline",
+          "minutes": 12
+        },
+        {
+          "slug": "device-telemetry",
+          "title": "Publish simulated device telemetry",
+          "minutes": 12
+        },
+        {
+          "slug": "stream-processing",
+          "title": "Buffer and replay telemetry safely",
+          "minutes": 12
+        },
+        {
+          "slug": "gpu-workloads",
+          "title": "Place a Pod on a GPU node",
+          "minutes": 12
+        },
+        {
+          "slug": "model-serving",
+          "title": "Serve a prediction and measure its health",
+          "minutes": 12
+        }
+      ]
+    }
+  ]
+}

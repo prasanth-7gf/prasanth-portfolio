@@ -1,0 +1,95 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which thing is the order tray in this lesson?",
+    "hint": "Think about what Kubernetes places on a machine.",
+    "answer": 1,
+    "explanation": "Kubernetes places a Pod. The Pod holds the running containers.",
+    "options": [
+      {
+        "label": "The image",
+        "feedback": "The image is the packed kit used to start a container."
+      },
+      {
+        "label": "The Pod",
+        "feedback": "Yes. The Pod groups the containers on one machine."
+      },
+      {
+        "label": "The node",
+        "feedback": "The node is the machine that receives the tray."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Two containers inside the same Pod can talk using localhost.",
+    "hint": "Do two containers on this tray share a network address?",
+    "answer": 0,
+    "explanation": "Containers in one Pod share its network, so one can contact the other through localhost.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Correct. They share the Pod’s network."
+      },
+      {
+        "label": "False",
+        "feedback": "Different Pods normally have separate addresses. This question is about one Pod."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command checks the status of your Pod in the local lab?",
+    "hint": "You want to read the Pod’s current state without changing it.",
+    "answer": 0,
+    "explanation": "get reads the existing Pod and shows fields such as READY and STATUS.",
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default get pod pizza-tray",
+        "feedback": "Yes. get looks up the Pod by name."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default apply -f pizza-pod.yaml",
+        "feedback": "apply submits the manifest. It does not show the ready state."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default port-forward pod/pizza-tray 8080:80",
+        "feedback": "port-forward opens a network route. Use get to read the Pod status."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "What needs to change so this file describes a Pod?",
+    "code": "apiVersion: v1\nkind: Container\nmetadata:\n  name: pizza-tray\nspec:\n  containers:\n    - name: pizza-web\n      image: nginx:1.28-alpine",
+    "hint": "The outer object is the tray. The container is listed inside it.",
+    "answer": 1,
+    "explanation": "kind tells Kubernetes which API object the file describes. Containers appear inside the Pod specification.",
+    "options": [
+      {
+        "label": "Change the container name to pod.",
+        "feedback": "The inner name labels the running kit. It does not change the outer object type."
+      },
+      {
+        "label": "Change kind: Container to kind: Pod.",
+        "feedback": "Correct. Pod is the API resource you want to create."
+      },
+      {
+        "label": "Move image under metadata.",
+        "feedback": "Keep the image under the container. Metadata names or labels the outer object."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put the first browser visit in order.",
+    "hint": "Start with the machine that will host your Pod. Visit the browser last.",
+    "steps": [
+      "Start the local pizza-lab cluster",
+      "Apply the Pod manifest",
+      "Wait for the Pod to be Ready",
+      "Start port forwarding and open the browser"
+    ],
+    "explanation": "The cluster must exist before you send it a Pod. Wait for the app before opening the route. Open the browser after forwarding starts."
+  }
+]

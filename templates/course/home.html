@@ -1,0 +1,86 @@
+{% extends "course/layout.html" %}
+{% block course_main %}
+<header class="course-hero">
+  <div>
+    <p class="course-label">Kubernetes course</p>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.summary }}</p>
+    <p>For beginners and engineers who want to explain how each piece works.</p>
+    <ul class="course-stats" aria-label="Course outline">
+      <li><strong>{{ course.levels|length }}</strong> levels</li>
+      <li><strong>{{ course.count }}</strong> planned lessons</li>
+      <li><strong>{{ (course.minutes / 60)|round|int }} hours</strong> planned lesson time</li>
+    </ul>
+  </div>
+  <aside class="course-resume" aria-labelledby="course-resume-heading">
+    <h2 id="course-resume-heading">Your progress</h2>
+    <label for="course-total">Lessons complete</label>
+    <progress id="course-total" value="0" max="{{ course.count }}" data-course-total></progress>
+    <p data-course-total-label>0 of {{ course.count }} complete</p>
+    {% if course.first_url %}<a class="course-button primary" href="{{ link(course.first_url) }}" data-course-resume>{{ "Start the Pods sample" if course.available == 1 else "Start learning" }}</a>{% endif %}
+    <p class="course-muted">Progress is saved in this browser.</p>
+    <details data-course-reset hidden>
+      <summary>Reset progress</summary>
+      <p>This clears your lesson progress and quiz scores here.</p>
+      <button type="button" class="course-button" data-confirm-reset>Clear course progress</button>
+      <button type="button" class="course-button" data-cancel-reset>Cancel</button>
+    </details>
+    <p role="status" data-course-notice></p>
+  </aside>
+</header>
+
+<div class="course-library">
+  <div>
+    <h2>The route through the restaurant</h2>
+    <p>{{ course.available }} {{ 'lesson' if course.available == 1 else 'lessons' }} available to try. Planned lessons are listed below.</p>
+    <ol class="course-route" aria-label="Jump to a level">
+      {% for level in course.levels %}
+      <li><a href="#{{ level.id }}" title="{{ level.title }}">{{ level.number }}<span>{{ level.title }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="course-filter">
+    <label data-course-search-wrap hidden>Find a lesson
+      <input type="search" data-course-search placeholder="Try Pods, YAML, or EKS">
+    </label>
+    <a href="{{ link(course.glossary_url) }}">Pizza glossary</a>
+    <a href="{{ link('learning-paths/kubernetes-delivery/command-reference/index.html') }}">kubectl command reference</a>
+  </div>
+</div>
+<p data-course-search-status role="status" hidden></p>
+
+<div class="course-grid">
+  {% for level in course.levels %}
+  <section class="course-card" id="{{ level.id }}" data-course-level data-topic="{{ level.title }} {{ level.goal }}">
+    <header class="course-card-head">
+      <p class="course-label">Level {{ level.number }}</p>
+      <h2>{{ level.title }}</h2>
+      <p>{{ level.goal }}</p>
+      {% if level.number > 0 %}<p class="course-muted">Recommended after Level {{ level.number - 1 }}</p>{% endif %}
+    </header>
+    <label for="progress-{{ level.id }}">Level progress</label>
+    <progress id="progress-{{ level.id }}" value="0" max="{{ level.lessons|length }}" data-level-progress></progress>
+    <p class="course-muted" data-level-progress-label>0 of {{ level.lessons|length }} complete</p>
+    <ol class="course-list">
+      {% for item in level.lessons %}
+      <li data-course-lesson="{{ item.id }}" data-topic="{{ item.title }}">
+        {% if item.url %}
+        <a href="{{ link(item.url) }}" data-course-lesson-link>{{ item.title }}</a>
+        <span class="course-status" data-course-status>○ Not started</span>
+        {% else %}
+        <span>{{ item.title }}</span><span class="course-status">Planned</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="course-card-foot">
+      {% if level.quiz_url %}
+      <a href="{{ link(level.quiz_url) }}">Take the level test</a>
+      {% else %}<span>Level test planned</span>{% endif %}
+      <span data-level-score="{{ level.id }}">{% if level.quiz_url %}No score yet{% endif %}</span>
+      <span class="course-status" {% if level.number %}data-level-badge="level-{{ level.number - 1 }}"{% endif %}>{% if level.number %}Badge locked{% else %}Starting level{% endif %}</span>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "course/layout.html" %}
+{% from "course/sidebar.html" import sidebar %}
+{% from "course/quiz.html" import quiz %}
+{% from "course/diagrams.html" import diagram %}
+{% block course_scripts %}
+<script defer src="{{ link('assets/learning.js') }}"></script>
+<script defer src="{{ link('assets/course/diagrams.js') }}"></script>
+<script defer src="{{ link('assets/course/quiz.js') }}"></script>
+{% endblock %}
+{% block course_main %}
+<div class="course-reader">
+  {{ sidebar(course, url, link) }}
+  <article class="course-article" data-course-visit="{{ lesson.id }}">
+    {% set data = lesson.content %}
+    <header class="course-lesson-head">
+      <p class="course-label">Level {{ course_level.number }} · {{ course_level.title }} · Lesson {{ lesson.number }} · {{ lesson.minutes }} min</p>
+      <h1>{{ lesson.title }}</h1>
+    </header>
+    <section class="course-panel">
+      <h2>By the end you will…</h2>
+      <ul>{% for objective in data.objectives %}<li>{{ objective }}</li>{% endfor %}</ul>
+    </section>
+    <section class="course-copy">
+      <h2>The problem at the restaurant</h2>
+      {% for paragraph in data.story %}<p>{{ paragraph }}</p>{% endfor %}
+    </section>
+    {{ diagram(data.diagrams[0], 1) }}
+    <div class="course-copy">{{ data.body_before }}</div>
+    {% for scene in data.diagrams[1:] %}{{ diagram(scene, loop.index + 1) }}{% endfor %}
+    <div class="course-copy">{{ data.body_after }}</div>
+    <section class="course-copy">
+      <h2>Restaurant to Kubernetes</h2>
+      <div class="course-table">
+        <table>
+          <thead><tr><th scope="col">Restaurant word</th><th scope="col">Kubernetes word</th><th scope="col">What it does</th></tr></thead>
+          <tbody>{% for key in data.mapping %}{% set term = course.glossary[key] %}
+            <tr><td>{{ term.kitchen }}</td><td><a href="{{ link(course.glossary_url) }}#{{ key }}">{{ term.term }}</a></td><td>{{ term.meaning }}</td></tr>
+          {% endfor %}</tbody>
+        </table>
+      </div>
+    </section>
+    <section class="course-copy learning-prose">
+      <h2>Hands-on lab</h2>
+      {% if data.lab_file is defined %}<p><a class="course-button" href="{{ link(data.lab_file) }}" download>Download {{ data.lab_file.split('/')[-1] }}</a></p>{% endif %}
+      {{ data.lab }}
+    </section>
+    <section class="course-copy">
+      <h2>Common mistakes</h2>
+      <dl class="course-mistakes">{% for mistake in data.mistakes %}
+        <dt>{{ mistake.title }}</dt><dd>{{ mistake.notice }}</dd>
+      {% endfor %}</dl>
+    </section>
+    <aside class="course-panel course-remember">
+      <h2>Remember this</h2>
+      <p><strong>{{ data.mnemonic }}</strong></p>
+      <p>{{ data.rule }}</p>
+    </aside>
+    <section class="course-copy">
+      <h2>Say it back</h2>
+      <ul>{% for point in data.recap %}<li>{{ point }}</li>{% endfor %}</ul>
+    </section>
+    {{ quiz(lesson.id, "lesson", data.questions) }}
+    <footer class="course-lesson-foot">
+      <div class="course-actions">
+        <button class="course-button primary" type="button" data-course-complete="{{ lesson.id }}" hidden>Mark complete</button>
+        <span role="status" data-course-notice></span>
+      </div>
+      <nav aria-label="Lesson navigation" class="course-lesson-nav">
+        {% if prev_lesson %}
+          {% if prev_lesson.url %}<a href="{{ link(prev_lesson.url) }}">Previous · {{ prev_lesson.title }}</a>
+          {% else %}<span>Previous · {{ prev_lesson.title }} (planned)</span>{% endif %}
+        {% endif %}
+        {% if next_lesson %}
+          {% if next_lesson.url %}<a href="{{ link(next_lesson.url) }}">Next · {{ next_lesson.title }}</a>
+          {% else %}<span>Next · {{ next_lesson.title }} (planned)</span>{% endif %}
+        {% endif %}
+      </nav>
+      <div class="course-actions">
+        <a href="{{ link(course.url) }}">All lessons</a>
+        <a href="{{ link(data.reference.url) }}">Reference · {{ data.reference.title }}</a>
+        <a href="{{ data.docs }}">Official Kubernetes docs</a>
+      </div>
+    </footer>
+  </article>
+</div>
+{% endblock %}

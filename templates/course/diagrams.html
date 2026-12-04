@@ -1,0 +1,48 @@
+{% macro symbol(icon) %}
+{% if icon == 'pod' %}
+<path d="M6 14 32 5l26 9v36L32 59 6 50Z M6 14l26 10 26-10M32 24v35"/>
+{% elif icon == 'image' %}
+<path d="M13 9h38v46H13z M21 19h22M21 29h22M21 39h14"/>
+{% elif icon == 'container' %}
+<rect x="8" y="12" width="48" height="40" rx="6"/><path d="m26 22 14 10-14 10z"/>
+{% elif icon == 'node' %}
+<rect x="8" y="9" width="48" height="17" rx="4"/><rect x="8" y="38" width="48" height="17" rx="4"/><path d="M17 18h6m-6 28h6m9-28h15m-15 28h15"/>
+{% elif icon == 'network' %}
+<rect x="5" y="8" width="54" height="40" rx="5"/><path d="M5 19h54m-42 36h30M32 48v7"/>
+{% else %}
+<path d="M15 6h34v52H15z M23 18h18M23 29h18M23 40h18"/>
+{% endif %}
+{% endmacro %}
+
+{% macro diagram(scene, index) %}
+<figure class="course-figure" data-course-diagram>
+  <figcaption><h2>{{ scene.title }}</h2><p>{{ scene.description }}</p></figcaption>
+  {% set width = scene.steps|length * 152 %}
+  <svg viewBox="0 0 {{ width }} 111" role="img" aria-labelledby="diagram-{{ index }}-title diagram-{{ index }}-desc" class="course-svg">
+    <title id="diagram-{{ index }}-title">{{ scene.title }}</title>
+    <desc id="diagram-{{ index }}-desc">{{ scene.description }} Steps run from left to right.</desc>
+    <defs><marker id="arrow-{{ index }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="course-svg-arrow" d="M0 0 10 5 0 10z"/></marker></defs>
+    {% for step in scene.steps %}
+      {% set x = loop.index0 * 152 %}
+      {% if not loop.last %}<path class="course-svg-connector" d="M{{ x + 123 }} 46h53" marker-end="url(#arrow-{{ index }})"/>{% endif %}
+      <g transform="translate({{ x + 33 }} 3)" class="course-glyph kind-{{ step.icon }}" data-svg-step="{{ loop.index0 }}">
+        <rect class="course-icon-wash" x="0" y="0" width="86" height="86" rx="20"/>
+        <g class="course-icon-lines" transform="translate(16 16) scale(.85)">{{ symbol(step.icon) }}</g>
+      </g>
+      <text class="course-svg-number" x="{{ x + 76 }}" y="106" text-anchor="middle">{{ loop.index }}</text>
+    {% endfor %}
+  </svg>
+  <ol class="course-diagram-list" aria-label="Diagram legend and steps">
+    {% for step in scene.steps %}
+    <li data-diagram-step class="kind-{{ step.icon }}">
+      <strong>{{ step.label }}</strong><span>{{ step.caption }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="course-actions" data-diagram-controls hidden>
+    <button type="button" class="course-button" data-diagram-back>Back</button>
+    <button type="button" class="course-button" data-diagram-next>Next step</button>
+    <span role="status" data-diagram-caption></span>
+  </div>
+</figure>
+{% endmacro %}
