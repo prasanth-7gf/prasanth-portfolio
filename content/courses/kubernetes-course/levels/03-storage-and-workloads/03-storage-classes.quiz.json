@@ -1,0 +1,95 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What does storageClassName on the claim choose?",
+    "hint": "The ticket names a catalog entry.",
+    "explanation": "It selects the StorageClass that guides provisioning.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "A StorageClass",
+        "feedback": "Correct. The class names the provisioner."
+      },
+      {
+        "label": "A container path",
+        "feedback": "That belongs to volumeMounts."
+      },
+      {
+        "label": "A Pod name",
+        "feedback": "A claim can exist before the Pod."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which class field names the software that provides the volume?",
+    "hint": "Ask who does the work.",
+    "explanation": "provisioner identifies the storage implementation.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "volumeBindingMode",
+        "feedback": "This sets timing."
+      },
+      {
+        "label": "provisioner",
+        "feedback": "Correct. It names the implementation that supplies volumes."
+      },
+      {
+        "label": "reclaimPolicy",
+        "feedback": "This controls what happens after claim deletion."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Why use WaitForFirstConsumer with topology-aware storage?",
+    "hint": "Some storage can only reach certain nodes.",
+    "explanation": "The cluster can use the first Pod's placement constraints when choosing storage.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "To wait for placement information",
+        "feedback": "Correct. That can avoid provisioning storage in the wrong location."
+      },
+      {
+        "label": "To make every claim read-only",
+        "feedback": "Access mode is separate."
+      },
+      {
+        "label": "To copy all files to a backup",
+        "feedback": "Binding does not create a backup."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which value can cause storage to be removed after a claim is deleted?",
+    "hint": "Read the cleanup field.",
+    "explanation": "Delete can remove dynamically provisioned storage when supported.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Retain",
+        "feedback": "This keeps the storage for manual cleanup."
+      },
+      {
+        "label": "Delete",
+        "feedback": "Correct. Use it only when deletion is intended."
+      }
+    ],
+    "code": "reclaimPolicy: Delete"
+  },
+  {
+    "type": "order",
+    "prompt": "Order dynamic provisioning with the lab's Immediate class.",
+    "hint": "The class describes how to respond to a request.",
+    "steps": [
+      "Create a supported StorageClass",
+      "Create a PVC that selects it",
+      "The provisioner creates a volume",
+      "Kubernetes binds the PVC to the PV"
+    ],
+    "explanation": "The class supplies the recipe and the claim triggers provisioning."
+  }
+]

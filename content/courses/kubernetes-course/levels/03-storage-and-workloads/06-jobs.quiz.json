@@ -1,0 +1,95 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which workload suits a report that counts orders once and ends?",
+    "hint": "The cook goes home after finishing.",
+    "explanation": "A Job manages work with a finish line.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "A Job",
+        "feedback": "Correct. It watches for successful completion."
+      },
+      {
+        "label": "A DaemonSet",
+        "feedback": "It manages agents on eligible nodes."
+      },
+      {
+        "label": "A Service",
+        "feedback": "It provides a network destination."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which condition signals the report Job succeeded?",
+    "hint": "Read the condition in the first wait command.",
+    "explanation": "Complete records that the Job reached its required successes.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Ready",
+        "feedback": "Pod readiness is not the finished result."
+      },
+      {
+        "label": "Complete",
+        "feedback": "Correct. The Job counted success."
+      },
+      {
+        "label": "Failed",
+        "feedback": "That is the unsuccessful terminal result."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads the planned error?",
+    "hint": "Read the failed Job's Pod output.",
+    "explanation": "kubectl logs job/name finds an associated Pod and returns output.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default logs job/pizza-failed-report",
+        "feedback": "Correct. It shows the error printed by the task."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get storageclass",
+        "feedback": "That does not read Job output."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which field controls the retry budget?",
+    "hint": "Look for the field set to zero in the failing example.",
+    "explanation": "backoffLimit controls how far failed attempts can be retried.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "parallelism",
+        "feedback": "It controls how many are allowed to run at once."
+      },
+      {
+        "label": "backoffLimit",
+        "feedback": "Correct. Zero stops retrying this sample failure."
+      },
+      {
+        "label": "completions",
+        "feedback": "That determines required successful runs."
+      }
+    ],
+    "code": "spec:\n  backoffLimit: 0"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a check of finite work.",
+    "hint": "Start the task before reading its result.",
+    "steps": [
+      "Create the Job",
+      "Let its Pod run the task",
+      "Read the Job condition",
+      "Inspect the logs for the result"
+    ],
+    "explanation": "A Job condition records the result. The logs show what the task did."
+  }
+]

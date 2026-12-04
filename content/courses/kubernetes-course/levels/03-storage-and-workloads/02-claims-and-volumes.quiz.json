@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which object asks for storage?",
+    "hint": "Think of the request ticket.",
+    "explanation": "The PVC requests storage.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The PVC",
+        "feedback": "Correct. It describes the request."
+      },
+      {
+        "label": "The PV",
+        "feedback": "It represents the supplied storage."
+      },
+      {
+        "label": "The image",
+        "feedback": "It packages the app, rather than requesting a writable volume."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does Bound on a PVC mean?",
+    "hint": "The request now has a fridge.",
+    "explanation": "Kubernetes has linked the claim to a PV.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The claim is linked to a PV.",
+        "feedback": "Correct. The claim has storage assigned."
+      },
+      {
+        "label": "The container image was downloaded.",
+        "feedback": "Image pulling does not bind a volume."
+      },
+      {
+        "label": "The PVC was deleted.",
+        "feedback": "Bound is an active state."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which resource should you keep when replacing the writer Pod?",
+    "hint": "Keep the request ticket connected to its storage.",
+    "explanation": "The PVC can be mounted by the replacement Pod.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "The old Pod's hostname only",
+        "feedback": "The hostname does not preserve storage."
+      },
+      {
+        "label": "The PVC and its bound storage",
+        "feedback": "Correct. The new Pod can mount the same claim."
+      },
+      {
+        "label": "Only the old container image",
+        "feedback": "The written file is in the volume rather than the image."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "ReadWriteOnce always means exactly one Pod can mount it.",
+    "hint": "The name refers to a node.",
+    "explanation": "RWO is scoped to read-write use from a single node.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "More than one Pod on that same node can use compatible storage."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. One Pod is a different access mode."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Follow a persistent write.",
+    "hint": "The Pod reads a claim that already receives storage.",
+    "steps": [
+      "Create a claim and wait for a volume to bind",
+      "Mount it in the first Pod and write a note",
+      "Replace the Pod while keeping the claim",
+      "Mount the same claim and read the note"
+    ],
+    "explanation": "Keeping the bound claim allows the new Pod to open the existing data."
+  }
+]

@@ -72,3 +72,25 @@ network-policy: {term: NetworkPolicy, kitchen: Door permission sheet, meaning: L
 ingress-traffic: {term: Ingress traffic, kitchen: People entering a station, meaning: Network traffic coming into a selected Pod., icon: network}
 egress-traffic: {term: Egress traffic, kitchen: People leaving a station, meaning: Network traffic leaving a selected Pod., icon: network}
 request-log: {term: Request log, kitchen: Receipt book, meaning: An app record that can show what request arrived and how it answered., icon: image}
+volume-mount: {"term":"Volume mount","kitchen":"Door to a shared shelf","meaning":"Makes a named volume available at a path inside a container.","icon":"api"}
+empty-dir: {"term":"emptyDir","kitchen":"Temporary shelf for one station","meaning":"A shared volume that starts empty and lasts as long as the Pod remains on its node.","icon":"image"}
+access-mode: {"term":"Access mode","kitchen":"Rule for using the fridge","meaning":"Describes how storage may be mounted by nodes or Pods.","icon":"api"}
+binding: {"term":"Binding","kitchen":"Link between a ticket and a fridge","meaning":"Matches a PersistentVolumeClaim to a PersistentVolume.","icon":"api"}
+storage-class: {"term":"StorageClass","kitchen":"Storage catalog entry","meaning":"Specifies a provisioner and policies for dynamically created volumes.","icon":"api"}
+provisioner: {"term":"Provisioner","kitchen":"Storage supplier","meaning":"Creates or supplies storage when a compatible claim requests it.","icon":"node"}
+reclaim-policy: {"term":"Reclaim policy","kitchen":"Rule for an unused fridge","meaning":"Tells Kubernetes whether to delete or retain a volume after its claim is removed.","icon":"api"}
+binding-mode: {"term":"Binding mode","kitchen":"When to choose the fridge","meaning":"Controls whether binding waits for a Pod's placement or starts immediately.","icon":"api"}
+stateful-set: {"term":"StatefulSet","kitchen":"Numbered checkout counter","meaning":"Manages replicas with stable names and optional separate persistent claims.","icon":"pod"}
+ordinal: {"term":"Ordinal","kitchen":"Register number","meaning":"The numbered identity within a StatefulSet.","icon":"api"}
+headless-service: {"term":"Headless Service","kitchen":"Directory of individual stations","meaning":"Provides endpoint discovery without a shared Service virtual IP.","icon":"network"}
+claim-template: {"term":"Claim template","kitchen":"Pattern for a storage ticket","meaning":"Creates a separate PersistentVolumeClaim for each StatefulSet replica.","icon":"image"}
+daemon-set: {"term":"DaemonSet","kitchen":"One checker at every eligible station","meaning":"Runs an agent Pod on each eligible node.","icon":"node"}
+node-selector: {"term":"Node selector","kitchen":"Rule that picks stations by tags","meaning":"Restricts Pod placement to nodes with matching labels.","icon":"api"}
+job: {"term":"Job","kitchen":"One closing report task","meaning":"Runs task Pods and tracks their required successful completions.","icon":"container"}
+completion: {"term":"Completion","kitchen":"One finished report","meaning":"A successful run counted towards the Job's goal.","icon":"api"}
+parallelism: {"term":"Parallelism","kitchen":"How many cooks work at once","meaning":"The requested limit for active task Pods in a Job.","icon":"node"}
+backoff-limit: {"term":"Backoff limit","kitchen":"Retry budget on the task card","meaning":"Limits how far the Job controller retries failed work.","icon":"api"}
+cron-job: {"term":"CronJob","kitchen":"Calendar of future report tasks","meaning":"Creates Jobs at eligible times based on a schedule.","icon":"api"}
+cron-schedule: {"term":"Cron schedule","kitchen":"Clock rule on the kitchen calendar","meaning":"A five-field expression for minute, hour, day of month, month, and day of week.","icon":"image"}
+concurrency-policy: {"term":"Concurrency policy","kitchen":"Rule for overlapping report tasks","meaning":"Controls whether the same CronJob's scheduled runs can overlap.","icon":"api"}
+starting-deadline: {"term":"Starting deadline","kitchen":"Latest time to begin a late report","meaning":"Limits how late a missed CronJob occurrence may start.","icon":"api"}

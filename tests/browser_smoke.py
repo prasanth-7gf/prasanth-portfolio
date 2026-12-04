@@ -104,7 +104,7 @@ def check_course(browser, base, width):
     home = base + "cource/kubernetes-course/"
     page.goto(home)
     expect(page.locator("[data-course-lesson]")).to_have_count(65)
-    expect(page.locator("[data-course-lesson-link]")).to_have_count(23)
+    expect(page.locator("[data-course-lesson-link]")).to_have_count(30)
     expect(page.locator("[data-course-resume]")).to_have_text("Start learning")
     page.locator("[data-course-search]").fill("nginx-no-match")
     expect(page.locator("[data-course-search-status]")).to_have_text("0 matching lessons")
@@ -247,6 +247,7 @@ if __name__ == "__main__":
             check_level(browser, base, 0, 7)
             check_level(browser, base, 1, 8)
             check_level(browser, base, 2, 8)
+            check_level(browser, base, 3, 7)
         finally:
             browser.close()
             server.shutdown()

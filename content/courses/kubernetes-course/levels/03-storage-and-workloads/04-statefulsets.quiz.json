@@ -1,0 +1,99 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What is the ordinal of pizza-ledger-1?",
+    "hint": "Read the number at the end.",
+    "explanation": "The ordinal is the replica's index.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "1",
+        "feedback": "Correct. That is the numbered identity."
+      },
+      {
+        "label": "0",
+        "feedback": "That belongs to pizza-ledger-0."
+      },
+      {
+        "label": "The Pod UID",
+        "feedback": "The UID identifies a single Pod object."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which claim does pizza-ledger-0 mount in the lab?",
+    "hint": "Match name, set, and ordinal.",
+    "explanation": "The data claim is named data-pizza-ledger-0.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "data-pizza-ledger-1",
+        "feedback": "That belongs to the second replica."
+      },
+      {
+        "label": "data-pizza-ledger-0",
+        "feedback": "Correct. It is the claim for the first replica."
+      },
+      {
+        "label": "pizza-ledger",
+        "feedback": "That is the StatefulSet and Service name."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What stays the same when the Pod is replaced?",
+    "hint": "Compare the new Pod's name and UID.",
+    "explanation": "The ordinal name and claim stay while the UID changes.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The ordinal name and claim",
+        "feedback": "Correct. This is the stable identity."
+      },
+      {
+        "label": "The old Pod UID",
+        "feedback": "The replacement is a new object."
+      },
+      {
+        "label": "The same process in memory",
+        "feedback": "The new Pod starts a new process."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which setting makes the Service headless?",
+    "hint": "Look for a Service without a virtual IP.",
+    "explanation": "clusterIP: None declares a headless Service.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "clusterIP: None",
+        "feedback": "Correct. There is no Service virtual IP."
+      },
+      {
+        "label": "replicas: 2",
+        "feedback": "This belongs to the StatefulSet, not the Service."
+      },
+      {
+        "label": "accessModes: [ReadWriteOnce]",
+        "feedback": "This setting belongs to a claim."
+      }
+    ],
+    "code": "spec:\n  clusterIP: None"
+  },
+  {
+    "type": "order",
+    "prompt": "Show that ordinal zero kept its data.",
+    "hint": "Write before you replace.",
+    "steps": [
+      "Write a note to the first replica's mount",
+      "Delete Pod zero without deleting the claim",
+      "Wait for the new Pod zero",
+      "Read the note from its mount"
+    ],
+    "explanation": "The new Pod uses the old claim for that ordinal."
+  }
+]

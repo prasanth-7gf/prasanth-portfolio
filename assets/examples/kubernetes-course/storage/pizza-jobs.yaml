@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pizza-order-report
+spec:
+  completions: 1
+  parallelism: 1
+  backoffLimit: 1
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: report
+          image: busybox:1.37.0
+          command: ["echo", "Daily order report complete"]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pizza-failed-report
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: report
+          image: busybox:1.37.0
+          command: ["sh", "-c", "echo Sample failure: missing order sheet >&2; exit 1"]

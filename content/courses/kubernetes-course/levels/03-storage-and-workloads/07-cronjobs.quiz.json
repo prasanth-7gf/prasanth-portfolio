@@ -1,0 +1,90 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which resource creates the scheduled Job?",
+    "hint": "Think of the calendar.",
+    "explanation": "A CronJob creates Jobs from its template.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The CronJob",
+        "feedback": "Correct. The calendar starts each run."
+      },
+      {
+        "label": "The Pod",
+        "feedback": "The Job creates the Pod for one run."
+      },
+      {
+        "label": "A StorageClass",
+        "feedback": "It guides volume creation."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does Forbid do when a previous scheduled Job is still running?",
+    "hint": "The kitchen avoids overlapping reports.",
+    "explanation": "It skips the new scheduled occurrence if an earlier Job from this CronJob is active.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "It removes the older Job.",
+        "feedback": "Replace is a different policy."
+      },
+      {
+        "label": "It skips the overlapping scheduled start.",
+        "feedback": "Correct. The current Job keeps running."
+      },
+      {
+        "label": "It blocks manually created Jobs.",
+        "feedback": "Forbid controls scheduled starts. Check for active work before starting a task manually."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command starts the manual copy of the template?",
+    "hint": "Look for create job with --from=cronjob.",
+    "explanation": "The manual Job uses the CronJob's template.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default create job pizza-report-now --from=cronjob/pizza-minute-report",
+        "feedback": "Correct. It starts a distinct Job now."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get cronjob pizza-minute-report",
+        "feedback": "This reads the CronJob and starts nothing."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "CronJobs guarantee exactly one run at every schedule time.",
+    "hint": "A clock instruction is not a substitute for retry-safe work.",
+    "explanation": "Occurrences can be missed or duplicated in some circumstances.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Kubernetes does not make an exactly-once promise."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Make the task safe to repeat."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order one automatically scheduled run.",
+    "hint": "The calendar comes before the Job.",
+    "steps": [
+      "A scheduled time arrives",
+      "The CronJob controller creates a Job",
+      "The Job creates a task Pod",
+      "The process exits and records output"
+    ],
+    "explanation": "Scheduling creates one unit of work. The Job manages that unit to completion."
+  }
+]

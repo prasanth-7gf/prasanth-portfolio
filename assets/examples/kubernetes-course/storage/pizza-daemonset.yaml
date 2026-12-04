@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: pizza-node-agent
+spec:
+  selector:
+    matchLabels:
+      app: pizza-node-agent
+  template:
+    metadata:
+      labels:
+        app: pizza-node-agent
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/os: linux
+      containers:
+        - name: agent
+          image: busybox:1.37.0
+          command: ["sh", "-c", "echo Station agent ready; sleep 3600"]

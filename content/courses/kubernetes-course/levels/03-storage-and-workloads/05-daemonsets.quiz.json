@@ -1,0 +1,90 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which tool fits an agent that should run on each eligible node?",
+    "hint": "The checker's job belongs to a station.",
+    "explanation": "A DaemonSet follows node eligibility.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "A DaemonSet",
+        "feedback": "Correct. It tracks eligible nodes."
+      },
+      {
+        "label": "A CronJob",
+        "feedback": "It starts work on a schedule."
+      },
+      {
+        "label": "A Secret",
+        "feedback": "It stores sensitive values."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which field limits this example to Linux nodes?",
+    "hint": "Read the placement rule.",
+    "explanation": "A nodeSelector matches the node's labels.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "nodeSelector",
+        "feedback": "Correct. It matches kubernetes.io/os: linux."
+      },
+      {
+        "label": "volumeMounts",
+        "feedback": "This mounts storage."
+      },
+      {
+        "label": "serviceName",
+        "feedback": "This names a governing Service for a StatefulSet."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command tells you where each agent landed?",
+    "hint": "Use a wide listing of the labeled Pods.",
+    "explanation": "The wide Pod listing includes a NODE column.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab get storageclass",
+        "feedback": "This reads storage recipes."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get pods -l app=pizza-node-agent -o wide",
+        "feedback": "Correct. It filters agents and shows placement."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A DaemonSet asks you to set a fixed replica count.",
+    "hint": "Who decides coverage: the available stations or a fixed number?",
+    "explanation": "The controller counts eligible nodes.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A Deployment uses the fixed replica setting."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. A DaemonSet follows node eligibility."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Verify node-agent coverage.",
+    "hint": "Find the expected nodes first.",
+    "steps": [
+      "Check node labels",
+      "Apply the DaemonSet",
+      "Compare DESIRED and READY",
+      "Match each agent to its node"
+    ],
+    "explanation": "The node list gives an expectation that you can verify against workload status."
+  }
+]

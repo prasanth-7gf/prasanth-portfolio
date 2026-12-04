@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What makes the two containers share one file?",
+    "hint": "Look at the named shelf.",
+    "explanation": "Both containers mount the same named volume.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "The matching volume name orders",
+        "feedback": "Correct. One volume supplies both paths."
+      },
+      {
+        "label": "Both containers use BusyBox",
+        "feedback": "An image can be shared without sharing writable storage."
+      },
+      {
+        "label": "Both paths must be identical",
+        "feedback": "The two paths may differ and still open the same volume."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does mountPath say?",
+    "hint": "It is a door inside one container.",
+    "explanation": "mountPath sets the path where that container sees the volume.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "The cluster name",
+        "feedback": "The kubectl context identifies the cluster."
+      },
+      {
+        "label": "The path visible inside the container",
+        "feedback": "Correct. /read and /write are different doors to the same shelf."
+      },
+      {
+        "label": "The requested storage capacity",
+        "feedback": "Capacity is a separate setting."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A new Pod with the same name gets the old emptyDir files.",
+    "hint": "The entire old station was removed.",
+    "explanation": "A replacement Pod starts with a newly created emptyDir.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The name can be reused, but the temporary volume does not follow it."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. The new shelf is empty."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which reads the shared note from the reader container?",
+    "hint": "Choose the reader and its mounted path.",
+    "explanation": "The reader has the volume mounted at /read.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default exec pizza-shelf -c reader -- cat /read/order.txt",
+        "feedback": "Correct. This opens the reader's mounted path."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default logs pizza-shelf -c writer",
+        "feedback": "This reads process logs, not files on the shelf."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default exec pizza-shelf -c reader -- cat /write/order.txt",
+        "feedback": "/write is the writer's mount."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order the experiment.",
+    "hint": "Read it once before removing the whole Pod.",
+    "steps": [
+      "Start the two-container Pod",
+      "Write a note in the writer",
+      "Read the note in the reader",
+      "Replace the Pod and check for the missing note"
+    ],
+    "explanation": "The comparison shows sharing within a Pod and loss when the Pod is replaced."
+  }
+]

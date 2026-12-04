@@ -1,0 +1,229 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which storage is the shared temporary shelf inside one Pod?",
+    "hint": "Its name means it starts empty.",
+    "explanation": "emptyDir supports sharing within one Pod.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "emptyDir",
+        "feedback": "Correct. Both mounts can use it."
+      },
+      {
+        "label": "A CronJob",
+        "feedback": "It starts tasks on a schedule."
+      },
+      {
+        "label": "A container image",
+        "feedback": "An image packages files and instructions."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A container restart within the same Pod removes its emptyDir.",
+    "hint": "Think about whether the station itself was removed.",
+    "explanation": "An emptyDir stays while the Pod remains assigned to the node.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A restart of one container does not remove the Pod's volume."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Removing the Pod on the node removes the volume."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which record asks for persistent storage for the app?",
+    "hint": "Choose the ticket rather than the fridge.",
+    "explanation": "A PVC requests storage and is bound to a suitable PV.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "PersistentVolumeClaim",
+        "feedback": "Correct. This is the request."
+      },
+      {
+        "label": "PersistentVolume",
+        "feedback": "This represents the supplied storage."
+      },
+      {
+        "label": "Container image",
+        "feedback": "It does not request persistent storage."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "How should you prove data survives a replacement Pod?",
+    "hint": "Keep the storage request while changing the worker.",
+    "explanation": "The replacement mounts the same claim and reads the existing file.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Delete the claim then create a new claim with another name.",
+        "feedback": "This may delete or lose your route to the original volume."
+      },
+      {
+        "label": "Replace only the Pod and mount the existing claim.",
+        "feedback": "Correct. The file can stay on the same volume."
+      },
+      {
+        "label": "Change to emptyDir before deleting the Pod.",
+        "feedback": "The new emptyDir would start empty."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "What does this class's Delete setting affect?",
+    "hint": "Read the reclaim policy after using storage.",
+    "explanation": "It can remove supported dynamically provisioned storage after claim removal.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "It makes all Pods restart.",
+        "feedback": "That is unrelated to deleting the claim."
+      },
+      {
+        "label": "It can remove storage after the claim is deleted.",
+        "feedback": "Correct. That is what the reclaim policy controls."
+      },
+      {
+        "label": "It ensures the volume is backed up.",
+        "feedback": "This field does not create backups."
+      }
+    ],
+    "code": "reclaimPolicy: Delete"
+  },
+  {
+    "type": "choice",
+    "prompt": "Which field names the supplier of dynamically created storage?",
+    "hint": "Who actually creates the storage?",
+    "explanation": "The provisioner field identifies the supplier.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "provisioner",
+        "feedback": "Correct. The class tells Kubernetes which provider handles the request."
+      },
+      {
+        "label": "volumeBindingMode",
+        "feedback": "This field controls timing."
+      },
+      {
+        "label": "accessModes",
+        "feedback": "A claim uses this to request a mount mode."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Why keep a StatefulSet when each replica has separate data?",
+    "hint": "Each register needs its own number and notebook.",
+    "explanation": "A StatefulSet gives stable replica identities and can give each its own claim.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "It provides stable identities and separate claims.",
+        "feedback": "Correct. The replacement keeps the intended ordinal identity."
+      },
+      {
+        "label": "It runs only once and exits.",
+        "feedback": "This is not a finite task."
+      },
+      {
+        "label": "It copies the contents of each disk to every Pod automatically.",
+        "feedback": "An application must manage replication."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What is the distinguishing behavior of a DaemonSet?",
+    "hint": "One checker per eligible station.",
+    "explanation": "The controller follows eligible nodes rather than a fixed count.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "It schedules a report every minute.",
+        "feedback": "This is the CronJob pattern."
+      },
+      {
+        "label": "It runs an agent Pod on each eligible node.",
+        "feedback": "Correct. That is the DaemonSet pattern."
+      },
+      {
+        "label": "It requests a StorageClass.",
+        "feedback": "A PVC uses a storage class."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put a dynamic storage request in order.",
+    "hint": "Start with the catalog recipe.",
+    "steps": [
+      "Choose or create a supported StorageClass",
+      "Create a claim that selects the class",
+      "Provision and bind a volume",
+      "Mount the claim in a Pod"
+    ],
+    "explanation": "The class supplies the recipe. In this Immediate example, the claim binds before the Pod mounts it."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command waits for a finite report to finish successfully?",
+    "hint": "The Job condition is Complete.",
+    "explanation": "Wait for the Job's Complete condition.",
+    "answer": 0,
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default wait --for=condition=Complete job/pizza-order-report --timeout=180s",
+        "feedback": "Correct. This waits for the successful result."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get cronjob",
+        "feedback": "This lists schedules, not the Job completion condition."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Order an automatically scheduled report.",
+    "hint": "The calendar comes first.",
+    "steps": [
+      "A scheduled time arrives",
+      "The CronJob creates a Job",
+      "The Job starts the task Pod",
+      "The task writes its output and exits"
+    ],
+    "explanation": "The CronJob creates the run; the Job manages the work to completion."
+  },
+  {
+    "type": "choice",
+    "prompt": "Why make a scheduled task safe to repeat?",
+    "hint": "A clock rule is not an exactly-once guarantee.",
+    "explanation": "The scheduler can miss an occurrence or create duplicates in some cases.",
+    "answer": 1,
+    "options": [
+      {
+        "label": "Forbid makes all task effects safe.",
+        "feedback": "A scheduling policy cannot make the task safe to repeat."
+      },
+      {
+        "label": "Duplicate starts are possible.",
+        "feedback": "Correct. Repeating a task should not create unintended extra effects."
+      },
+      {
+        "label": "A CronJob never creates Jobs.",
+        "feedback": "Creating Jobs is its role."
+      }
+    ]
+  }
+]
