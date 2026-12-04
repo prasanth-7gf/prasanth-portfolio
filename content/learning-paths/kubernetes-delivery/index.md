@@ -1,6 +1,6 @@
 ---
 title: Kubernetes from rollout to request
-summary: Follow an image into a Deployment, through a Service, and into the autoscaler.
+summary: Inspect a rollout, trace traffic through a Service, and troubleshoot Kubernetes and EKS with an everyday command reference.
 level: Intermediate
 order: 3
 visual:
@@ -14,4 +14,12 @@ visual:
   - CPU requests
 ---
 
-Start with a deployment you can inspect in a development namespace. Each module asks a different question about the same application. You can also complete the exercises using the sample values provided.
+Use the [beginner Kubernetes lab](../kubernetes-beginners/index.html) to run NGINX locally before following this operations path. Commands that use EKS or sample namespaces are examples. Replace the context and resource names with your own.
+
+| I want to… | Start here |
+| --- | --- |
+| Check a release, follow a request, or understand scaling | [Rollouts](read-the-rollout/index.html), [Service networking](trace-a-request/index.html), [CPU scaling lab](interpret-cpu/index.html) |
+| Connect to EKS or diagnose a failure | [EKS access](cluster-access/index.html), [Pod troubleshooting](diagnose-a-pod/index.html), [Node maintenance](node-maintenance/index.html) |
+| Inspect a Helm release or diagnose CI access | [Helm and OIDC](helm-and-oidc/index.html) |
+| Check host or database symptoms | [Linux and PostgreSQL checks](linux-and-database/index.html) |
+| Find a command or flag quickly | [Kubernetes command reference](command-reference/index.html) |

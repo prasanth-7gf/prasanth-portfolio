@@ -12,6 +12,16 @@ visual:
 
 ## Follow the deployment from file to browser
 
+<figure class="lesson-flow">
+<figcaption>From a YAML file to a ready Pod</figcaption>
+<ol role="list">
+<li><strong>API server</strong>Accepts and records the Deployment and Service.</li>
+<li><strong>Controllers</strong>Use the Deployment template and replica count to create Pod objects.</li>
+<li><strong>Scheduler</strong>Assigns each new Pod to a suitable node.</li>
+<li><strong>Kubelet</strong>Starts the container through the runtime and runs the readiness check.</li>
+</ol>
+</figure>
+
 | Step | What happens |
 | --- | --- |
 | 1. Submit the YAML | `kubectl` reads the file and sends the Deployment and Service to the Kubernetes API. The API server checks the requests and stores the accepted objects in etcd, the cluster's data store. |

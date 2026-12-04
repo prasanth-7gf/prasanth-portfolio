@@ -22,3 +22,29 @@ Imagine a deployment that desires three replicas. Three updated pods exist, but 
 ## Check your reasoning
 
 Inspect the deployment conditions and the unready pod's events and readiness probe. Confirm which ReplicaSet owns it. Three updated pods show that the new template was used. Two ready replicas show that the application has yet to reach its intended serving capacity.
+
+## Inspect and operate a rollout
+
+Replace `demo-api` and `demo-qa` with your Deployment and namespace.
+
+```bash
+kubectl config current-context
+kubectl get deploy,rs,pods -n demo-qa -l app=demo-api
+kubectl rollout status deploy/demo-api -n demo-qa --timeout=2m
+kubectl rollout history deploy/demo-api -n demo-qa
+kubectl rollout history deploy/demo-api -n demo-qa --revision=2
+kubectl describe deployment demo-api -n demo-qa
+```
+If revision 2 is the last known good revision, undo to that version after reviewing the change. If Helm or GitOps owns the workload, coordinate the fix in the source of truth.
+
+```bash
+kubectl rollout undo deployment/demo-api -n demo-qa --to-revision=2
+```
+
+A restart recreates Pods using the current template.
+
+```bash
+kubectl rollout restart deployment/demo-api -n demo-qa
+```
+
+After either action, watch the rollout and check that ready endpoints serve traffic.
