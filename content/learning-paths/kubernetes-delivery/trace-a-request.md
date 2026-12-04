@@ -8,6 +8,7 @@ visual:
     one of its endpoints.'
   label: Service selector
   focus: 'app: api-v2'
+diagram: {"type":"flow","title":"Trace one request to the application port","intro":"At each step, compare the expected setting with what is running.","nodes":[{"label":"Client or Ingress","text":"Verify the hostname and route to the expected Service.","tone":"blue"},{"label":"Service","text":"Check the selector, Service port, and the Pod targetPort.","tone":"violet","edge":"Route to the Service","tag":"port"},{"label":"EndpointSlice","text":"Verify at least one matching Pod address is marked ready.","tone":"cyan","edge":"Find a ready backend","tag":"endpoints"},{"label":"Pod listener","text":"Confirm the app is listening on that address and port.","tone":"green","edge":"Connect to the app","tag":"targetPort"}],"feedback":"If EndpointSlices have no ready entries, check the selector and readiness before investigating the app port."}
 ---
 
 ## Trace the route
@@ -23,16 +24,6 @@ A pod has the label `app: api` and listens on port 3000. A Service selects `app:
 Inspect the Service and its EndpointSlices. With no other matching pods, the selector produces no backend for this pod. Changing its CPU limit or the external listener would leave the selector mismatch in place.
 
 ## Follow traffic through the cluster
-
-<figure class="lesson-flow">
-<figcaption>Where to check a request</figcaption>
-<ol role="list">
-<li><strong>Ingress or internal caller</strong>Verify the route and Service port. An internal caller can start at the Service.</li>
-<li><strong>Service</strong>Compare the selector with Pod labels and confirm the target port.</li>
-<li><strong>EndpointSlice</strong>Look for ready backend IPs and the resolved port.</li>
-<li><strong>Pod listener</strong>Check whether the app listens on the expected address and port.</li>
-</ol>
-</figure>
 
 ```bash
 kubectl get svc,ingress -n demo-qa

@@ -1,0 +1,129 @@
+.concept-diagram {
+  --canvas: #f2f5fa;
+  --diagram-border: #c1cede;
+  --diagram-muted: #3d526b;
+  background: var(--canvas);
+  border: 1px solid var(--diagram-border);
+  border-radius: 1rem;
+  color: var(--ink);
+  margin: 1.6rem 0 2rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(.7rem, 2.4vw, 1.55rem);
+}
+
+[data-theme="dark"] .concept-diagram {
+  --canvas: #151e2d;
+  --diagram-border: #3c4b63;
+  --diagram-muted: #c3d2e6;
+}
+
+.concept-diagram .tone-blue { --tone: #2555a3; --wash: #eaf1ff; --dark-tone: #98beff; --dark-wash: #1b3050; }
+.concept-diagram .tone-cyan { --tone: #08627d; --wash: #e3f4fb; --dark-tone: #83d8f1; --dark-wash: #153641; }
+.concept-diagram .tone-green { --tone: #246547; --wash: #e6f5eb; --dark-tone: #9de4b8; --dark-wash: #1b362d; }
+.concept-diagram .tone-orange { --tone: #8e4714; --wash: #fff0e3; --dark-tone: #ffc38d; --dark-wash: #3e2c22; }
+.concept-diagram .tone-violet { --tone: #6241a0; --wash: #f1ebff; --dark-tone: #cdb2ff; --dark-wash: #31274a; }
+.concept-diagram .tone-rose { --tone: #952f60; --wash: #fdeaf2; --dark-tone: #ffafcf; --dark-wash: #44253a; }
+
+[data-theme="dark"] .concept-diagram :is(.diagram-layer, .diagram-node) {
+  --tone-color: var(--dark-tone);
+  --surface: var(--dark-wash);
+}
+
+.diagram-header { margin-bottom: 1.15rem; }
+.diagram-header h2 { margin: 0; font-size: clamp(1.2rem, 2.5vw, 1.64rem); line-height: 1.2; letter-spacing: -.025em; }
+.diagram-header p { margin: .45rem 0 0; color: var(--diagram-muted); line-height: 1.5; }
+
+.concept-diagram :is(.diagram-sequence, .diagram-children, .diagram-options) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.concept-diagram li { min-width: 0; }
+
+.diagram-node, .diagram-layer {
+  --tone-color: var(--tone);
+  --surface: var(--wash);
+  border: 1px solid var(--tone-color);
+  background: var(--surface);
+  border-radius: .6rem;
+}
+
+.diagram-node {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: .65rem 1rem;
+  padding: .65rem .8rem;
+}
+
+.diagram-term { display: flex; gap: .35rem .6rem; align-items: center; flex-wrap: wrap; }
+.diagram-term strong { color: var(--tone-color); line-height: 1.25; }
+.diagram-tag {
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  color: var(--tone-color);
+  font: 650 .76rem/1.25 var(--mono);
+  padding: .18rem .34rem;
+}
+.diagram-explanation { font-size: .95rem; line-height: 1.4; }
+
+.diagram-connector {
+  min-height: 1.95rem;
+  padding: .1rem .5rem .1rem clamp(.65rem, 4vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--diagram-muted);
+  font-size: .88rem;
+  line-height: 1.25;
+}
+
+.diagram-connector span { font-size: 1.25rem; font-weight: 700; }
+
+.diagram-fork > .diagram-node { margin-inline: auto; max-width: 36rem; }
+.diagram-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .65rem;
+}
+.diagram-options > li { display: flex; flex-direction: column; }
+.diagram-options .diagram-connector { padding-inline: .4rem; }
+.diagram-options .diagram-node { grid-template-columns: minmax(0, 1fr); flex: 1; }
+
+.diagram-layer { padding: .45rem; }
+.diagram-layer > .diagram-node { border: 0; padding: .24rem .3rem .43rem; background: transparent; }
+.diagram-layer > .diagram-children {
+  display: grid;
+  gap: .35rem;
+  padding-inline-start: .65rem;
+  margin-inline-start: .55rem;
+  border-inline-start: 2px solid var(--tone-color);
+}
+.diagram-layer-relation {
+  display: block;
+  color: var(--tone-color);
+  font-size: .82rem;
+  line-height: 1.35;
+  padding: .05rem .3rem .22rem;
+}
+
+.diagram-feedback {
+  margin: .85rem 0 0;
+  padding: .55rem .75rem;
+  border-inline-start: 3px solid var(--diagram-border);
+  color: var(--diagram-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 620px) {
+  .diagram-node { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .diagram-layer { padding: .28rem; }
+  .diagram-layer > .diagram-children { margin-inline-start: .15rem; padding-inline-start: .32rem; }
+  .diagram-options { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  .concept-diagram { color: #1f2733; }
+}

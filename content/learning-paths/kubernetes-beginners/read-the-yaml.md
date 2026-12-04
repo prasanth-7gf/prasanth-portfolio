@@ -7,6 +7,7 @@ visual:
   label: Service selector and Pod label
   focus: "app: hello-nginx"
   caption: The Service looks for Pods with this label. The same label must appear on the Pods created by the Deployment.
+diagram: {"type":"branches","title":"One YAML file, two jobs","intro":"Both objects use the same app label to connect routing and workload management.","nodes":[{"label":"Deployment","text":"Creates Pods by using a template that includes this label.","tone":"violet","edge":"Template places the label","tag":"apps/v1"},{"label":"Service","text":"Selects Pods with this label and maps port 80 to their named HTTP port.","tone":"green","edge":"Selector matches the label","tag":"v1"}],"feedback":"If those labels differ, the app can be healthy while the Service has no matching Pods.","root":{"label":"Named app label","text":"The Pod template has app: hello-nginx.","tone":"blue","tag":"app: hello-nginx"}}
 ---
 
 ## Get the sample manifest

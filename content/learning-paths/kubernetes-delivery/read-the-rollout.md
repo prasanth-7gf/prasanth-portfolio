@@ -9,6 +9,7 @@ visual:
   label: Updated pods
   ready: 2
   total: 3
+diagram: {"type":"flow","title":"How a rolling update keeps traffic serving","intro":"Follow old and new ReplicaSets while Kubernetes replaces Pods.","nodes":[{"label":"Old revision","text":"Ready Pods continue to serve incoming requests.","tone":"blue"},{"label":"New ReplicaSet","text":"A change to the Pod template starts another revision.","tone":"violet","edge":"Create new Pods"},{"label":"Readiness gate","text":"Kubernetes waits for the new Pods to become available while respecting rollout capacity settings.","tone":"orange","edge":"Verify the new version"},{"label":"Finish or investigate","text":"Scale down the old ReplicaSet as rollout progresses. Check events and readiness if progress stalls.","tone":"green","edge":"Finish replacement"}]}
 ---
 
 ## Follow the controller

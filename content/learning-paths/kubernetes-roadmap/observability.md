@@ -7,6 +7,7 @@ visual:
   label: Start from a slow request
   items: ["Latency and error rate","Replica and node health","Correlated application logs","Trace spans and downstream calls"]
   caption: A shared timestamp or request ID helps you connect symptoms across signals.
+diagram: {"type":"branches","title":"One slow request, three kinds of evidence","intro":"Use the same time window and request ID to join the signals.","nodes":[{"label":"Metrics","text":"Compare latency, traffic, errors and saturation to determine scope.","tone":"cyan","edge":"How widespread is it?"},{"label":"Logs","text":"Read the application event and Pod logs around the request.","tone":"orange","edge":"What happened there?"},{"label":"Traces","text":"Follow spans and see which dependency took the most time.","tone":"violet","edge":"Where was the delay?"}],"feedback":"Line up restarts, readiness, CPU throttling and recent releases with the user symptoms. Repeat the request to verify recovery.","root":{"label":"A slow or failed request","text":"Find the affected route and time window first.","tone":"blue"}}
 ---
 
 ## Choose the signal for the question
@@ -21,16 +22,6 @@ visual:
 Metrics Server supplies resource usage to `kubectl top` and can support a resource HPA. Prometheus is a separate monitoring system. kube-state-metrics exposes Kubernetes object state while node and container exporters report runtime resource use. Design dashboards around latency, traffic, errors and saturation. Watch p95/p99 with request rate and error rate so one traffic burst or a tiny sample does not dominate your diagnosis.
 
 ## Investigate in order
-
-<figure class="lesson-flow">
-<figcaption>Intermittent latency</figcaption>
-<ol role="list">
-<li><strong>Scope</strong>Check the time window and whether errors affect every request, one route or one zone.</li>
-<li><strong>Correlate</strong>Compare request latency with CPU throttling, restarts, readiness and recent releases.</li>
-<li><strong>Trace</strong>Find which hop used the latency budget. Check database or upstream dependency spans.</li>
-<li><strong>Verify</strong>Repeat the request and confirm that the symptom and supporting metrics recovered.</li>
-</ol>
-</figure>
 
 Set a service level indicator such as successful request rate or p95 latency. A service level objective sets a target over a window. Use an error budget to prioritize reliability work and use alert thresholds that account for duration and user impact. Alertmanager can route and group Prometheus alerts.
 

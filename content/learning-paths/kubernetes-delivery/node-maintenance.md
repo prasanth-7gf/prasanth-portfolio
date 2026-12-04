@@ -7,6 +7,7 @@ visual:
   label: Before moving workloads
   items: [Node conditions, Pod owners, Disruption budgets, Replacement capacity]
   caption: Gather these four pieces of evidence before deliberately moving workloads off a node.
+diagram: {"type":"flow","title":"Move workloads off a node safely","intro":"Compare this sequence with an unplanned node loss.","nodes":[{"label":"Inspect the node","text":"Check conditions, active Pods, disruption budgets and replacement capacity.","tone":"blue","tag":"describe node"},{"label":"Cordon","text":"Keep normal new workloads from being placed on the node.","tone":"violet","edge":"Stop new placement","tag":"cordon"},{"label":"Drain","text":"Use evictions for movable Pods and investigate a blocking disruption budget.","tone":"orange","edge":"Move workloads","tag":"drain"},{"label":"Return it to service","text":"Confirm the node is healthy and replacement workloads have recovered, then restore scheduling if needed.","tone":"green","edge":"Complete maintenance","tag":"uncordon"}]}
 ---
 
 ## Read node health and lifecycle

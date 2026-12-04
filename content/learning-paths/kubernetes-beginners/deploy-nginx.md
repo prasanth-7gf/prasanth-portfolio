@@ -11,6 +11,7 @@ visual:
     - Wait for two ready Pods
     - Open NGINX locally
   caption: Apply submits the configuration. Rollout status tells you when the Deployment is ready.
+diagram: {"type":"flow","title":"Lab path from terminal to browser","intro":"Each step has a visible result you can check.","nodes":[{"label":"Minikube","text":"Start the local cluster and confirm its node is Ready.","tone":"blue","tag":"get nodes"},{"label":"Deployment and Service","text":"Apply the YAML in k8s-beginner.","tone":"violet","edge":"Submit the desired state","tag":"apply"},{"label":"Two ready Pods","text":"Wait until the rollout completes and the Pods are Ready.","tone":"green","edge":"Check workload health","tag":"rollout status"},{"label":"Browser on port 8080","text":"Forward the Service to a selected Pod and open the local NGINX page.","tone":"cyan","edge":"Connect from your computer","tag":"port-forward"}]}
 ---
 
 ## Start Kubernetes locally

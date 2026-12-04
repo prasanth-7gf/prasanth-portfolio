@@ -8,19 +8,10 @@ visual:
   ready: 2
   total: 2
   caption: When you delete one Pod, the ReplicaSet notices the missing replica and creates a new Pod. The expected result is two ready replicas again.
+diagram: {"type":"flow","title":"What happens after kubectl apply","intro":"The API accepts your request. Separate components then create and start the Pods.","nodes":[{"label":"API server and etcd","text":"Validate the Deployment and Service and record the desired resources.","tone":"blue","tag":"API"},{"label":"Controllers","text":"The Deployment creates a ReplicaSet, which creates Pod objects.","tone":"violet","edge":"Reconcile desired state"},{"label":"Scheduler","text":"Pick eligible nodes for the unscheduled Pods.","tone":"orange","edge":"Assign each Pod"},{"label":"Kubelet and runtime","text":"Pull the image as needed, start NGINX and run the readiness check.","tone":"cyan","edge":"Start the containers"},{"label":"Ready backend","text":"A matching ready Pod is available through the Service.","tone":"green","edge":"Begin serving traffic"}],"feedback":"If a Pod disappears, the ReplicaSet creates another Pod to restore the requested count."}
 ---
 
 ## Follow the deployment from file to browser
-
-<figure class="lesson-flow">
-<figcaption>From a YAML file to a ready Pod</figcaption>
-<ol role="list">
-<li><strong>API server</strong>Accepts and records the Deployment and Service.</li>
-<li><strong>Controllers</strong>Use the Deployment template and replica count to create Pod objects.</li>
-<li><strong>Scheduler</strong>Assigns each new Pod to a suitable node.</li>
-<li><strong>Kubelet</strong>Starts the container through the runtime and runs the readiness check.</li>
-</ol>
-</figure>
 
 | Step | What happens |
 | --- | --- |

@@ -1,0 +1,54 @@
+{% macro diagram_node(node) %}
+<div class="diagram-node tone-{{ node.tone }}">
+  <div class="diagram-term">
+    {% if node.tag is defined %}<span class="diagram-tag">{{ node.tag }}</span>{% endif %}
+    <strong>{{ node.label }}</strong>
+  </div>
+  <span class="diagram-explanation">{{ node.text }}</span>
+</div>
+{% endmacro %}
+
+{% macro diagram_tree(node) %}
+<div class="diagram-layer tone-{{ node.tone }}">
+  {% if node.edge is defined %}<span class="diagram-layer-relation"><span aria-hidden="true">↓</span> {{ node.edge }}</span>{% endif %}
+  {{ diagram_node(node) }}
+  {% if node.children is defined %}
+  <ul class="diagram-children" role="list">
+    {% for child in node.children %}<li>{{ diagram_tree(child) }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro concept_diagram(diagram) %}
+<figure class="concept-diagram" aria-labelledby="concept-diagram-title">
+  <figcaption class="diagram-header">
+    <h2 id="concept-diagram-title">{{ diagram.title }}</h2>
+    <p>{{ diagram.intro }}</p>
+  </figcaption>
+  {% if diagram.type == 'hierarchy' %}
+  <div class="diagram-hierarchy">{{ diagram_tree(diagram.root) }}</div>
+  {% elif diagram.type == 'branches' %}
+  <div class="diagram-fork">
+    {{ diagram_node(diagram.root) }}
+    <ul class="diagram-options" role="list">
+      {% for node in diagram.nodes %}
+      <li>
+        <div class="diagram-connector"><span aria-hidden="true">↓</span> {{ node.edge }}</div>
+        {{ diagram_node(node) }}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% else %}
+  <ol class="diagram-sequence" role="list">
+    {% for node in diagram.nodes %}
+    <li>
+      {% if not loop.first %}<div class="diagram-connector"><span aria-hidden="true">↓</span> {{ node.edge }}</div>{% endif %}
+      {{ diagram_node(node) }}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  {% if diagram.feedback is defined %}<p class="diagram-feedback">{{ diagram.feedback }}</p>{% endif %}
+</figure>

@@ -8,6 +8,7 @@ visual:
   label: Learning progression
   items: [Run a workload, Operate the cluster, Design production EKS, Practice at the edge]
   caption: The beginner and operations labs connect directly to the roadmap topics below.
+diagram: {"type":"flow","title":"How the Kubernetes concepts build on each other","intro":"Use this as a map of the course, then follow the checklist below to pick a lesson.","nodes":[{"label":"Run one app","text":"Learn workload objects, probes, YAML, and how a request reaches a Pod.","tone":"blue"},{"label":"Keep it healthy","text":"Place and scale replicas, attach storage, and restrict access.","tone":"violet","edge":"Add operating constraints"},{"label":"Operate a shared cluster","text":"Read incident signals, ship safe releases, and design production EKS.","tone":"orange","edge":"Build production habits"},{"label":"Apply it to edge and AI","text":"Move simulated telemetry from the edge through a cloud pipeline.","tone":"green","edge":"Use the same skills in a larger system"}]}
 ---
 
 Start with the [beginner Kubernetes lab](../kubernetes-beginners/index.html) if you have not deployed an app. Use the [operations path](../kubernetes-delivery/index.html) when you need commands for a day-to-day incident.

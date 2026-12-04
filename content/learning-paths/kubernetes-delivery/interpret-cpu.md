@@ -12,6 +12,7 @@ visual:
   - label: 400m request
     value: 35
   unit: '%'
+diagram: {"type":"flow","title":"The HPA feedback loop","intro":"Follow the measurement from current CPU use to replica count.","nodes":[{"label":"Current usage and requests","text":"The Metrics API supplies usage. Requests provide the baseline for utilization.","tone":"blue","tag":"140m usage"},{"label":"Compare with target","text":"At a 200m request, 140m means 70%. The target tells the HPA whether to change replicas.","tone":"violet","edge":"Compute utilization","tag":"70% target"},{"label":"Adjust replica count","text":"The HPA updates the Deployment scale within its min and max bounds.","tone":"orange","edge":"Apply scaling decision"},{"label":"Measure again","text":"Wait for the new Pods and observe how the load is distributed.","tone":"green","edge":"Close the loop"}],"keep_visual":true}
 ---
 
 ## Use the request as the baseline

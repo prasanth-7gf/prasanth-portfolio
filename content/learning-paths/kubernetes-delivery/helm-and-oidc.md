@@ -7,6 +7,7 @@ visual:
   label: Helm release checklist
   items: [Read release history, Render proposed changes, Apply reviewed upgrade, Verify rollout]
   caption: Compare the proposed chart and values with the installed release before applying a change.
+diagram: {"type":"flow","title":"From chart edit to verified release","intro":"Inspect the current release and preview changes before applying.","nodes":[{"label":"Current release","text":"Read the deployed chart, values and revision history.","tone":"blue","tag":"helm history"},{"label":"Proposed release","text":"Pin the chart version and render the planned values.","tone":"violet","edge":"Preview changes","tag":"dry-run"},{"label":"Upgrade","text":"Apply the reviewed release and check workload rollout.","tone":"orange","edge":"Release change"},{"label":"Verify or roll back","text":"Verify app health. If recovery calls for rollback, choose the known good revision.","tone":"green","edge":"Decide from evidence","tag":"helm status"}],"feedback":"If CI fails before deployment, identify whether role assumption failed or Kubernetes denied a later action."}
 ---
 
 ## Inspect a release

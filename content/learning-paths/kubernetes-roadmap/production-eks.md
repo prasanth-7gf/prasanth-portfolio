@@ -7,19 +7,12 @@ visual:
   label: Production EKS design
   items: ["Network and endpoints","Compute and placement","Identity and data","Recovery and costs"]
   caption: Plan the API path and the application traffic path separately, then test one failure in each.
+diagram: {"type":"branches","title":"EKS has two different traffic paths","intro":"Inspect the route used by your terminal separately from the route used by your customers.","nodes":[{"label":"Operator or CI → API endpoint","text":"The terminal or runner reaches the public or private endpoint. IAM access and Kubernetes authorization govern API calls.","tone":"violet","edge":"Manage the cluster","tag":"HTTPS API"},{"label":"Customer → DNS → load balancer → app","text":"Route 53 can point to an ALB or NLB. Verify the listener, target health, port mapping and app response.","tone":"green","edge":"Use the application","tag":"App traffic"}],"feedback":"A successful kubectl command proves the API route works. Run a real request to check the customer route.","root":{"label":"Amazon EKS cluster","text":"The AWS managed control plane serves the Kubernetes API. The workload runs on compute in the cluster network.","tone":"blue","tag":"EKS"}}
 ---
 
 ## Map the control and traffic paths
 
-<figure class="lesson-flow">
-<figcaption>From an outside request to an EKS workload</figcaption>
-<ol role="list">
-<li><strong>DNS and load balancer</strong>Route 53 can point to a load balancer. Terminate TLS with a suitable certificate and place WAF on a supported HTTP entry point when needed.</li>
-<li><strong>AWS Load Balancer Controller</strong>Reconciles supported Kubernetes objects into AWS load balancers. ALB is common for HTTP routing and NLB for transport-level entry.</li>
-<li><strong>Service and target group</strong>Inspect target type, target health, the port mapping and the pod selectors.</li>
-<li><strong>Private workload</strong>Pods run on eligible compute. VPC CNI IP capacity, security groups and cross-zone paths affect reachability.</li>
-</ol>
-</figure>
+The AWS Load Balancer Controller reconciles supported Ingress and Service objects with AWS load balancers. Choose an ALB for HTTP routing or an NLB for transport-level traffic. Choose where to terminate TLS, place WAF on a supported HTTP entry point if required, and check target registration and Pod selectors. VPC CNI IP capacity, security groups and cross-zone paths affect whether a target is reachable.
 
 AWS manages the EKS control plane. Design worker capacity and subnets across Availability Zones, and decide whether the API endpoint is private or publicly reachable with restrictions. CI and operators must be able to reach that API. The AWS VPC CNI commonly assigns VPC addresses to Pods. Budget subnet IPs separately from CPU and memory.
 

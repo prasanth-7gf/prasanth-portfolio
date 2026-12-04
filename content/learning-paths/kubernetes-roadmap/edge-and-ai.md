@@ -7,19 +7,10 @@ visual:
   label: Edge system stages
   items: ["Local device signals","Durable message delivery","Cloud processing","Inference and monitoring"]
   caption: An offline edge site needs a bounded buffer and a way to replay messages when its connection returns.
+diagram: {"type":"flow","title":"Trace an EV telemetry event","intro":"Follow a simulated observation from a device to cloud processing.","nodes":[{"label":"Device or edge site","text":"Collect an event with an ID and timestamp. Buffer it if the uplink drops.","tone":"blue","tag":"Edge"},{"label":"MQTT broker","text":"An authenticated device publishes to a broker such as EMQX.","tone":"cyan","edge":"Send or replay","tag":"MQTT"},{"label":"Cloud stream","text":"A bridge can write to Kafka. Watch consumer lag and handle duplicate IDs.","tone":"violet","edge":"Retain the event","tag":"Kafka"},{"label":"Processing and inference","text":"Consumers transform or score the event. Track errors and inference latency.","tone":"green","edge":"Process the event","tag":"App"}],"feedback":"Keep time-critical vehicle control local. Use the capstone to demonstrate reconnect, replay, and deduplication."}
 ---
 
 ## Follow an EV or robot telemetry event
-
-<figure class="lesson-flow">
-<figcaption>Telemetry from edge to cloud</figcaption>
-<ol role="list">
-<li><strong>Edge site</strong>A vehicle gateway or site cluster collects telemetry. Keep time-critical safety control local to the device.</li>
-<li><strong>MQTT and broker</strong>A producer publishes an event to an authenticated broker such as EMQX. Buffer safely during uplink loss.</li>
-<li><strong>Durable cloud stream</strong>Kafka can retain events for downstream consumers. Strimzi operates Kafka on Kubernetes.</li>
-<li><strong>Consumer and inference</strong>Workers validate and aggregate events. A model service may score data. Track lag and inference latency separately.</li>
-</ol>
-</figure>
 
 | Need | Tools to explore | Design question |
 | --- | --- | --- |

@@ -7,6 +7,7 @@ visual:
   label: Daily two-hour routine
   items: ["25 minutes reading","60 minutes lab work","25 minutes troubleshooting","10 minutes explaining"]
   caption: For every concept, write what happened and prove it with a command, configuration, or measurement.
+diagram: {"type":"flow","title":"How to study one Kubernetes concept","intro":"Use this loop for each lesson during the 60-day plan.","nodes":[{"label":"Understand it","text":"Explain what it is, why it exists, and how it works.","tone":"blue","tag":"25 min"},{"label":"Configure it","text":"Use the local lab, record a command or manifest, and capture the expected result.","tone":"violet","edge":"Build evidence","tag":"60 min"},{"label":"Break and recover","text":"Create one lab failure and find the first command that narrows it down.","tone":"orange","edge":"Confirm your mental model","tag":"25 min"},{"label":"Teach it back","text":"Sketch the flow and explain what evidence confirmed the cause.","tone":"green","edge":"Finish the study loop","tag":"10 min"}]}
 ---
 
 ## Use the six-question method

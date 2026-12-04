@@ -7,21 +7,12 @@ visual:
   label: Storage decisions
   items: ["Who provisions it?","Which nodes can mount it?","What gets deleted?","How do we restore it?"]
   caption: A replacement Pod can mount the same claim if the claim and its backing volume survive.
+diagram: {"type":"flow","title":"How a Pod gets persistent storage","intro":"Follow the links between the workload, its claim, and the physical volume.","nodes":[{"label":"Pod volume mount","text":"The container names a path such as /data. The Pod refers to a claim.","tone":"blue","tag":"mountPath"},{"label":"PersistentVolumeClaim","text":"The claim requests capacity and an access mode.","tone":"violet","edge":"Reference the claim","tag":"PVC"},{"label":"StorageClass and driver","text":"Dynamic provisioning can create a matching volume using the class’s settings.","tone":"orange","edge":"Provision if needed","tag":"CSI"},{"label":"PersistentVolume","text":"The claim binds to the provisioned volume. The node mounts it for the container.","tone":"green","edge":"Bind and mount","tag":"PV"}],"feedback":"Recreate the Pod against the same claim to prove that the data survives Pod replacement."}
 ---
 
 ## Trace the volume
 
 A PersistentVolumeClaim (PVC) is a workload's request for storage. A PersistentVolume (PV) describes the provisioned volume. A StorageClass selects a provisioner and its policy for new volumes. A CSI driver (Container Storage Interface) connects Kubernetes to storage such as EBS or EFS. A `WaitForFirstConsumer` binding mode can wait for the scheduler to choose a suitable topology.
-
-<figure class="lesson-flow">
-<figcaption>From claim to mount</figcaption>
-<ol role="list">
-<li><strong>Pod</strong>References a PVC by name and mounts it under a container path.</li>
-<li><strong>Claim</strong>Requests capacity and an access mode in the Pod’s namespace.</li>
-<li><strong>StorageClass and provisioner</strong>Provision a compatible PV when dynamic provisioning is configured.</li>
-<li><strong>Node and CSI driver</strong>Attach and mount the volume so the container can read or write it.</li>
-</ol>
-</figure>
 
 ReadWriteOnce means writable by one node, which can run more than one Pod. ReadWriteOncePod restricts a compatible CSI volume to one Pod. ReadWriteMany supports multiple nodes if the backend allows it. EBS commonly provides block volumes tied to an Availability Zone. EFS provides shared file storage. Check the reclaim policy before deleting a claim. Data retention, volume snapshots and an application consistent backup are separate design decisions.
 

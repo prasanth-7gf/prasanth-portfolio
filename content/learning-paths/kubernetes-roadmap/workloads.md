@@ -7,6 +7,7 @@ visual:
   label: Workload questions
   items: ["Long running or finite?","Identical or stable identities?","One per node?","Scheduled or on demand?"]
   caption: The controller you choose defines what Kubernetes keeps running or tries to finish.
+diagram: {"type":"branches","title":"Which controller fits what you need to run?","intro":"Choose the controller by what it should keep running or finish.","nodes":[{"label":"Deployment","text":"Keeps a replica count for interchangeable Pods such as web servers.","tone":"violet","edge":"Replaceable replicas"},{"label":"StatefulSet","text":"Gives replicas stable identities and can create a claim per replica.","tone":"cyan","edge":"Stable name or storage"},{"label":"DaemonSet","text":"Runs a Pod on eligible nodes, commonly for logging or monitoring.","tone":"green","edge":"One agent per eligible node"},{"label":"Job or CronJob","text":"A Job runs to completion. A CronJob creates Jobs on a schedule.","tone":"orange","edge":"Finite or scheduled work"}],"root":{"label":"The app’s lifecycle","text":"Do you need steady copies, stable identity, one agent per node, or work that ends?","tone":"blue"}}
 ---
 
 ## Review the object lifecycle

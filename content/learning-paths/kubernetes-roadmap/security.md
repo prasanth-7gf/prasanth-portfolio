@@ -7,6 +7,7 @@ visual:
   label: Security checkpoints
   items: ["Workload identity","Admission and runtime","Network and secrets","Image verification"]
   caption: RBAC answers API permission questions. NetworkPolicy and Pod security controls apply to different boundaries.
+diagram: {"type":"branches","title":"Three security boundaries for one workload","intro":"Find the control that answers each permission question.","nodes":[{"label":"Kubernetes API","text":"RBAC checks verbs and resources; admission applies policies to writes.","tone":"violet","edge":"Can it list Pods?"},{"label":"AWS resource","text":"EKS Pod Identity or IRSA can provide credentials. IAM permissions govern the AWS action.","tone":"orange","edge":"Can it read a bucket?"},{"label":"Application traffic","text":"NetworkPolicy limits network access where enforced. TLS or mTLS protects connections.","tone":"cyan","edge":"Can it connect to the app?"}],"feedback":"Use the local RBAC manifest to compare an allowed Pod listing with a denied Secret listing.","root":{"label":"A Pod running with a ServiceAccount","text":"The account identifies the workload. Separate policies control what it can do.","tone":"blue","tag":"Workload identity"}}
 ---
 
 ## Identity and permissions

@@ -7,6 +7,7 @@ visual:
   label: Capacity by layer
   items: ["Requests reserve scheduling capacity","HPA changes replicas","VPA sizes requests","Node autoscaling adds capacity"]
   caption: A Pod can remain Pending after the HPA adds replicas if no node can fit their requested resources.
+diagram: {"type":"branches","title":"Three decisions that affect capacity","intro":"Separate replica count, resource sizing, and where a Pod can land.","nodes":[{"label":"HPA and KEDA","text":"Add or remove replicas using metrics or events.","tone":"violet","edge":"Change the number of Pods"},{"label":"VPA","text":"Recommend or update Pod resource requests, depending on its policy.","tone":"cyan","edge":"Change the size of each Pod"},{"label":"Scheduler and node autoscaling","text":"Place Pods on eligible nodes. Add node capacity if supported and needed.","tone":"orange","edge":"Make room for Pending Pods"}],"feedback":"Large requests or strict affinity can prevent placement even when scaling requests more replicas.","root":{"label":"A workload needs capacity","text":"Start with requests, measured usage, and actual traffic.","tone":"blue"}}
 ---
 
 ## Read placement constraints

@@ -7,6 +7,7 @@ visual:
   label: Before you troubleshoot
   items: [AWS identity, Kubernetes context, API connection, RBAC permission]
   caption: The AWS CLI identifies your IAM role. Kubernetes checks its own identity and permissions after the API is reachable.
+diagram: {"type":"branches","title":"Read the first error from kubectl","intro":"Connection, identity and permissions fail at different points.","nodes":[{"label":"Check reachability","text":"Verify DNS, VPC paths and HTTPS access to a private API endpoint.","tone":"orange","edge":"Timeout or DNS failure"},{"label":"Check authentication","text":"Verify the AWS credentials and cluster access mapping for the IAM identity.","tone":"violet","edge":"Unauthorized"},{"label":"Check authorization","text":"Use auth can-i with the intended verb, namespace and resource.","tone":"rose","edge":"Forbidden"}],"root":{"label":"kubectl → EKS API","text":"First confirm the AWS principal and Kubernetes context used by your terminal.","tone":"blue"}}
 ---
 
 ## Start with the identity and target
@@ -31,15 +32,6 @@ kubectl --context example-eks auth can-i get pods -n demo-qa --as=example-user
 The final check asks to impersonate another Kubernetes user. It requires permission to impersonate that identity. A check for your own identity needs no `--as` flag.
 
 ## Decide what the error means
-
-<figure class="lesson-flow">
-<figcaption>Where the request stops</figcaption>
-<ul role="list">
-<li><strong>Timeout or DNS error</strong>Check how your terminal reaches the EKS API endpoint.</li>
-<li><strong>Unauthorized</strong>Check the AWS credentials and whether the IAM principal has cluster access.</li>
-<li><strong>Forbidden</strong>The API recognized an identity. Check its permissions for the resource and namespace.</li>
-</ul>
-</figure>
 
 For a private endpoint, check DNS, network routes and HTTPS access from the relevant VPC or connected network. If you run kubectl from WSL or a bastion, verify from there. An EC2 shell may pick up its instance role if your intended credentials are absent. For authorization, check EKS access entries and policies, the legacy `aws-auth` mapping if the cluster still uses it, and Kubernetes RBAC. If a permission check returns `no`, use the correct authorized role or request the missing access.
 

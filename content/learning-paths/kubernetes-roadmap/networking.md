@@ -7,21 +7,12 @@ visual:
   label: A request in the cluster
   items: ["Client and DNS","Service or gateway","Ready endpoints","Pod and port"]
   caption: Use a separate test at each hop to isolate DNS, routing, selection and application failures.
+diagram: {"type":"flow","title":"What a Service does with an internal request","intro":"Follow a request from the name a client uses to the Pod that answers it.","nodes":[{"label":"CoreDNS","text":"Resolve the Service name. Short names normally look in the caller’s namespace.","tone":"blue","tag":"Name"},{"label":"ClusterIP Service","text":"A stable virtual address and port identify the Service.","tone":"violet","edge":"Find the Service","tag":"IP:port"},{"label":"EndpointSlice and data plane","text":"Find ready endpoints. The network implementation forwards to a selected backend.","tone":"cyan","edge":"Resolve the backend","tag":"Pod IP"},{"label":"Pod application","text":"The listener receives traffic at targetPort if the network path and policy allow it.","tone":"green","edge":"Deliver the packet","tag":"App port"}],"feedback":"Ingress or Gateway API can handle the external HTTP route before the Service. CNI networking connects Pods and nodes."}
 ---
 
 ## How Pods across nodes communicate
 
 Each Pod gets an IP and a network namespace shared by its containers. Containers in the same Pod can use localhost. The cluster’s CNI (Container Network Interface) implementation configures Pod networking. Routing or encapsulation between nodes depends on the implementation. CoreDNS usually resolves cluster names. The Service data plane can be implemented with kube-proxy or by the network provider.
-
-<figure class="lesson-flow">
-<figcaption>Trace a request to a healthy Pod</figcaption>
-<ol role="list">
-<li><strong>Name</strong>Cluster DNS resolves the Service name. Short names normally resolve in the caller’s namespace.</li>
-<li><strong>Service</strong>ClusterIP gives clients a stable virtual IP and port.</li>
-<li><strong>Backends</strong>EndpointSlices record Pod addresses, ports and readiness for a Service.</li>
-<li><strong>Listener</strong>The data plane sends traffic to the selected ready backend on its target port.</li>
-</ol>
-</figure>
 
 | Type | When to use it |
 | --- | --- |

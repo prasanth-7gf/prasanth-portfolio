@@ -7,6 +7,7 @@ visual:
   label: Command families
   items: [Find resources, Read evidence, Preview changes, Learn flags]
   caption: Pick a command that answers your question. Use describe for events and logs for container output.
+diagram: {"type":"branches","title":"Pick the command by what you need to know","intro":"Start with context and namespace, then pick the layer to inspect.","nodes":[{"label":"Where is it?","text":"List resources and node placement.","tone":"cyan","edge":"Find the object","tag":"get -o wide"},{"label":"What blocked it?","text":"Read conditions, events and the last container state.","tone":"orange","edge":"Find the controller’s reason","tag":"describe"},{"label":"What did the app do?","text":"Read current logs or the previous crashed container.","tone":"violet","edge":"Read the app’s evidence","tag":"logs --previous"}],"feedback":"Check metrics with top when resource pressure is the question.","root":{"label":"A workload looks wrong","text":"Ask one concrete question before collecting output.","tone":"blue","tag":"current-context"}}
 ---
 
 ## Quick lookup

@@ -7,6 +7,7 @@ visual:
   label: Release path
   items: ["Commit configuration","Render or preview","Reconcile change","Verify serving health"]
   caption: A successful apply confirms acceptance. Readiness and a real request show whether the release can serve traffic.
+diagram: {"type":"flow","title":"From a Git change to a healthy release","intro":"Each stage answers a different question about what will run.","nodes":[{"label":"Commit and review","text":"Version the image and the desired configuration.","tone":"blue","tag":"Git"},{"label":"Render and preview","text":"Use Helm or Kustomize and inspect the proposed differences.","tone":"violet","edge":"Check proposed state"},{"label":"Reconcile","text":"Argo CD or Flux applies the approved revision and reports drift or sync status.","tone":"orange","edge":"Deliver to the cluster","tag":"GitOps"},{"label":"Verify traffic","text":"Check readiness, metrics and a real request. Revert desired state if recovery calls for it.","tone":"green","edge":"Confirm the release","tag":"Health"}]}
 ---
 
 ## Choose how to describe and deliver a release

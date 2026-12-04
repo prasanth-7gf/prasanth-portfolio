@@ -7,6 +7,7 @@ visual:
   label: Linux checks
   items: [Identity and files, Process and logs, Network and ports, Disk and memory]
   caption: Run these checks from the host or container that saw the failure whenever possible.
+diagram: {"type":"flow","title":"Find the layer causing a slow request","intro":"Use each check to decide whether to move deeper toward the database.","nodes":[{"label":"Host and service","text":"Check process status, CPU or memory pressure, disk space and / or logs.","tone":"blue","tag":"systemctl · df"},{"label":"Listener and network","text":"Verify the listener, DNS result and reachable endpoint from the failed caller.","tone":"cyan","edge":"Check where the request stops","tag":"ss · curl"},{"label":"Database connection","text":"Confirm the client uses the intended host and port or a verified tunnel.","tone":"violet","edge":"Check the downstream hop","tag":"psql"},{"label":"Active PostgreSQL work","text":"Inspect query duration and wait events before changing a workload.","tone":"orange","edge":"Test the database theory","tag":"pg_stat_activity"}]}
 ---
 
 ## Identity and file permissions

@@ -7,6 +7,7 @@ visual:
   label: First incident checks
   items: [Confirm context, List Pods, Read events, Read previous logs]
   caption: A Pod status tells you where to look. Events and logs tell you what happened.
+diagram: {"type":"branches","title":"A Pod status is a clue","intro":"Select the status shown by kubectl get pods and follow the matching evidence.","nodes":[{"label":"Pending","text":"Check unsatisfied placement rules, resource requests and pending claims.","tone":"orange","edge":"Pod is not scheduled"},{"label":"ImagePullBackOff","text":"Check the image name, registry access and pull credentials in Events.","tone":"violet","edge":"Image could not be pulled"},{"label":"CrashLoopBackOff","text":"Read previous logs and the last termination reason. For OOMKilled, compare memory limits with historical usage.","tone":"rose","edge":"Container keeps restarting"},{"label":"Running, 0/1 ready","text":"Check the readiness probe and its port or path before tracing traffic.","tone":"cyan","edge":"App started but cannot serve"}],"root":{"label":"Inspect the Pod","text":"Start with describe and the Events section, then read container details.","tone":"blue","tag":"describe pod"}}
 ---
 
 ## The sequence to remember
@@ -24,16 +25,6 @@ kubectl get events -n demo-qa --sort-by=.lastTimestamp
 The phase filter finds Pending Pods. A Pod with a Running phase can still have a container in `CrashLoopBackOff` or a failed readiness probe. Review `READY`, `STATUS`, and `RESTARTS` in the full listing. For a live view, run `kubectl get pods -n demo-qa -w` and stop it with Ctrl+C.
 
 ## Read the right evidence
-
-<figure class="lesson-flow">
-<figcaption>Pod symptoms and the next clue</figcaption>
-<ul role="list">
-<li><strong>Pending</strong>Pod events: scheduling, taints or storage.</li>
-<li><strong>ImagePullBackOff</strong>Pod events: image reference, registry access or pull credentials.</li>
-<li><strong>CrashLoopBackOff</strong>Previous logs plus the last exit reason.</li>
-<li><strong>OOMKilled</strong>Last termination state, memory limits and memory usage history.</li>
-</ul>
-</figure>
 
 ```bash
 kubectl describe pod demo-api-abc123 -n demo-qa
