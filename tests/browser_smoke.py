@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
+import json
 import shutil
 from threading import Thread
 
@@ -103,13 +104,14 @@ def check_course(browser, base, width):
     home = base + "cource/kubernetes-course/"
     page.goto(home)
     expect(page.locator("[data-course-lesson]")).to_have_count(65)
-    expect(page.locator("[data-course-lesson-link]")).to_have_count(1)
+    expect(page.locator("[data-course-lesson-link]")).to_have_count(8)
+    expect(page.locator("[data-course-resume]")).to_have_text("Start learning")
     page.locator("[data-course-search]").fill("nginx-no-match")
     expect(page.locator("[data-course-search-status]")).to_have_text("0 matching lessons")
     page.locator("[data-course-search]").fill("Pods")
     assert page.locator("[data-course-lesson]:visible").count() < 65
     page.locator("[data-course-search]").fill("")
-    page.locator("[data-course-resume]").click()
+    page.get_by_role("link", name="Pods: run your first order tray").click()
     expect(page.get_by_role("heading", level=1)).to_have_text("Pods: run your first order tray")
     expect(page.locator("figure[data-course-diagram] svg[role=img]")).to_have_count(2)
     expect(page.locator("a[download]")).to_have_attribute("href", re.compile(r"pizza-pod\.yaml$"))
@@ -177,6 +179,60 @@ def check_course(browser, base, width):
     context.close()
 
 
+
+def check_foundations(browser, base):
+    context = browser.new_context(viewport={"width": 320, "height": 900}, color_scheme="dark")
+    page = context.new_page()
+    home = base + "cource/kubernetes-course/"
+    page.goto(home)
+    level_links = page.locator("#level-0 [data-course-lesson-link]").evaluate_all("(links) => links.map(link => link.href)")
+    assert len(level_links) == 7
+    for href in level_links:
+        page.goto(href)
+        expect(page.locator("figure[data-course-diagram] svg[role=img]")).to_have_count(2)
+        count = page.locator("[data-quiz-questions]").text_content()
+        assert len(json.loads(count)) == 5
+        expect(page.get_by_role("heading", name="Hands-on lab")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for download in page.locator("a[download]").evaluate_all("(links) => links.map(link => link.href)"):
+            assert page.request.get(download).ok
+    page.get_by_role("link", name="Take the Level 0 test").click()
+    quiz = page.locator("[data-quiz]")
+    questions = json.loads(quiz.locator("[data-quiz-questions]").text_content())
+    assert len(questions) == 12
+
+    def answer(question, correct):
+        if question["type"] == "order":
+            if correct:
+                for target, step in enumerate(question["steps"]):
+                    up = quiz.get_by_role("button", name=f"Move {step} up", exact=True)
+                    for _ in range(len(question["steps"])):
+                        current = quiz.locator(".course-order li span").all_text_contents().index(step)
+                        if current <= target:
+                            break
+                        up.press("Enter")
+            # The question starts reversed, so leaving it alone is incorrect.
+        else:
+            number = question["answer"] if correct else (question["answer"] + 1) % len(question["options"])
+            quiz.get_by_role("radio").nth(number).check()
+        quiz.locator("[data-quiz-check]").click()
+        quiz.locator("[data-quiz-next]").click()
+
+    for index, question in enumerate(questions):
+        answer(question, index >= 4)
+    expect(quiz.locator("[data-quiz-body] h3")).to_have_text("Score: 8 of 12")
+    expect(quiz.locator("[data-quiz-body]")).to_contain_text("Reach 70%")
+    quiz.locator("[data-quiz-retry]").click()
+    for question in questions[:4]:
+        answer(question, True)
+    expect(quiz.locator("[data-quiz-body] h3")).to_have_text("Score: 12 of 12")
+    expect(quiz.locator("[data-quiz-body]")).to_contain_text("Next level badge unlocked")
+    page.goto(home)
+    expect(page.locator("[data-level-score=level-0]")).to_have_text("Best: 12/12")
+    expect(page.locator("[data-level-badge=level-0]")).to_have_text("✓ Badge unlocked")
+    context.close()
+
+
 if __name__ == "__main__":
     handler = partial(SimpleHTTPRequestHandler, directory=ROOT)
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as p:
@@ -188,6 +244,7 @@ if __name__ == "__main__":
                 check(browser, base, width)
                 check_course(browser, base, width)
                 print(f"Passed at {width}px")
+            check_foundations(browser, base)
         finally:
             browser.close()
             server.shutdown()

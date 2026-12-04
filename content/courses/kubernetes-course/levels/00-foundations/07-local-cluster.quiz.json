@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What does Minikube provide here?",
+    "hint": "It opens the practice restaurant.",
+    "answer": 0,
+    "explanation": "Minikube creates a local Kubernetes cluster.",
+    "options": [
+      {
+        "label": "A local cluster",
+        "feedback": "Correct. It can run on your computer."
+      },
+      {
+        "label": "Only a YAML editor",
+        "feedback": "Minikube runs cluster components rather than editing a file."
+      },
+      {
+        "label": "A public web host",
+        "feedback": "This lesson uses a local practice environment."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command lists nodes in the intended cluster?",
+    "hint": "Look for the named context and the resource you want.",
+    "answer": 1,
+    "explanation": "The context selects pizza-lab and get nodes reads its nodes.",
+    "options": [
+      {
+        "label": "kubectl get nodes",
+        "feedback": "This depends on the terminal's current context."
+      },
+      {
+        "label": "kubectl --context=pizza-lab get nodes",
+        "feedback": "Correct. It names the intended cluster."
+      },
+      {
+        "label": "minikube start -p pizza-lab",
+        "feedback": "This starts a profile. It does not list the node resources."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "The Pod and the cluster are the same object.",
+    "hint": "The tray goes inside the restaurant.",
+    "answer": 1,
+    "explanation": "A Pod runs on a node in the cluster.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The cluster contains machines and management tools. A Pod is a workload unit."
+      },
+      {
+        "label": "False",
+        "feedback": "Yes. They do different jobs."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does kubectl wait check in this lesson?",
+    "hint": "Look at the condition named after --for.",
+    "answer": 2,
+    "explanation": "It waits for the Pod to report its Ready condition.",
+    "options": [
+      {
+        "label": "That the computer shuts down",
+        "feedback": "The command checks a Kubernetes resource."
+      },
+      {
+        "label": "That the Docker image has a new tag",
+        "feedback": "The tag does not tell you Pod readiness."
+      },
+      {
+        "label": "That the Pod becomes Ready",
+        "feedback": "Correct. The command waits until Ready or a timeout."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put a first local deployment in order.",
+    "hint": "The practice restaurant has to open first.",
+    "steps": [
+      "Start the pizza-lab profile",
+      "Check the local node",
+      "Apply the Pod manifest",
+      "Check that the Pod is Ready"
+    ],
+    "explanation": "Start and verify the cluster before submitting your manifest. Then wait for the Pod."
+  }
+]

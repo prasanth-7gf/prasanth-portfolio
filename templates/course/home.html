@@ -32,7 +32,7 @@
 <div class="course-library">
   <div>
     <h2>The route through the restaurant</h2>
-    <p>{{ course.available }} {{ 'lesson' if course.available == 1 else 'lessons' }} available to try. Planned lessons are listed below.</p>
+    <p>{{ course.available }} {{ 'lesson' if course.available == 1 else 'lessons' }} available. Start with Foundations or open the Pods sample from Level 1.</p>
     <ol class="course-route" aria-label="Jump to a level">
       {% for level in course.levels %}
       <li><a href="#{{ level.id }}" title="{{ level.title }}">{{ level.number }}<span>{{ level.title }}</span></a></li>

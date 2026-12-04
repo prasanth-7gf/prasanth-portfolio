@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which part reads the command you type?",
+    "hint": "The window and the program inside it have different names.",
+    "answer": 1,
+    "explanation": "A shell reads the command and runs it.",
+    "options": [
+      {
+        "label": "The terminal window",
+        "feedback": "The terminal displays text and sends your typing to the shell."
+      },
+      {
+        "label": "The shell",
+        "feedback": "Correct. Bash and PowerShell are examples."
+      },
+      {
+        "label": "The directory",
+        "feedback": "A directory groups files."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which Bash command shows your current folder?",
+    "hint": "You want to print the working directory.",
+    "answer": 2,
+    "explanation": "`pwd` prints your current path.",
+    "options": [
+      {
+        "label": "ls",
+        "feedback": "This lists files."
+      },
+      {
+        "label": "cd ..",
+        "feedback": "This moves to a parent folder."
+      },
+      {
+        "label": "pwd",
+        "feedback": "This prints the current working directory."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A relative path starts from your current folder.",
+    "hint": "Picture the shelf you are standing at.",
+    "answer": 0,
+    "explanation": "A relative path uses the current folder as its starting point.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Yes. order.txt refers to a file at your current location."
+      },
+      {
+        "label": "False",
+        "feedback": "A full path starts at a root. A relative path starts right here."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "How do you read order.txt in PowerShell?",
+    "hint": "Choose the command that gets the contents.",
+    "answer": 0,
+    "explanation": "Get-Content reads the file contents.",
+    "options": [
+      {
+        "label": "Get-Content -LiteralPath order.txt",
+        "feedback": "It prints the contents without changing them."
+      },
+      {
+        "label": "Get-ChildItem -Name",
+        "feedback": "This lists filenames."
+      },
+      {
+        "label": "Set-Location order.txt",
+        "feedback": "This changes folders. order.txt is a file."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put this safe file task in order.",
+    "hint": "Find your shelf before you write.",
+    "steps": [
+      "Check the current folder",
+      "Create a dedicated practice folder",
+      "Enter the practice folder",
+      "Write order.txt"
+    ],
+    "explanation": "You check where you are, make a new space, enter it, and write the file there."
+  }
+]

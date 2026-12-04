@@ -1,0 +1,229 @@
+[
+  {
+    "type": "choice",
+    "prompt": "The client fetched a page. Which piece answered?",
+    "hint": "Look for the worker at the counter.",
+    "answer": 2,
+    "explanation": "A running server receives the request and sends the response.",
+    "options": [
+      {
+        "label": "The file on disk",
+        "feedback": "The file stays still until a program reads and serves it."
+      },
+      {
+        "label": "The port number",
+        "feedback": "The port tells network traffic where to go."
+      },
+      {
+        "label": "The running web server",
+        "feedback": "Correct. It receives and handles the request."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows your location in PowerShell?",
+    "hint": "You need the current folder before touching a file.",
+    "answer": 0,
+    "explanation": "Get-Location shows the current folder.",
+    "options": [
+      {
+        "label": "Get-Location",
+        "feedback": "Correct. This shows where the terminal is."
+      },
+      {
+        "label": "Get-Content order.txt",
+        "feedback": "This reads a file, using the current location."
+      },
+      {
+        "label": "Set-Location ..",
+        "feedback": "This moves to the parent folder."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A container can exit while its image remains on disk.",
+    "hint": "A used kit and the packed master are separate.",
+    "answer": 0,
+    "explanation": "The running container can stop or be removed without deleting the image.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The image can be used again."
+      },
+      {
+        "label": "False",
+        "feedback": "The image and container have separate lifecycles."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does docker build produce?",
+    "hint": "Think of packing before cooking.",
+    "answer": 1,
+    "explanation": "docker build produces an image.",
+    "options": [
+      {
+        "label": "A running container",
+        "feedback": "docker run starts a container after you build."
+      },
+      {
+        "label": "An image",
+        "feedback": "Correct. The recipe produces a package you can run."
+      },
+      {
+        "label": "A browser request",
+        "feedback": "The browser sends that after the server starts."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which correction makes this Kubernetes file name the Pod correctly?",
+    "hint": "The name belongs to metadata.",
+    "answer": 1,
+    "explanation": "Indent name under metadata so Kubernetes reads metadata.name.",
+    "options": [
+      {
+        "label": "Move metadata under apiVersion.",
+        "feedback": "apiVersion is a scalar value, so it cannot hold this group."
+      },
+      {
+        "label": "Indent name two spaces under metadata.",
+        "feedback": "Correct. It becomes the metadata field's child."
+      },
+      {
+        "label": "Move name under spec.containers.",
+        "feedback": "That would name a container, not the Pod."
+      }
+    ],
+    "code": "apiVersion: v1\nkind: Pod\nmetadata:\nname: pizza-foundations"
+  },
+  {
+    "type": "choice",
+    "prompt": "A Deployment wants two replicas. One remains. What is the observed state?",
+    "hint": "Observed means what you see right now.",
+    "answer": 0,
+    "explanation": "One matching Pod is the state the cluster observes right now.",
+    "options": [
+      {
+        "label": "One remaining replica",
+        "feedback": "Correct. It is the situation now."
+      },
+      {
+        "label": "Two requested replicas",
+        "feedback": "That is the desired state."
+      },
+      {
+        "label": "A new image version",
+        "feedback": "The question is about the replica count."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads Pod state in the practice cluster?",
+    "hint": "Choose the explicit context and a read command.",
+    "answer": 2,
+    "explanation": "get pods reads the list in pizza-lab without changing it.",
+    "options": [
+      {
+        "label": "kubectl get pods",
+        "feedback": "This could address a different current context."
+      },
+      {
+        "label": "kubectl --context=pizza-lab delete pod pizza-foundations",
+        "feedback": "This deletes a Pod rather than reading it."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get pods",
+        "feedback": "Correct. It uses the named cluster and namespace."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put the program-to-browser flow in order.",
+    "hint": "The browser needs a running process to answer.",
+    "steps": [
+      "Start the program as a server",
+      "Open the local URL",
+      "The server receives the request",
+      "The browser shows the response"
+    ],
+    "explanation": "A server process starts first. It receives and answers the client request."
+  },
+  {
+    "type": "choice",
+    "prompt": "Which port do you open for a mapping of 127.0.0.1:8081:80?",
+    "hint": "The host's port comes before the app's port.",
+    "answer": 1,
+    "explanation": "Open 8081 on your own computer.",
+    "options": [
+      {
+        "label": "80",
+        "feedback": "The container receives traffic on port 80."
+      },
+      {
+        "label": "8081",
+        "feedback": "Correct. This is the local published port."
+      },
+      {
+        "label": "Either one on the host",
+        "feedback": "Only port 8081 is published by this mapping."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "If a bare Pod is deleted, a Deployment always replaces it.",
+    "hint": "Ask which object owns the Pod.",
+    "answer": 1,
+    "explanation": "A Deployment, through its ReplicaSet, replaces matching Pods that it manages. This bare Pod has no such manager.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The cluster needs a controller with a desired replica count."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. A bare lab Pod does not gain a Deployment automatically."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put the local-cluster lab in order.",
+    "hint": "Open the restaurant before sending a tray, and clean up at the end.",
+    "steps": [
+      "Start the named local profile",
+      "Check that its node is Ready",
+      "Apply the Pod manifest",
+      "Verify the Pod and remove it"
+    ],
+    "explanation": "Start the cluster, verify its node, submit the file, and then inspect and clean up the Pod."
+  },
+  {
+    "type": "choice",
+    "prompt": "If kubectl names the wrong cluster, what should you check first?",
+    "hint": "This setting tells the command which restaurant receives the order.",
+    "answer": 0,
+    "explanation": "The context selects a cluster connection and associated settings.",
+    "options": [
+      {
+        "label": "The kubectl context",
+        "feedback": "Correct. Use --context=pizza-lab for this lab."
+      },
+      {
+        "label": "The container's application port",
+        "feedback": "A port controls network traffic to the app."
+      },
+      {
+        "label": "The Docker image tag",
+        "feedback": "It selects an image version, not a cluster."
+      }
+    ]
+  }
+]

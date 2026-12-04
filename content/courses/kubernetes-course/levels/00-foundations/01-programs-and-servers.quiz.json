@@ -1,0 +1,93 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which thing can reply to a browser request?",
+    "hint": "Think of the worker at the counter.",
+    "answer": 1,
+    "explanation": "A running server process can answer.",
+    "options": [
+      {
+        "label": "A program file on disk",
+        "feedback": "The file stores instructions. It needs to run."
+      },
+      {
+        "label": "A running server",
+        "feedback": "The running program receives and answers requests."
+      },
+      {
+        "label": "A port number",
+        "feedback": "The number is an address part. It does not run instructions."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A browser and server can run on the same computer.",
+    "hint": "Think about the address 127.0.0.1.",
+    "answer": 0,
+    "explanation": "The browser can connect to a server running on its own computer.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Yes. A local address reaches your own machine."
+      },
+      {
+        "label": "False",
+        "feedback": "Servers often run elsewhere, but they can also run locally."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command starts the lab server?",
+    "hint": "Look for the module that serves files.",
+    "answer": 2,
+    "explanation": "The http.server module serves files at the chosen port.",
+    "options": [
+      {
+        "label": "python --version",
+        "feedback": "This reports the version."
+      },
+      {
+        "label": "cd pizza-web",
+        "feedback": "This moves into the folder."
+      },
+      {
+        "label": "python -m http.server 8080 --bind 127.0.0.1",
+        "feedback": "This starts the local server."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does a 404 tell you in this lab?",
+    "hint": "Did anything reply to your request?",
+    "answer": 0,
+    "explanation": "The server replied that it could not find that path.",
+    "options": [
+      {
+        "label": "The server answered, but the file path was not found.",
+        "feedback": "A 404 is an HTTP response."
+      },
+      {
+        "label": "No server process is running.",
+        "feedback": "A missing process cannot respond with a 404."
+      },
+      {
+        "label": "The server is running on a different port.",
+        "feedback": "You reached a server to get this response. Check the path first."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put this browser visit in order.",
+    "hint": "The counter has to open before the customer asks.",
+    "steps": [
+      "Start the server",
+      "Open the menu URL",
+      "Read the returned menu"
+    ],
+    "explanation": "The server starts, the client asks, and the reply arrives."
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which part of order: margherita is the value?",
+    "hint": "Read what comes after the colon.",
+    "answer": 0,
+    "explanation": "The key is order. Its value is margherita.",
+    "options": [
+      {
+        "label": "margherita",
+        "feedback": "That is the value assigned to the key."
+      },
+      {
+        "label": "order",
+        "feedback": "This is the key that names the setting."
+      },
+      {
+        "label": ":",
+        "feedback": "The colon separates the key and value."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Two children of the same YAML group usually line up at the same indent.",
+    "hint": "Think of two toppings in one list.",
+    "answer": 0,
+    "explanation": "Matching indentation puts sibling items at the same depth.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Yes. Both toppings belong to the same list."
+      },
+      {
+        "label": "False",
+        "feedback": "A deeper indent generally starts content inside a parent item."
+      }
+    ]
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which edit puts both toppings in the same list?",
+    "hint": "The two dashes should line up.",
+    "answer": 1,
+    "explanation": "Indent the basil line by two spaces so it is a sibling of tomato.",
+    "options": [
+      {
+        "label": "Replace the dashes with commas.",
+        "feedback": "This form uses a dash for each list item."
+      },
+      {
+        "label": "Indent the second dash to align with the first.",
+        "feedback": "Both items will be children of toppings."
+      },
+      {
+        "label": "Add extra spaces before toppings only.",
+        "feedback": "Moving the parent alone does not align the two children."
+      }
+    ],
+    "code": "toppings:\n  - tomato\n- basil"
+  },
+  {
+    "type": "choice",
+    "prompt": "What does containers[0] mean in the reader command?",
+    "hint": "The index starts at zero.",
+    "answer": 2,
+    "explanation": "Index 0 selects the first container in the list.",
+    "options": [
+      {
+        "label": "All containers",
+        "feedback": "An index points to one entry."
+      },
+      {
+        "label": "The last container",
+        "feedback": "Zero points at the start of the list."
+      },
+      {
+        "label": "The first container",
+        "feedback": "Correct. The list starts at index 0."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put a simple manifest inspection in order.",
+    "hint": "Open the file first. Make sure the value you extracted is the one you intended.",
+    "steps": [
+      "Open the YAML file",
+      "Follow the key to its list",
+      "Read the first item’s name",
+      "Compare the output with the file"
+    ],
+    "explanation": "Reading from the parent toward the child is how you locate a field without guessing."
+  }
+]

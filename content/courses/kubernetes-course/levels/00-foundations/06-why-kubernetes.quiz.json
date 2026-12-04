@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "The order says two Pods, but one is present. Which is the desired state?",
+    "hint": "The desired state comes from the order slip.",
+    "answer": 1,
+    "explanation": "The desired state is the requested two Pods.",
+    "options": [
+      {
+        "label": "One present Pod",
+        "feedback": "That is the observed state."
+      },
+      {
+        "label": "Two requested Pods",
+        "feedback": "Correct. It states the goal."
+      },
+      {
+        "label": "No Pods",
+        "feedback": "The count currently differs from the goal, but neither is zero."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "A Deployment normally brings a deleted Pod back with the same identity.",
+    "hint": "Look for a different name after deletion.",
+    "answer": 1,
+    "explanation": "A controller creates a replacement with a new Pod identity.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The old Pod is deleted. A new matching Pod takes its place."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. The controller restores the count, not the original object."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "Which component keeps checking for a difference?",
+    "hint": "Think of the manager reading the order and looking at the kitchen.",
+    "answer": 2,
+    "explanation": "A controller compares observed state with desired state.",
+    "options": [
+      {
+        "label": "An image",
+        "feedback": "It supplies files for a container."
+      },
+      {
+        "label": "A port",
+        "feedback": "It is a number used for network traffic."
+      },
+      {
+        "label": "A controller",
+        "feedback": "It checks and acts when the state differs."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command waits for the demo Deployment to finish rolling out?",
+    "hint": "Find the command that reports rollout status.",
+    "answer": 0,
+    "explanation": "rollout status waits and reports whether the Deployment made progress.",
+    "options": [
+      {
+        "label": "kubectl --context=pizza-lab -n default rollout status deployment/pizza-managed",
+        "feedback": "Correct. It watches this Deployment."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default get nodes",
+        "feedback": "This lists machines."
+      },
+      {
+        "label": "kubectl --context=pizza-lab -n default delete deployment pizza-managed",
+        "feedback": "This removes the desired state for the app."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put a replacement in order.",
+    "hint": "The controller needs something to compare with the recipe.",
+    "steps": [
+      "Ask for two replicas",
+      "One Pod disappears",
+      "The controller observes one matching Pod",
+      "A replacement Pod starts"
+    ],
+    "explanation": "The goal stays the same. The controller detects the missing copy and asks for a replacement."
+  }
+]

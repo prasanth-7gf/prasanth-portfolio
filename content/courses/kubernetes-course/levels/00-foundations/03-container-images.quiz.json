@@ -1,0 +1,94 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which piece stays on disk after you remove one container?",
+    "hint": "Think of the packed kit used to make it.",
+    "answer": 1,
+    "explanation": "The image remains until you remove it separately.",
+    "options": [
+      {
+        "label": "The removed container",
+        "feedback": "Its separate record is gone."
+      },
+      {
+        "label": "The image",
+        "feedback": "It can create another container."
+      },
+      {
+        "label": "The running process",
+        "feedback": "The removed container cannot keep its process running."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Two containers can start from one image.",
+    "hint": "The packed kit is reusable.",
+    "answer": 0,
+    "explanation": "Docker can create separate containers using the same image.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Yes. They share the original package, while their app state is separate by default."
+      },
+      {
+        "label": "False",
+        "feedback": "An image is not consumed when a container starts."
+      }
+    ]
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows a stopped container?",
+    "hint": "Ask Docker to include containers that are no longer running.",
+    "answer": 2,
+    "explanation": "The -a flag includes stopped containers.",
+    "options": [
+      {
+        "label": "docker ps",
+        "feedback": "It shows running containers by default."
+      },
+      {
+        "label": "docker image ls",
+        "feedback": "It lists images, not containers."
+      },
+      {
+        "label": "docker ps -a",
+        "feedback": "Correct. It includes stopped containers."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does the 1.37.0 part of busybox:1.37.0 name?",
+    "hint": "Read the part after the colon.",
+    "answer": 0,
+    "explanation": "It is the image tag.",
+    "options": [
+      {
+        "label": "An image tag",
+        "feedback": "A tag is a label used to select an image."
+      },
+      {
+        "label": "A container name",
+        "feedback": "The lab chose its container name with --name."
+      },
+      {
+        "label": "A network port",
+        "feedback": "A port is configured separately for network traffic."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put the lab’s container steps in order.",
+    "hint": "Find the kit before running its program.",
+    "steps": [
+      "Pull the image",
+      "Create the named container",
+      "Start its program",
+      "Inspect the exited container"
+    ],
+    "explanation": "Docker needs the image before creation. After the main program ends you can inspect its exit state."
+  }
+]

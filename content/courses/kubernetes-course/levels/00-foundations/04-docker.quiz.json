@@ -1,0 +1,94 @@
+[
+  {
+    "type": "command",
+    "prompt": "Which command creates the image with your menu?",
+    "hint": "The current folder supplies the Dockerfile and menu.",
+    "answer": 1,
+    "explanation": "docker build reads the recipe and produces a named image.",
+    "options": [
+      {
+        "label": "docker run pizza-menu:lesson",
+        "feedback": "This starts a container from an existing image."
+      },
+      {
+        "label": "docker build -t pizza-menu:lesson .",
+        "feedback": "Correct. The dot selects the current context."
+      },
+      {
+        "label": "docker image ls pizza-menu",
+        "feedback": "It lists local images without building one."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "In 127.0.0.1:8081:80, which port should your browser use?",
+    "hint": "Find the host port, before the container port.",
+    "answer": 2,
+    "explanation": "The browser visits host port 8081. Docker forwards to port 80.",
+    "options": [
+      {
+        "label": "80",
+        "feedback": "This is the app’s port inside the container."
+      },
+      {
+        "label": "127",
+        "feedback": "This is part of the local IP address."
+      },
+      {
+        "label": "8081",
+        "feedback": "Correct. It is the published local port."
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "prompt": "Changing pizza-menu.html automatically updates an already built image.",
+    "hint": "The packed kit is already made.",
+    "answer": 1,
+    "explanation": "Rebuild the image and start a container from the rebuilt image to see the change.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A copied file is part of the image at build time."
+      },
+      {
+        "label": "False",
+        "feedback": "Correct. Editing your original file does not repack the kit."
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "prompt": "What does COPY pizza-menu.html do in this Dockerfile?",
+    "hint": "It runs while Docker packs the kit.",
+    "answer": 0,
+    "explanation": "COPY adds a file from the build context to the image.",
+    "options": [
+      {
+        "label": "Adds the menu to the image",
+        "feedback": "The resulting image carries the file."
+      },
+      {
+        "label": "Starts the web server",
+        "feedback": "The web server starts when the container runs."
+      },
+      {
+        "label": "Publishes a local port",
+        "feedback": "Use -p on docker run to publish a port."
+      }
+    ]
+  },
+  {
+    "type": "order",
+    "prompt": "Put the menu lab in order.",
+    "hint": "The browser comes after the kit is running.",
+    "steps": [
+      "Save the Dockerfile and menu in the build folder",
+      "Build the image",
+      "Run the container with a published port",
+      "Open the menu in your browser"
+    ],
+    "explanation": "Docker builds from the two files, starts a container, and then accepts the browser request."
+  }
+]

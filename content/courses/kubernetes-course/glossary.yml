@@ -26,3 +26,20 @@ metric: {term: Metric, kitchen: Shift signal, meaning: A measurement such as CPU
 hpa: {term: HorizontalPodAutoscaler, kitchen: Rule for adding cooks, meaning: Uses metrics to change the desired replica count within set bounds., icon: pod}
 kubectl: {term: kubectl, kitchen: Order slip sender, meaning: A program you type commands into to talk to the Kubernetes API., icon: api}
 port-forward: {term: Port forwarding, kitchen: Test window, meaning: Temporarily sends traffic from a port on your computer to a selected Pod., icon: network}
+program: {term: Program, kitchen: Recipe, meaning: A set of instructions a computer can follow., icon: image}
+process: {term: Process, kitchen: Cook following a recipe, meaning: A running copy of a program., icon: container}
+client: {term: Client, kitchen: Customer, meaning: A program that sends a request to another program., icon: network}
+server: {term: Server, kitchen: Worker at the counter, meaning: A program that waits for requests and answers them., icon: container}
+port: {term: Port, kitchen: Numbered door, meaning: A number that directs network traffic to the right endpoint., icon: network}
+terminal: {term: Terminal, kitchen: Instruction window, meaning: A window where you type commands and read their output., icon: network}
+shell: {term: Shell, kitchen: Person who reads the order, meaning: The program that interprets the commands you type., icon: api}
+directory: {term: Directory, kitchen: Storage shelf, meaning: A folder that holds files and other folders., icon: node}
+path: {term: Path, kitchen: Shelf address, meaning: Tells a program where to find a file or folder., icon: api}
+command: {term: Command, kitchen: One instruction to the kitchen, meaning: A line that tells the shell what to run., icon: api}
+registry: {term: Registry, kitchen: Storehouse for kits, meaning: A place to fetch and publish container images., icon: image}
+dockerfile: {term: Dockerfile, kitchen: Packing recipe, meaning: Text instructions that Docker follows to build an image., icon: image}
+yaml: {term: YAML, kitchen: Order slip format, meaning: Text that uses names and spacing to group settings., icon: api}
+manifest: {term: Manifest, kitchen: Order slip for the restaurant, meaning: A file that describes a Kubernetes object and what you want it to do., icon: api}
+desired-state: {term: Desired state, kitchen: Requested headcount, meaning: What you asked Kubernetes to create or keep running., icon: image}
+controller: {term: Controller, kitchen: Manager who checks the kitchen, meaning: A program that tries to move the cluster from its current state toward the requested state., icon: api}
+context: {term: Context, kitchen: Address on the order, meaning: A named choice of cluster and user settings that kubectl can use., icon: node}
