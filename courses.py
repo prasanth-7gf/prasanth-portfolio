@@ -38,7 +38,8 @@ def load_questions(path, expected):
 
 
 def formatted(source):
-    return Markup(markdown.markdown(source, extensions=["fenced_code", "tables"]))
+    html = markdown.markdown(source, extensions=["fenced_code", "tables"])
+    return Markup(html.replace("<pre><code", '<pre tabindex="0" role="region" aria-label="Code example"><code'))
 
 
 def read_lesson(path, quiz_path, glossary):

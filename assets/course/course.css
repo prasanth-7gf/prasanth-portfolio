@@ -24,7 +24,7 @@
 }
 
 .course-shell [hidden] { display: none !important; }
-.course-shell :is(input, summary, a, button):focus-visible {
+.course-shell :is(input, summary, a, button, pre):focus-visible {
   outline: 3px solid var(--course-focus);
   outline-offset: 3px;
 }

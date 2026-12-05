@@ -90,6 +90,9 @@
       choices.append(element('legend', question.prompt));
       if (question.code) {
         const pre = element('pre');
+        pre.tabIndex = 0;
+        pre.setAttribute('role', 'region');
+        pre.setAttribute('aria-label', 'Question code example');
         pre.append(element('code', question.code));
         choices.append(pre);
       }

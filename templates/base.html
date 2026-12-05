@@ -18,7 +18,7 @@
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header class="mast shell">
-  <a class="brand" href="{{ link('index.html') }}" aria-label="Prasanth Subramanian, dashboard"><span class="mark" aria-hidden="true">ps</span><span class="brand-name">Prasanth S.</span></a>
+  <a class="brand" href="{{ link('index.html') }}" aria-label="Prasanth S., dashboard"><span class="mark" aria-hidden="true"></span><span class="brand-name">Prasanth S.</span></a>
   <nav aria-label="Main">
     <a class="nav-link" {% if section == 'Dashboard' %}aria-current="page"{% endif %} href="{{ link('index.html') }}">Dashboard</a>
     {% for label, path, entries in [('Case studies','case-studies/index.html',cases), ('Learning paths','learning-paths/index.html',tracks)] %}
@@ -29,7 +29,7 @@
     </div>
     {% endfor %}
   </nav>
-  <div class="head-tools"><a class="social" href="https://www.linkedin.com/in/prasanth-s01" aria-label="Prasanth on LinkedIn">in</a><button class="theme-button" type="button" aria-label="Dark mode" aria-pressed="false"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button></div>
+  <div class="head-tools"><a class="social" href="https://www.linkedin.com/in/prasanth-s01" aria-label="Prasanth on LinkedIn"><span aria-hidden="true"></span></a><button class="theme-button" type="button" aria-label="Dark mode" aria-pressed="false"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button></div>
 </header>
 <main id="content">{% block main %}{% endblock %}</main>
 <footer class="shell"><span>Prasanth Subramanian</span><div><a href="{{ link('index.html') }}#experience">Experience</a><a href="https://github.com/prasanth-7gf">GitHub</a><a href="https://www.linkedin.com/in/prasanth-s01">LinkedIn</a></div></footer>
