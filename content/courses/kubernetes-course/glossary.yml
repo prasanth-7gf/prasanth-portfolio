@@ -183,3 +183,31 @@ device-plugin: {"term": "Device plugin", "kitchen": "Special equipment registrar
 inference: {"term": "Inference", "kitchen": "Use a learned recipe", "meaning": "Runs a trained model on new input to make a prediction.", "icon": "container"}
 model-server: {"term": "Model server", "kitchen": "Prediction counter", "meaning": "Loads a model and answers requests for predictions.", "icon": "network"}
 model-serving: {"term": "Model serving", "kitchen": "Run the prediction counter", "meaning": "Operates a model server and monitors predictions, latency and failures.", "icon": "network"}
+cluster-role: {"term": "ClusterRole", "kitchen": "Restaurant-wide permission list", "meaning": "A reusable list of Kubernetes permissions defined for the cluster.", "icon": "api"}
+cluster-role-binding: {"term": "ClusterRoleBinding", "kitchen": "Restaurant-wide assignment", "meaning": "Grants permissions from a ClusterRole across the cluster.", "icon": "api"}
+api-verb: {"term": "API verb", "kitchen": "Action on an order form", "meaning": "An action such as get, list or create that Kubernetes checks when you use the API.", "icon": "api"}
+api-resource: {"term": "API resource", "kitchen": "Kind of order window form", "meaning": "A type such as Pods that a client can request through the Kubernetes API.", "icon": "api"}
+authentication: {"term": "Authentication", "kitchen": "Badge check", "meaning": "Verifies who made a request.", "icon": "api"}
+authorization: {"term": "Authorization", "kitchen": "Permission check", "meaning": "Decides whether a verified identity may take a particular action.", "icon": "api"}
+dry-run: {"term": "Server-side dry run", "kitchen": "Test at the order window", "meaning": "Asks the API server to process a change without storing it.", "icon": "api"}
+capability: {"term": "Linux capability", "kitchen": "One special permission", "meaning": "A part of the special powers normally available to the root user.", "icon": "container"}
+encoding: {"term": "Encoding", "kitchen": "Rewritten menu text", "meaning": "Changes how data is represented so software can store or transmit it.", "icon": "image"}
+iam: {"term": "Identity and Access Management (IAM)", "kitchen": "Supplier pass office", "meaning": "An AWS service for identities and permission to use AWS resources.", "icon": "api"}
+eks: {"term": "Elastic Kubernetes Service (EKS)", "kitchen": "Managed restaurant desk", "meaning": "An AWS service that operates the Kubernetes control plane.", "icon": "node"}
+metric-counter: {"term": "Metric counter", "kitchen": "Running order tally", "meaning": "A value that increases until it resets.", "icon": "api"}
+prometheus: {"term": "Prometheus", "kitchen": "Counter recorder", "meaning": "Collects and queries measurements over time.", "icon": "api"}
+trace-id: {"term": "Trace ID", "kitchen": "Order ticket number", "meaning": "A value shared by the timed operations of one trace.", "icon": "image"}
+context-propagation: {"term": "Context propagation", "kitchen": "Pass the order ticket", "meaning": "Carries trace information across a process or network boundary.", "icon": "network"}
+opentelemetry: {"term": "OpenTelemetry", "kitchen": "Standard timing forms", "meaning": "Provides common ways to record and export telemetry.", "icon": "api"}
+drain: {"term": "Drain", "kitchen": "Move existing trays off a station", "meaning": "Evicts eligible Pods so a node can be taken out of service.", "icon": "node"}
+finalizer: {"term": "Finalizer", "kitchen": "Cleanup hold on the order", "meaning": "Keeps an API object pending deletion while required cleanup takes place.", "icon": "api"}
+drift: {"term": "Drift", "kitchen": "Roster differs from the plan", "meaning": "A difference between what is running and what is declared.", "icon": "api"}
+reconciliation: {"term": "Reconciliation", "kitchen": "Bring the shift back to plan", "meaning": "Repeatedly checks actual state and acts to move toward the desired state.", "icon": "api"}
+custom-resource: {"term": "Custom resource", "kitchen": "Filled-in custom form", "meaning": "An instance of a type added to the Kubernetes API.", "icon": "api"}
+status: {"term": "Status", "kitchen": "Shift progress report", "meaning": "Records the observed condition of a resource.", "icon": "api"}
+access-entry: {"term": "EKS access entry", "kitchen": "Human manager badge registration", "meaning": "Connects an IAM identity with ways to authorise its access to an EKS cluster.", "icon": "api"}
+outbox: {"term": "Outbox", "kitchen": "Waiting rail for outgoing orders", "meaning": "Stores records awaiting successful delivery.", "icon": "image"}
+device-id: {"term": "Device ID", "kitchen": "Oven serial number", "meaning": "Identifies the device that produced a reading.", "icon": "image"}
+event-id: {"term": "Event ID", "kitchen": "Unique reading ticket", "meaning": "Identifies one event, even when the sender retries it.", "icon": "image"}
+extended-resource: {"term": "Extended resource", "kitchen": "Named special equipment", "meaning": "Advertises a countable resource such as a vendor-specific GPU.", "icon": "node"}
+model-version: {"term": "Model version", "kitchen": "Prediction recipe edition", "meaning": "Identifies the specific model used to produce a prediction.", "icon": "image"}

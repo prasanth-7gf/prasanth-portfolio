@@ -62,7 +62,7 @@ def check(browser, base, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     page.get_by_role("link", name="Learning paths", exact=True).first.click()
-    page.locator(".track-row").first.click()
+    page.locator('.track-row[href$="infrastructure-as-code/index.html"]').click()
     page.locator(".track-row").first.click()
     first_url = page.url
     page.locator(".pager a").filter(has_text="Next").click()
