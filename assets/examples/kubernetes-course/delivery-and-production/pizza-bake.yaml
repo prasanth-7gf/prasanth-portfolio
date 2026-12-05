@@ -1,0 +1,4 @@
+apiVersion: pizza.training/v1
+kind: Bake
+metadata: {name: lunch}
+spec: {pies: 3}

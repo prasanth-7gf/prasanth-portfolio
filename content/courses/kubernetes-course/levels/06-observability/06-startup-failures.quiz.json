@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "A Pod has no assigned node. What do you check first?",
+    "hint": "The station was not picked.",
+    "options": [
+      {
+        "label": "FailedScheduling events",
+        "feedback": "Placement events explain the delay."
+      },
+      {
+        "label": "Logs from the application’s first request",
+        "feedback": "The application has not started."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Placement events explain the delay."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does ImagePullBackOff mean the app crashed after startup?",
+    "hint": "The kit must arrive before opening it.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A process crash happens later."
+      },
+      {
+        "label": "False",
+        "feedback": "The runtime failed to retrieve the image."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The runtime failed to retrieve the image."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows node assignment for these Pods?",
+    "hint": "Ask for wide output.",
+    "options": [
+      {
+        "label": "kubectl get services",
+        "feedback": "Services do not assign Pods to nodes."
+      },
+      {
+        "label": "kubectl get pods -o wide",
+        "feedback": "Wide Pod output includes the node."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Wide Pod output includes the node."
+  },
+  {
+    "type": "yaml",
+    "prompt": "A Pod waits and no node has this label. What is the clue?",
+    "hint": "Check the hard placement rule.",
+    "options": [
+      {
+        "label": "It needs a different Service port",
+        "feedback": "Service ports do not decide placement."
+      },
+      {
+        "label": "Its nodeSelector cannot match",
+        "feedback": "The scheduler requires a match."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The scheduler requires a match.",
+    "code": "nodeSelector: {pizza.example/oven: impossible}"
+  },
+  {
+    "type": "order",
+    "prompt": "Order normal Pod startup.",
+    "hint": "The API must have the Pod before a node can host it.",
+    "steps": [
+      "Create the Pod",
+      "Assign a node",
+      "Fetch the image",
+      "Start the container"
+    ],
+    "explanation": "Events help locate a failure between these steps."
+  }
+]

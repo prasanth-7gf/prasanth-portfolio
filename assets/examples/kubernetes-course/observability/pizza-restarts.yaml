@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: pizza-crash}
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37.0
+      command: ["sh", "-c", "echo missing recipe; exit 1"]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: pizza-memory}
+spec:
+  containers:
+    - name: app
+      image: python:3.12-alpine
+      resources:
+        requests: {memory: 32Mi, cpu: 10m}
+        limits: {memory: 32Mi}
+      command: ["python", "-c", "data = bytearray(96 * 1024 * 1024)"]

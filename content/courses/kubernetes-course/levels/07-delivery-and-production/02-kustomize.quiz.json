@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What belongs in a practice overlay?",
+    "hint": "Keep the common recipe in one place.",
+    "options": [
+      {
+        "label": "A full copy of the common Deployment",
+        "feedback": "A copy creates two places to update."
+      },
+      {
+        "label": "The practice-specific replica count",
+        "feedback": "The overlay captures the difference."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The overlay captures the difference."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does rendering an overlay change the base file?",
+    "hint": "The render creates a combined result.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Rendering is not an in-place edit."
+      },
+      {
+        "label": "False",
+        "feedback": "The files remain unchanged."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The files remain unchanged."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command previews the overlay without sending it to the API?",
+    "hint": "Select the overlay folder.",
+    "options": [
+      {
+        "label": "kubectl apply -k pizza-kustom/practice",
+        "feedback": "Apply can change resources."
+      },
+      {
+        "label": "kubectl kustomize pizza-kustom/practice",
+        "feedback": "Kustomize prints the output."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Kustomize prints the output."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What must match the Deployment name?",
+    "hint": "The edit has to find its target.",
+    "options": [
+      {
+        "label": "The name under replicas",
+        "feedback": "The transformer matches the named resource."
+      },
+      {
+        "label": "The path to the kubeconfig",
+        "feedback": "Kubeconfig does not choose the edit target."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The transformer matches the named resource.",
+    "code": "replicas:\n  - name: pizza-kustom\n    count: 2"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a Kustomize edit.",
+    "hint": "Start with shared facts.",
+    "steps": [
+      "Write the base",
+      "Add the overlay change",
+      "Render the overlay",
+      "Apply and verify it"
+    ],
+    "explanation": "The overlay changes what the API will receive."
+  }
+]

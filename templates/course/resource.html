@@ -1,0 +1,13 @@
+{% extends "course/layout.html" %}
+{% block course_scripts %}
+<script defer src="{{ link('assets/learning.js') }}"></script>
+{% endblock %}
+{% block course_main %}
+<article class="course-article">
+  <header class="course-lesson-head">
+    <p class="course-label">Kubernetes course</p>
+    <h1>{{ title }}</h1>
+  </header>
+  <div class="course-copy learning-prose">{{ resource }}</div>
+</article>
+{% endblock %}

@@ -1,0 +1,201 @@
+[
+  {
+    "type": "choice",
+    "prompt": "The branch must work for two hours offline. What needs local execution?",
+    "hint": "Pick work that must continue while the link is down.",
+    "options": [
+      {
+        "label": "Central reporting across every region",
+        "feedback": "Central reporting depends on data from other locations."
+      },
+      {
+        "label": "Essential monitoring and buffering",
+        "feedback": "Local work can continue without connectivity."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Local work can continue without connectivity."
+  },
+  {
+    "type": "choice",
+    "prompt": "A simulated EV sent the same event twice. What prevents counting it twice?",
+    "hint": "Use a stable mark on both copies.",
+    "options": [
+      {
+        "label": "Enforce a unique event ID at write time",
+        "feedback": "A stable ID lets the store detect repeats."
+      },
+      {
+        "label": "Make a new ID for each delivery",
+        "feedback": "New IDs make a repeat look like new work."
+      }
+    ],
+    "answer": 0,
+    "explanation": "A stable ID lets the store detect repeats."
+  },
+  {
+    "type": "choice",
+    "prompt": "The GPU Pod is Pending with Insufficient nvidia.com/gpu. What do you inspect?",
+    "hint": "Look at the special station’s equipment list.",
+    "options": [
+      {
+        "label": "Ingress path rules",
+        "feedback": "Routing cannot provide a GPU."
+      },
+      {
+        "label": "Advertised devices and allocations",
+        "feedback": "The scheduler needs a free matching device."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The scheduler needs a free matching device."
+  },
+  {
+    "type": "choice",
+    "prompt": "The model server responds quickly but wait predictions get worse. What verifies this?",
+    "hint": "Look at what actually happened.",
+    "options": [
+      {
+        "label": "Count only successful readiness probes",
+        "feedback": "Probes report availability, not correctness."
+      },
+      {
+        "label": "Compare estimates to observed waits by version",
+        "feedback": "This measures prediction quality."
+      }
+    ],
+    "answer": 1,
+    "explanation": "This measures prediction quality."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command runs the lab’s offline branch check?",
+    "hint": "Run the Python script in the Pod with offline mode.",
+    "options": [
+      {
+        "label": "kubectl exec pizza-edge -- python /app/pizza-edge.py offline",
+        "feedback": "Exec starts the local practice program."
+      },
+      {
+        "label": "kubectl get node pizza-edge",
+        "feedback": "The name in this example is a Pod."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Exec starts the local practice program."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command listens for one message?",
+    "hint": "Choose subscribe and its count option.",
+    "options": [
+      {
+        "label": "mosquitto_sub -h broker -t pizza/sim/battery -C 1",
+        "feedback": "Subscribe waits for a message."
+      },
+      {
+        "label": "mosquitto_pub -h broker -t pizza/sim/battery -s",
+        "feedback": "Publish sends a message."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Subscribe waits for a message."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command repeats all the sample events against saved data?",
+    "hint": "Run the script a second time without removing the database.",
+    "options": [
+      {
+        "label": "kubectl rollout restart deployment/pizza-model",
+        "feedback": "A rollout does not rerun this exercise."
+      },
+      {
+        "label": "python3 pizza-replay.py",
+        "feedback": "The local script reopens its saved SQLite database."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The local script reopens its saved SQLite database."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command surfaces the missing GPU scheduling reason?",
+    "hint": "Inspect events on the waiting Pod.",
+    "options": [
+      {
+        "label": "kubectl logs pizza-gpu",
+        "feedback": "The container has not started."
+      },
+      {
+        "label": "kubectl describe pod pizza-gpu",
+        "feedback": "Describe includes FailedScheduling events."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Describe includes FailedScheduling events."
+  },
+  {
+    "type": "command",
+    "prompt": "What request makes a prediction for two queued orders?",
+    "hint": "Call the prediction path with a number.",
+    "options": [
+      {
+        "label": "curl \"http://127.0.0.1:8092/predict?queue=2\"",
+        "feedback": "The prediction route uses the queue input."
+      },
+      {
+        "label": "curl \"http://127.0.0.1:8092/health\"",
+        "feedback": "The readiness route does not predict."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The prediction route uses the queue input."
+  },
+  {
+    "type": "choice",
+    "prompt": "What is the broker’s job in MQTT?",
+    "hint": "It connects writers to listeners.",
+    "options": [
+      {
+        "label": "Set CPU requests for sensor workloads",
+        "feedback": "CPU requests belong to a workload manifest."
+      },
+      {
+        "label": "Route publications to interested subscribers",
+        "feedback": "The broker handles messages."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The broker handles messages."
+  },
+  {
+    "type": "choice",
+    "prompt": "What does backpressure protect against?",
+    "hint": "Check whether the ticket rail can hold infinite work.",
+    "options": [
+      {
+        "label": "A device clock using UTC",
+        "feedback": "Clock choice is separate from capacity."
+      },
+      {
+        "label": "Senders overrunning a receiver or queue",
+        "feedback": "It slows work when downstream cannot keep up."
+      }
+    ],
+    "answer": 1,
+    "explanation": "It slows work when downstream cannot keep up."
+  },
+  {
+    "type": "order",
+    "prompt": "Order recovery from an edge link outage.",
+    "hint": "A message should leave the buffer last.",
+    "steps": [
+      "Run local work and buffer events",
+      "Reconnect and send waiting IDs",
+      "Commit unique outcomes centrally",
+      "Acknowledge and clear confirmed events"
+    ],
+    "explanation": "This keeps work local and makes replay safe."
+  }
+]

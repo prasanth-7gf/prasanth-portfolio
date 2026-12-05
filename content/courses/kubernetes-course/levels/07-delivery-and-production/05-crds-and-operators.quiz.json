@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What happens when you install the example CRD by itself?",
+    "hint": "A blank form has no worker attached.",
+    "options": [
+      {
+        "label": "The API can serve the new type",
+        "feedback": "A CRD adds the resource type."
+      },
+      {
+        "label": "Kubernetes automatically starts baking",
+        "feedback": "Work needs a controller or another actor."
+      }
+    ],
+    "answer": 0,
+    "explanation": "A CRD adds the resource type."
+  },
+  {
+    "type": "choice",
+    "prompt": "What shows observed progress?",
+    "hint": "Find the report after taking action.",
+    "options": [
+      {
+        "label": "spec",
+        "feedback": "Spec describes what is requested."
+      },
+      {
+        "label": "status",
+        "feedback": "Status records observed state."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Status records observed state."
+  },
+  {
+    "type": "command",
+    "prompt": "What waits for the type to be ready?",
+    "hint": "Wait on the definition’s condition.",
+    "options": [
+      {
+        "label": "kubectl wait --for=condition=Established crd/bakes.pizza.training",
+        "feedback": "Established shows the CRD was accepted."
+      },
+      {
+        "label": "kubectl logs bake/lunch",
+        "feedback": "Logs needs a workload container."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Established shows the CRD was accepted."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What should happen if pies is 0 in this schema?",
+    "hint": "Read the smallest allowed number.",
+    "options": [
+      {
+        "label": "The API changes the value to 1",
+        "feedback": "Minimum validates; it does not set a default."
+      },
+      {
+        "label": "The API rejects the value",
+        "feedback": "The schema requires at least one."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The schema requires at least one.",
+    "code": "pies: {type: integer, minimum: 1}"
+  },
+  {
+    "type": "order",
+    "prompt": "Order the form workflow.",
+    "hint": "The form must exist before somebody fills it in.",
+    "steps": [
+      "Register the custom type",
+      "Submit a Bake",
+      "Controller observes and acts",
+      "Controller reports status"
+    ],
+    "explanation": "The definition and the behaviour are separate jobs."
+  }
+]

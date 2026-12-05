@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What keeps all three replicas from sharing the same zone?",
+    "hint": "The placement rule must see location labels.",
+    "options": [
+      {
+        "label": "The public load balancer alone",
+        "feedback": "A balancer sends traffic and does not place Pods."
+      },
+      {
+        "label": "A topology spread constraint over the zone label",
+        "feedback": "The scheduler can use the zone label."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The scheduler can use the zone label."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does a subnet span multiple Availability Zones?",
+    "hint": "Each subnet is part of one building’s address range.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Use separate subnets in multiple zones."
+      },
+      {
+        "label": "False",
+        "feedback": "An AWS subnet belongs to one AZ."
+      }
+    ],
+    "answer": 1,
+    "explanation": "An AWS subnet belongs to one AZ."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command adds a column showing the zone label?",
+    "hint": "Ask for the node’s label in output.",
+    "options": [
+      {
+        "label": "kubectl get svc -o wide",
+        "feedback": "Services do not show node zone labels."
+      },
+      {
+        "label": "kubectl get nodes -L topology.kubernetes.io/zone",
+        "feedback": "-L prints the selected label on nodes."
+      }
+    ],
+    "answer": 1,
+    "explanation": "-L prints the selected label on nodes."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What happens when the strict spread rule cannot be satisfied?",
+    "hint": "Read the exact rule.",
+    "options": [
+      {
+        "label": "Kubernetes ignores it and places the Pod anywhere",
+        "feedback": "ScheduleAnyway is a different setting."
+      },
+      {
+        "label": "A Pod can wait unscheduled",
+        "feedback": "DoNotSchedule enforces the limit on skew."
+      }
+    ],
+    "answer": 1,
+    "explanation": "DoNotSchedule enforces the limit on skew.",
+    "code": "whenUnsatisfiable: DoNotSchedule\nminDomains: 3"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a multi-zone design check.",
+    "hint": "Locate capacity before choosing how to spread.",
+    "steps": [
+      "Provide subnets and nodes across zones",
+      "Add workload placement rules",
+      "Inspect actual placements",
+      "Rehearse a zone failure"
+    ],
+    "explanation": "A test validates the combined design."
+  }
+]

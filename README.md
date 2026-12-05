@@ -42,11 +42,13 @@ Follow [the Markdown illustration skill](skills/illustrate-portfolio-markdown/SK
 
 ## Add a Kubernetes course lesson
 
-The course starts at `cource/kubernetes-course/index.html`. Its planned lessons live in `content/courses/kubernetes-course/syllabus.json`. To publish a planned lesson, use the Pods sample as a model. Add its Markdown and matching `.quiz.json` to the right `levels/` folder. The two-digit lesson number and the slug from the syllabus form the filename, such as `03-pods.md`.
+The course starts at `cource/kubernetes-course/index.html`. Its lesson outline lives in `content/courses/kubernetes-course/syllabus.json`. Use the Pods lesson as a model for a new lesson. Add its Markdown and matching `.quiz.json` to the right `levels/` folder. The two-digit lesson number and the slug from the syllabus form the filename, such as `03-pods.md`.
 
 Keep lesson explanations in Markdown. The optional `<!-- second-diagram -->` marker places the explanation after the first small diagram. Use the shared keys from `glossary.yml` in the mapping and keep at least two diagram records in the lesson header. Add a `level-quiz.json` with 12 to 15 questions when the level is ready. Planned lessons and tests appear as plain text until their content exists.
 
 Quiz options use a zero-based `answer` index. An ordering question lists its `steps` in the correct order. The quiz UI presents those steps in a different order. The same data model powers lessons and level tests.
+
+The final project steps are in `final-project.md`. Its download list, diagram and checklist are in `final-project.json`. The completion summary reads the same checklist and syllabus when checking requirements.
 
 ## GitHub Pages
 

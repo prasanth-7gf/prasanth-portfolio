@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which plan starts with a small controlled traffic share?",
+    "hint": "Think of the trial counter.",
+    "options": [
+      {
+        "label": "Canary",
+        "feedback": "A canary tests a small audience first."
+      },
+      {
+        "label": "Blue-green full switch",
+        "feedback": "Blue-green switches the active route between environments."
+      }
+    ],
+    "answer": 0,
+    "explanation": "A canary tests a small audience first."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does setting the number of Pods guarantee an exact request percentage?",
+    "hint": "Connections can affect how traffic is distributed.",
+    "options": [
+      {
+        "label": "False",
+        "feedback": "Use explicit routing weights for a controlled split."
+      },
+      {
+        "label": "True",
+        "feedback": "Replica counts alone do not promise weights."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Use explicit routing weights for a controlled split."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command checks what the active Service currently serves?",
+    "hint": "Call it from the same cluster network.",
+    "options": [
+      {
+        "label": "kubectl exec pizza-release-check -- wget -qO- http://pizza-release",
+        "feedback": "The request goes through the active Service route."
+      },
+      {
+        "label": "kubectl logs pizza-release-check",
+        "feedback": "The sleeping client does not log the Service response."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The request goes through the active Service route."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What does the active selector need to choose the trial?",
+    "hint": "The tag must match the trial Pod.",
+    "options": [
+      {
+        "label": "version: stable",
+        "feedback": "Stable points to the original version."
+      },
+      {
+        "label": "version: trial",
+        "feedback": "The EndpointSlice can then select the trial."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The EndpointSlice can then select the trial.",
+    "code": "selector: {app: pizza-release, version: stable}"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a blue-green release.",
+    "hint": "Verify the trial before bringing users over.",
+    "steps": [
+      "Prepare both versions",
+      "Test the preview version",
+      "Switch the active route",
+      "Verify or switch back"
+    ],
+    "explanation": "An available old version helps make rollback fast."
+  }
+]

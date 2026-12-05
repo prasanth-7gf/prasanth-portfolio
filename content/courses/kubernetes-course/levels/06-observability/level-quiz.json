@@ -1,0 +1,206 @@
+[
+  {
+    "type": "choice",
+    "prompt": "The Pod never started. Which source can explain a placement problem?",
+    "hint": "The cook never opened their notebook.",
+    "options": [
+      {
+        "label": "Scheduler events",
+        "feedback": "Events are available before a container runs."
+      },
+      {
+        "label": "Previous application logs",
+        "feedback": "There may be no application logs."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Events are available before a container runs."
+  },
+  {
+    "type": "choice",
+    "prompt": "The order endpoint fails but every node has low CPU. What measures the user problem?",
+    "hint": "Count failed orders at the counter.",
+    "options": [
+      {
+        "label": "Order success ratio",
+        "feedback": "It measures the outcome users see."
+      },
+      {
+        "label": "Idle CPU percentage",
+        "feedback": "Low CPU can coexist with application failures."
+      }
+    ],
+    "answer": 0,
+    "explanation": "It measures the outcome users see."
+  },
+  {
+    "type": "choice",
+    "prompt": "Two programs report different trace IDs. Can their durations describe one trace as collected?",
+    "hint": "A trace carries one shared ticket number.",
+    "options": [
+      {
+        "label": "Yes",
+        "feedback": "Similar timestamps alone cannot join them."
+      },
+      {
+        "label": "No",
+        "feedback": "Different IDs produce different traces."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Different IDs produce different traces."
+  },
+  {
+    "type": "choice",
+    "prompt": "A Service has no ready endpoints after a rollout. What do you check?",
+    "hint": "Look at what the front counter selected.",
+    "options": [
+      {
+        "label": "Selector, Pod readiness and listening port",
+        "feedback": "Selectors and readiness control which Pods receive traffic."
+      },
+      {
+        "label": "The certificate for the GitHub Pages site",
+        "feedback": "The portfolio site is unrelated to the local Service."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Selectors and readiness control which Pods receive traffic."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads the last terminated instance?",
+    "hint": "Ask for the previous notebook.",
+    "options": [
+      {
+        "label": "kubectl get events",
+        "feedback": "Events do not contain its application output."
+      },
+      {
+        "label": "kubectl logs POD -c app --previous",
+        "feedback": "Previous reads the last terminated container instance."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Previous reads the last terminated container instance."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command runs the supplied alert fixture?",
+    "hint": "Use the rule tester.",
+    "options": [
+      {
+        "label": "promtool test rules pizza-alerts.test.yml",
+        "feedback": "Promtool reads the times and samples in the test."
+      },
+      {
+        "label": "kubectl apply -f pizza-alerts.test.yml",
+        "feedback": "It is not a Kubernetes object."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Promtool reads the times and samples in the test."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads the oven’s timing lines?",
+    "hint": "Ask for the program’s notes.",
+    "options": [
+      {
+        "label": "kubectl logs pizza-oven",
+        "feedback": "The oven process printed the timings."
+      },
+      {
+        "label": "kubectl describe service pizza-oven",
+        "feedback": "Service details do not include app logs."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The oven process printed the timings."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command runs the worked calculation?",
+    "hint": "It is a local Python script.",
+    "options": [
+      {
+        "label": "python3 pizza-slo.py",
+        "feedback": "Python runs the calculator."
+      },
+      {
+        "label": "kubectl apply -f pizza-slo.py",
+        "feedback": "The file is not a Kubernetes manifest."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Python runs the calculator."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows the last terminated process’s logs?",
+    "hint": "Ask for the earlier container instance.",
+    "options": [
+      {
+        "label": "kubectl logs pizza-crash --since=1m",
+        "feedback": "Since filters output from the selected instance by time."
+      },
+      {
+        "label": "kubectl logs pizza-crash --previous",
+        "feedback": "Previous selects the previous instance."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Previous selects the previous instance."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows node assignment for these Pods?",
+    "hint": "Ask for wide output.",
+    "options": [
+      {
+        "label": "kubectl get services",
+        "feedback": "Services do not assign Pods to nodes."
+      },
+      {
+        "label": "kubectl get pods -o wide",
+        "feedback": "Wide Pod output includes the node."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Wide Pod output includes the node."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command finds the backend lists for this Service?",
+    "hint": "Filter the EndpointSlice by its link to the Service.",
+    "options": [
+      {
+        "label": "kubectl get nodes -o wide",
+        "feedback": "Node addresses are not Service backends."
+      },
+      {
+        "label": "kubectl get endpointslice -l kubernetes.io/service-name=pizza-route",
+        "feedback": "The EndpointSlice shows backend addresses."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The EndpointSlice shows backend addresses."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows memory and disk pressure conditions?",
+    "hint": "Describe the machine itself.",
+    "options": [
+      {
+        "label": "kubectl describe node pizza-lab",
+        "feedback": "Describe shows node status and events."
+      },
+      {
+        "label": "kubectl logs pizza-lab",
+        "feedback": "Logs reads a Pod’s containers."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Describe shows node status and events."
+  }
+]

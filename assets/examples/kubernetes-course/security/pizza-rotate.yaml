@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pizza-notes}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: pizza-notes}}
+  template:
+    metadata: {labels: {app: pizza-notes}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: worker
+          image: busybox:1.37.0
+          command: ["sleep", "3600"]
+          env:
+            - name: TRAINING_CODE
+              valueFrom:
+                secretKeyRef: {name: pizza-note, key: code}
+          volumeMounts:
+            - {name: note, mountPath: /note, readOnly: true}
+      volumes:
+        - name: note
+          secret: {secretName: pizza-note}

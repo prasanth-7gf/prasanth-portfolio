@@ -115,7 +115,9 @@
       const percent = Math.round(correct * 100 / questions.length);
       let message = `${percent}%.`;
       if (kind === 'level') {
-        message += passed ? ' Next level badge unlocked.' : ' Reach 70% to unlock the next level badge.';
+        const finalLevel = root.hasAttribute('data-quiz-final');
+        const badge = finalLevel ? 'Final badge' : 'Next level badge';
+        message += passed ? ` ${badge} unlocked.` : ` Reach 70% to unlock the ${badge.toLowerCase()}.`;
       }
       if (!window.courseProgress.stored) message += ' This browser could not save the score.';
       body.append(element('p', message));

@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pizza-spread}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: pizza-spread}}
+  template:
+    metadata: {labels: {app: pizza-spread}}
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector: {matchLabels: {app: pizza-spread}}
+          minDomains: 3
+      containers:
+        - {name: web, image: "nginx:1.28-alpine"}

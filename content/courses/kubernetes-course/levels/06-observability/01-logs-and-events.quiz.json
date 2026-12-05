@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Who wrote order=42 accepted?",
+    "hint": "Find the cook’s notebook.",
+    "options": [
+      {
+        "label": "The container program",
+        "feedback": "The shell printed it."
+      },
+      {
+        "label": "The scheduler",
+        "feedback": "Scheduling events report placement, not application messages."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The shell printed it."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Can old events expire?",
+    "hint": "The board has limited space.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Events are temporary clues."
+      },
+      {
+        "label": "False",
+        "feedback": "They do not form a permanent history."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Events are temporary clues."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads the last terminated instance?",
+    "hint": "Ask for the previous notebook.",
+    "options": [
+      {
+        "label": "kubectl get events",
+        "feedback": "Events do not contain its application output."
+      },
+      {
+        "label": "kubectl logs POD -c app --previous",
+        "feedback": "Previous reads the last terminated container instance."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Previous reads the last terminated container instance."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which value lets a one-shot Pod finish after its command exits?",
+    "hint": "It should stay finished.",
+    "options": [
+      {
+        "label": "Always",
+        "feedback": "Always restarts it."
+      },
+      {
+        "label": "Never",
+        "feedback": "Never avoids starting the process again."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Never avoids starting the process again.",
+    "code": "restartPolicy: Never"
+  },
+  {
+    "type": "order",
+    "prompt": "Order an initial Pod investigation.",
+    "hint": "Find the right object before reading its notebook.",
+    "steps": [
+      "Get the Pod summary",
+      "Describe the Pod and check events",
+      "Read the relevant container logs"
+    ],
+    "explanation": "This order checks object identity and context first."
+  }
+]

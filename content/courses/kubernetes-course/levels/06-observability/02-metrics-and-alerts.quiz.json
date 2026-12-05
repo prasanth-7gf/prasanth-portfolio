@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What denominator belongs under failed orders?",
+    "hint": "Each submitted order belongs in the eligible total.",
+    "options": [
+      {
+        "label": "Only completed good orders",
+        "feedback": "Using only successes changes the ratio."
+      },
+      {
+        "label": "All eligible orders",
+        "feedback": "The ratio needs all outcomes."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The ratio needs all outcomes."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does kubectl top report request success?",
+    "hint": "It reads the resource metrics API.",
+    "options": [
+      {
+        "label": "False",
+        "feedback": "It reports CPU and memory, when available."
+      },
+      {
+        "label": "True",
+        "feedback": "You need app data for request success."
+      }
+    ],
+    "answer": 0,
+    "explanation": "It reports CPU and memory, when available."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command runs the supplied alert fixture?",
+    "hint": "Use the rule tester.",
+    "options": [
+      {
+        "label": "promtool test rules pizza-alerts.test.yml",
+        "feedback": "Promtool reads the times and samples in the test."
+      },
+      {
+        "label": "kubectl apply -f pizza-alerts.test.yml",
+        "feedback": "It is not a Kubernetes object."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Promtool reads the times and samples in the test."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What does for: 5m require?",
+    "hint": "It is a time a condition must keep holding.",
+    "options": [
+      {
+        "label": "Five minutes true before firing",
+        "feedback": "The condition must persist."
+      },
+      {
+        "label": "One evaluation every five minutes",
+        "feedback": "Evaluation interval is configured separately."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The condition must persist.",
+    "code": "for: 5m"
+  },
+  {
+    "type": "order",
+    "prompt": "Order the alert pipeline.",
+    "hint": "Gather the observations first.",
+    "steps": [
+      "Count order outcomes",
+      "Calculate the error share",
+      "Check the threshold duration",
+      "Send the alert"
+    ],
+    "explanation": "The rule uses observations before it fires."
+  }
+]

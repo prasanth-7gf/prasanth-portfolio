@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which object is a named installation?",
+    "hint": "Look for the installed copy of the recipe.",
+    "options": [
+      {
+        "label": "Chart",
+        "feedback": "The chart is the reusable package."
+      },
+      {
+        "label": "Helm release",
+        "feedback": "A release is an installation of a chart."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A release is an installation of a chart."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does helm template create Pods?",
+    "hint": "It previews the recipe.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Install or upgrade changes the cluster."
+      },
+      {
+        "label": "False",
+        "feedback": "It prints rendered YAML."
+      }
+    ],
+    "answer": 1,
+    "explanation": "It prints rendered YAML."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows past release revisions?",
+    "hint": "Read the kitchen’s release record.",
+    "options": [
+      {
+        "label": "helm template pizza-helm ./pizza-chart",
+        "feedback": "Template renders the chart locally."
+      },
+      {
+        "label": "helm history pizza-helm",
+        "feedback": "History reads release revisions."
+      }
+    ],
+    "answer": 1,
+    "explanation": "History reads release revisions."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Where can you change the default replica count?",
+    "hint": "Find the values supplying the blank.",
+    "options": [
+      {
+        "label": "Chart.yaml description",
+        "feedback": "The description is package metadata."
+      },
+      {
+        "label": "values.yaml",
+        "feedback": "Values set the default for the template."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Values set the default for the template.",
+    "code": "replicas: {{ .Values.replicas }}"
+  },
+  {
+    "type": "order",
+    "prompt": "Put Helm delivery in order.",
+    "hint": "Start from the reusable recipe.",
+    "steps": [
+      "Select chart and values",
+      "Render and inspect objects",
+      "Install or upgrade the release",
+      "Check readiness"
+    ],
+    "explanation": "Local rendering and live verification answer different questions."
+  }
+]

@@ -7,6 +7,9 @@
   const complete = document.querySelector('[data-course-complete]');
   const notice = document.querySelector('[data-course-notice]');
   const visit = document.querySelector('[data-course-visit]');
+  const projectItems = [...document.querySelectorAll('[data-project-item]')];
+  const summary = document.querySelector('[data-course-summary]');
+  const criteria = summary ? JSON.parse(summary.querySelector('[data-summary-criteria]').textContent) : null;
   const storageNote = 'Progress is available on this page only. This browser blocked storage.';
   const statusText = { new: '○ Not started', started: '◐ In progress', done: '✓ Done' };
   const statusIcon = { new: '○', started: '◐', done: '✓' };
@@ -43,7 +46,9 @@
     }
     for (const element of document.querySelectorAll('[data-level-badge]')) {
       const passed = progress.passed(element.dataset.levelBadge);
-      element.textContent = passed ? '✓ Badge unlocked' : 'Badge locked';
+      const final = element.hasAttribute('data-final-badge');
+      element.textContent = final ? (passed ? '✓ Final badge unlocked' : 'Final badge locked')
+        : (passed ? '✓ Badge unlocked' : 'Badge locked');
       element.dataset.state = passed ? 'done' : 'new';
     }
     if (resume) {
@@ -56,6 +61,20 @@
       const done = progress.status(complete.dataset.courseComplete) === 'done';
       complete.textContent = done ? '✓ Lesson complete' : 'Mark complete';
       complete.setAttribute('aria-disabled', String(done));
+    }
+    for (const item of projectItems) item.checked = progress.projectDone(item.dataset.projectItem);
+    if (criteria) {
+      const lessons = criteria.lessons.filter((id) => progress.status(id) === 'done').length;
+      const tests = criteria.tests.filter((id) => progress.passed(id)).length;
+      const project = criteria.project.filter((id) => progress.projectDone(id)).length;
+      const finished = lessons === criteria.lessons.length && tests === criteria.tests.length
+        && project === criteria.project.length;
+      summary.querySelector('[data-summary-lessons]').textContent = `${lessons} of ${criteria.lessons.length} lessons complete`;
+      summary.querySelector('[data-summary-tests]').textContent = `${tests} of ${criteria.tests.length} level tests passed`;
+      summary.querySelector('[data-summary-project]').textContent = `${project} of ${criteria.project.length} project checks complete`;
+      summary.querySelector('[data-summary-status]').textContent = finished ? 'Course complete. You ran the whole kitchen.'
+        : 'Finish the lessons, pass the level tests, and check off the final project to complete the course.';
+      summary.querySelector('[data-summary-print]').hidden = !finished;
     }
     if (notice && !progress.stored) notice.textContent = storageNote;
   }
@@ -76,6 +95,12 @@
       notice.textContent = progress.stored ? 'Lesson marked complete.' : 'Lesson marked complete for this visit. ' + storageNote;
     });
   }
+
+  for (const item of projectItems) {
+    item.disabled = false;
+    item.addEventListener('change', () => progress.setProjectItem(item.dataset.projectItem, item.checked));
+  }
+  summary?.querySelector('[data-summary-print]').addEventListener('click', () => window.print());
 
   const reset = document.querySelector('[data-course-reset]');
   if (reset) {

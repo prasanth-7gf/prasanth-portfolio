@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which work should stay local during a link outage?",
+    "hint": "Think of the oven checks keeping the branch running.",
+    "options": [
+      {
+        "label": "Essential checks using local readings",
+        "feedback": "Local checks can continue without the uplink."
+      },
+      {
+        "label": "The historical central report for all branches",
+        "feedback": "A full central report depends on data from many locations."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Local checks can continue without the uplink."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does an emptyDir outbox survive Pod deletion?",
+    "hint": "The storage belongs to the order tray.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Use durable storage for a failure beyond the Pod lifetime."
+      },
+      {
+        "label": "False",
+        "feedback": "The volume is removed along with the Pod."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The volume is removed along with the Pod."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command runs the lab’s offline branch check?",
+    "hint": "Run the Python script in the Pod with offline mode.",
+    "options": [
+      {
+        "label": "kubectl exec pizza-edge -- python /app/pizza-edge.py offline",
+        "feedback": "Exec starts the local practice program."
+      },
+      {
+        "label": "kubectl get node pizza-edge",
+        "feedback": "The name in this example is a Pod."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Exec starts the local practice program."
+  },
+  {
+    "type": "choice",
+    "prompt": "When should an event leave a real outbox?",
+    "hint": "Think about lost acknowledgements.",
+    "options": [
+      {
+        "label": "As soon as the link looks healthy",
+        "feedback": "A healthy link does not prove delivery."
+      },
+      {
+        "label": "After confirmed durable receipt or the delivery rule is met",
+        "feedback": "Confirmation protects against lost sends."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Confirmation protects against lost sends."
+  },
+  {
+    "type": "order",
+    "prompt": "Order a branch data handoff.",
+    "hint": "Keep the reading while the link is down.",
+    "steps": [
+      "Collect the event locally",
+      "Store it until the link works",
+      "Send and get confirmation",
+      "Remove the confirmed item"
+    ],
+    "explanation": "The outbox protects events between collection and confirmation."
+  }
+]

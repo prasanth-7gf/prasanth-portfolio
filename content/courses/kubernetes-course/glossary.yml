@@ -118,3 +118,68 @@ pod-anti-affinity: {"term":"Pod anti-affinity","kitchen":"Keep matching cooks ap
 disruption-budget: {"term":"PodDisruptionBudget","kitchen":"Minimum working counters for maintenance","meaning":"Limits how many matching Pods may be voluntarily evicted through the Eviction API.","icon":"api"}
 voluntary-disruption: {"term":"Voluntary disruption","kitchen":"Planned interruption","meaning":"Maintenance can deliberately interrupt Pods through a budget-aware path.","icon":"node"}
 eviction: {"term":"Eviction","kitchen":"Request to close one counter","meaning":"An API operation that removes a Pod and can check its disruption budget.","icon":"api"}
+role: {"term": "Role", "kitchen": "Permission list", "meaning": "Lists allowed Kubernetes actions within a namespace.", "icon": "api"}
+role-binding: {"term": "RoleBinding", "kitchen": "Signed staff assignment", "meaning": "Grants the permissions of a referenced role to named identities in one namespace.", "icon": "api"}
+least-privilege: {"term": "Least privilege", "kitchen": "Only the keys you need", "meaning": "Grant just enough access for the job.", "icon": "api"}
+service-account-token: {"term": "ServiceAccount token", "kitchen": "Short-lived badge proof", "meaning": "A credential a workload can present to the API server as its ServiceAccount.", "icon": "api"}
+pod-security-admission: {"term": "Pod Security Admission", "kitchen": "Safety inspector", "meaning": "Checks Pod settings against a namespace’s selected security policy.", "icon": "api"}
+security-context: {"term": "Security context", "kitchen": "Station safety settings", "meaning": "Controls security settings for a Pod or a container.", "icon": "api"}
+non-root: {"term": "Non-root user", "kitchen": "Worker without master keys", "meaning": "A process running as a user other than user ID zero.", "icon": "container"}
+seccomp: {"term": "Seccomp", "kitchen": "Allowed tools list", "meaning": "Limits the system calls a process can make.", "icon": "container"}
+secret-rotation: {"term": "Secret rotation", "kitchen": "Replace a safe’s code", "meaning": "Replace a sensitive value, move clients to the replacement, and retire the old value.", "icon": "image"}
+encryption-at-rest: {"term": "Encryption at rest", "kitchen": "Locked storage cabinet", "meaning": "Protects stored data using encryption.", "icon": "image"}
+image-scanner: {"term": "Image scanner", "kitchen": "Supplier recall checker", "meaning": "Looks for known problems in a container image.", "icon": "image"}
+vulnerability: {"term": "Vulnerability", "kitchen": "Known faulty ingredient", "meaning": "A weakness that might allow harm.", "icon": "image"}
+digest: {"term": "Image digest", "kitchen": "Ingredient kit fingerprint", "meaning": "Identifies exact image content by a hash.", "icon": "image"}
+irsa: {"term": "IAM roles for service accounts (IRSA)", "kitchen": "Supplier pass linked to a badge", "meaning": "Lets an EKS workload exchange a ServiceAccount token for temporary AWS credentials.", "icon": "api"}
+oidc: {"term": "OpenID Connect (OIDC)", "kitchen": "Trusted badge issuer agreement", "meaning": "A standard used by IRSA so AWS can verify who issued a workload token.", "icon": "api"}
+iam-trust-policy: {"term": "IAM trust policy", "kitchen": "Supplier guest list", "meaning": "Defines who may assume an AWS role and under what conditions.", "icon": "api"}
+iam-permissions-policy: {"term": "IAM permissions policy", "kitchen": "Supplier order permission list", "meaning": "Defines what the role can do to specified AWS resources.", "icon": "api"}
+eks-pod-identity: {"term": "EKS Pod Identity", "kitchen": "Pass handed out by the branch desk", "meaning": "Connects an EKS ServiceAccount to an IAM role through an EKS association and agent.", "icon": "api"}
+log: {"term": "Log", "kitchen": "Kitchen notebook entry", "meaning": "One recorded message from a program.", "icon": "api"}
+event: {"term": "Event", "kitchen": "Order window notice", "meaning": "A reported change or problem involving a Kubernetes object.", "icon": "api"}
+alert: {"term": "Alert", "kitchen": "Call the shift lead", "meaning": "A signal that a condition needs attention.", "icon": "api"}
+trace: {"term": "Trace", "kitchen": "Ticket route", "meaning": "A record of how one request moved through a system.", "icon": "network"}
+span: {"term": "Span", "kitchen": "One timed stop", "meaning": "A timed operation within a trace.", "icon": "network"}
+sli: {"term": "Service level indicator (SLI)", "kitchen": "On-time order rate", "meaning": "A measurement of a service outcome.", "icon": "api"}
+slo: {"term": "Service level objective (SLO)", "kitchen": "On-time order goal", "meaning": "A target for an indicator over a stated window.", "icon": "api"}
+error-budget: {"term": "Error budget", "kitchen": "Allowed late orders", "meaning": "The amount of bad outcomes an objective permits.", "icon": "api"}
+crash-loop: {"term": "CrashLoopBackOff", "kitchen": "Longer pauses between retries", "meaning": "A container is repeatedly failing, and Kubernetes backs off before trying again.", "icon": "container"}
+oom-killed: {"term": "OOMKilled", "kitchen": "Station runs out of space", "meaning": "A process was stopped after an out-of-memory condition.", "icon": "container"}
+image-pull-backoff: {"term": "ImagePullBackOff", "kitchen": "Wait before fetching a kit again", "meaning": "The node could not pull an image and is delaying another try.", "icon": "image"}
+node-condition: {"term": "Node condition", "kitchen": "Station status board", "meaning": "A report such as Ready or DiskPressure about one node.", "icon": "node"}
+cordon: {"term": "Cordon", "kitchen": "Closed sign for new orders", "meaning": "Marks a node unschedulable for most new Pods.", "icon": "node"}
+pending: {"term": "Pending", "kitchen": "Order waiting for setup", "meaning": "The Pod is accepted but some setup work is still incomplete.", "icon": "pod"}
+helm: {"term": "Helm", "kitchen": "Recipe book packager", "meaning": "Packages, renders, installs and upgrades applications on Kubernetes.", "icon": "api"}
+helm-chart: {"term": "Chart", "kitchen": "Recipe book with blanks", "meaning": "A Helm package with templates and default values.", "icon": "api"}
+helm-release: {"term": "Helm release", "kitchen": "Installed copy of a recipe book", "meaning": "A named installation of a chart with its chosen settings.", "icon": "api"}
+kustomize: {"term": "Kustomize", "kitchen": "Recipe overlays", "meaning": "Makes environment-specific versions of plain Kubernetes manifests.", "icon": "api"}
+overlay: {"term": "Overlay", "kitchen": "Practice kitchen edits", "meaning": "Adds patches or choices to a reusable base.", "icon": "api"}
+gitops: {"term": "GitOps", "kitchen": "Reviewed kitchen plan", "meaning": "Uses versioned desired state that a controller checks and reconciles.", "icon": "api"}
+canary-release: {"term": "Canary release", "kitchen": "Trial counter", "meaning": "Sends a small share of traffic to a new version before increasing it.", "icon": "network"}
+blue-green: {"term": "Blue-green release", "kitchen": "Two full counters", "meaning": "Keeps old and new versions separate so traffic can switch between them.", "icon": "network"}
+crd: {"term": "CustomResourceDefinition (CRD)", "kitchen": "New form design", "meaning": "Adds a named resource type and schema to the Kubernetes API.", "icon": "api"}
+operator: {"term": "Operator", "kitchen": "Recipe-specific manager", "meaning": "A controller that automates tasks for an application or system.", "icon": "api"}
+availability-zone: {"term": "Availability Zone", "kitchen": "Separate kitchen building", "meaning": "An isolated location within an AWS Region.", "icon": "node"}
+vpc: {"term": "Virtual private cloud (VPC)", "kitchen": "Restaurant site map", "meaning": "An isolated network you configure in AWS.", "icon": "network"}
+subnet: {"term": "Subnet", "kitchen": "Area on the site map", "meaning": "A range of IP addresses in one Availability Zone.", "icon": "network"}
+topology-spread: {"term": "Topology spread constraint", "kitchen": "Split work between branches", "meaning": "Gives the scheduler rules for spreading Pods across labeled locations.", "icon": "node"}
+cost-allocation: {"term": "Cost allocation", "kitchen": "Station expense sheet", "meaning": "Connects shared operating costs to teams or workloads.", "icon": "api"}
+rpo: {"term": "Recovery point objective (RPO)", "kitchen": "How many recent tickets may be lost", "meaning": "The largest amount of acceptable data loss, expressed as time.", "icon": "api"}
+rto: {"term": "Recovery time objective (RTO)", "kitchen": "How long the counter may be closed", "meaning": "The target time to restore service after a disruption.", "icon": "api"}
+restore-drill: {"term": "Restore drill", "kitchen": "Practice reopening from a saved ledger", "meaning": "A test that recreates service from a backup and verifies that it works.", "icon": "api"}
+resource-quota: {"term": "ResourceQuota", "kitchen": "Section capacity guard", "meaning": "Limits total requested resources or object counts within a namespace.", "icon": "api"}
+edge-computing: {"term": "Edge computing", "kitchen": "Branch kitchen near customers", "meaning": "Processes work near devices or users, even if a central connection is slow.", "icon": "node"}
+telemetry: {"term": "Telemetry", "kitchen": "Oven readings", "meaning": "Measurements sent from a device or program about its state.", "icon": "api"}
+iot: {"term": "Internet of Things (IoT)", "kitchen": "Connected oven sensors", "meaning": "Physical devices that sense, act, or send data over a network.", "icon": "network"}
+mqtt: {"term": "MQTT", "kitchen": "Kitchen notice channel", "meaning": "A publish-and-subscribe messaging protocol often used by devices.", "icon": "network"}
+broker: {"term": "Message broker", "kitchen": "Notice desk", "meaning": "Receives messages and distributes them to interested consumers.", "icon": "network"}
+topic: {"term": "Message topic", "kitchen": "Labeled notice board", "meaning": "A name publishers and subscribers use to route messages.", "icon": "network"}
+buffer: {"term": "Buffer", "kitchen": "Waiting ticket rail", "meaning": "Temporarily holds work that cannot be handled yet.", "icon": "image"}
+idempotency: {"term": "Idempotency", "kitchen": "Stamp a ticket once", "meaning": "A repeated operation has the same intended effect as doing it once.", "icon": "api"}
+backpressure: {"term": "Backpressure", "kitchen": "Slow down new tickets", "meaning": "Tells upstream senders to slow down when the system cannot keep up.", "icon": "api"}
+gpu: {"term": "Graphics processing unit (GPU)", "kitchen": "Fast batch-work station", "meaning": "Device that can run many calculations in parallel.", "icon": "node"}
+device-plugin: {"term": "Device plugin", "kitchen": "Special equipment registrar", "meaning": "Advertises devices on a node and helps provide them to containers.", "icon": "node"}
+inference: {"term": "Inference", "kitchen": "Use a learned recipe", "meaning": "Runs a trained model on new input to make a prediction.", "icon": "container"}
+model-server: {"term": "Model server", "kitchen": "Prediction counter", "meaning": "Loads a model and answers requests for predictions.", "icon": "network"}
+model-serving: {"term": "Model serving", "kitchen": "Run the prediction counter", "meaning": "Operates a model server and monitors predictions, latency and failures.", "icon": "network"}

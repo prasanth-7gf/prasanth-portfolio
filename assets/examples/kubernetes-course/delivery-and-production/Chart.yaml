@@ -1,0 +1,5 @@
+apiVersion: v2
+name: pizza-counter-chart
+description: A local pizza counter
+version: 0.1.0
+appVersion: "1.28"

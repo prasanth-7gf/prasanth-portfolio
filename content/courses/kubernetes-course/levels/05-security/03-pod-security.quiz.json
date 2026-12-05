@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What can reject unsafe Pod settings before a Pod is stored?",
+    "hint": "Look for the safety inspector.",
+    "options": [
+      {
+        "label": "The scheduler",
+        "feedback": "The scheduler picks a node after the Pod is accepted."
+      },
+      {
+        "label": "Pod Security Admission",
+        "feedback": "Admission validates new requests."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Admission validates new requests."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Is user ID 10000 the root identity?",
+    "hint": "Root has a specific number.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "This UID is different from zero."
+      },
+      {
+        "label": "False",
+        "feedback": "Root is user ID zero."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Root is user ID zero."
+  },
+  {
+    "type": "command",
+    "prompt": "Which option checks namespace admission without saving the Pod?",
+    "hint": "The check lives at the API server.",
+    "options": [
+      {
+        "label": "--dry-run=client",
+        "feedback": "The client does not run the server’s checks."
+      },
+      {
+        "label": "--dry-run=server",
+        "feedback": "The API server runs admission for this request."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The API server runs admission for this request."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What conflicts with the Restricted rules here?",
+    "hint": "Look for permission to gain extra privileges.",
+    "options": [
+      {
+        "label": "allowPrivilegeEscalation is true",
+        "feedback": "Restricted requires privilege escalation to be disabled."
+      },
+      {
+        "label": "A non-root UID is set",
+        "feedback": "A non-root UID is compatible with Restricted."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Restricted requires privilege escalation to be disabled.",
+    "code": "runAsUser: 10000\nallowPrivilegeEscalation: true"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a normal new Pod request.",
+    "hint": "The tray must be accepted before it goes to a station.",
+    "steps": [
+      "Check whether the identity may create Pods",
+      "Check Pod safety settings",
+      "Schedule an accepted Pod"
+    ],
+    "explanation": "Authorization and admission run before scheduling."
+  }
+]

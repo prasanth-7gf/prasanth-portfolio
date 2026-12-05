@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What can be empty when DNS works but the Service has no destinations?",
+    "hint": "Check the directory behind the counter.",
+    "options": [
+      {
+        "label": "The DNS search domain",
+        "feedback": "Lookup already worked in this case."
+      },
+      {
+        "label": "EndpointSlice addresses",
+        "feedback": "The Service name can resolve with no backends."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The Service name can resolve with no backends."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Is a Ready Deployment enough to prove a Service selector matches?",
+    "hint": "The counter uses a separate match rule.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Deployment readiness does not validate the Service selector."
+      },
+      {
+        "label": "False",
+        "feedback": "The Service may select a different label."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The Service may select a different label."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command finds the backend lists for this Service?",
+    "hint": "Filter the EndpointSlice by its link to the Service.",
+    "options": [
+      {
+        "label": "kubectl get nodes -o wide",
+        "feedback": "Node addresses are not Service backends."
+      },
+      {
+        "label": "kubectl get endpointslice -l kubernetes.io/service-name=pizza-route",
+        "feedback": "The EndpointSlice shows backend addresses."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The EndpointSlice shows backend addresses."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What needs to match the Pod label app: pizza-route?",
+    "hint": "Compare the counter’s selection rule.",
+    "options": [
+      {
+        "label": "Change port 80 to 443",
+        "feedback": "Changing the port would leave the typo in place."
+      },
+      {
+        "label": "Change pizza-route-typo to pizza-route",
+        "feedback": "The Pods are selected by label."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The Pods are selected by label.",
+    "code": "selector: {app: pizza-route-typo}"
+  },
+  {
+    "type": "order",
+    "prompt": "Trace the failed order.",
+    "hint": "Start from where the user sees the problem.",
+    "steps": [
+      "Test name resolution from the client",
+      "Inspect the Service and EndpointSlice",
+      "Check the selected Pod’s listener",
+      "Repeat the original request"
+    ],
+    "explanation": "Each check supplies evidence for a different hop."
+  }
+]

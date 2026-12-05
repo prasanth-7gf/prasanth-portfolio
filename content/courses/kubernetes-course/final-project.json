@@ -1,0 +1,54 @@
+{
+  "files": [
+    "assets/examples/kubernetes-course/final-project/pizza-project.yaml",
+    "assets/examples/kubernetes-course/final-project/Dockerfile",
+    "assets/examples/kubernetes-course/final-project/app.py",
+    "assets/examples/kubernetes-course/final-project/index.html",
+    "assets/examples/kubernetes-course/final-project/default.conf",
+    "assets/examples/kubernetes-course/final-project/ledger.sql"
+  ],
+  "checklist": [
+    {
+      "id": "rollout",
+      "label": "I verified all three tiers and the Bound storage claim."
+    },
+    {
+      "id": "order",
+      "label": "I placed an order and checked the count through the frontend."
+    },
+    {
+      "id": "restart",
+      "label": "I replaced the database Pod and verified that the order count stayed the same."
+    },
+    {
+      "id": "cleanup",
+      "label": "I removed the practice namespace after collecting my evidence."
+    }
+  ],
+  "diagram": {
+    "title": "From browser to durable storage",
+    "description": "Follow one request through the three tiers.",
+    "steps": [
+      {
+        "icon": "network",
+        "label": "Browser",
+        "caption": "Sends an order or asks for the count."
+      },
+      {
+        "icon": "network",
+        "label": "Web frontend",
+        "caption": "Nginx forwards the request through the internal API Service."
+      },
+      {
+        "icon": "container",
+        "label": "Order API",
+        "caption": "Checks the route and reads or writes PostgreSQL."
+      },
+      {
+        "icon": "image",
+        "label": "Database ledger",
+        "caption": "The database stores orders on a persistent volume."
+      }
+    ]
+  }
+}

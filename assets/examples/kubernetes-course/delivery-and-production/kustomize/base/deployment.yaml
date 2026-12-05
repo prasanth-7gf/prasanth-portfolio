@@ -1,0 +1,11 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pizza-kustom}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: pizza-kustom}}
+  template:
+    metadata: {labels: {app: pizza-kustom}}
+    spec:
+      containers:
+        - {name: web, image: "nginx:1.28-alpine"}

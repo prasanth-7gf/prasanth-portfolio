@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What distributes the sample to matching readers?",
+    "hint": "Think of the notice desk.",
+    "options": [
+      {
+        "label": "MQTT broker",
+        "feedback": "The broker routes topic messages."
+      },
+      {
+        "label": "Kubernetes scheduler",
+        "feedback": "The scheduler places Pods."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The broker routes topic messages."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Can a subscriber miss this QoS 0 sample if it starts late?",
+    "hint": "The lab sends one live message.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Start the subscriber before publishing."
+      },
+      {
+        "label": "False",
+        "feedback": "The example does not retain the message."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Start the subscriber before publishing."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command listens for one message?",
+    "hint": "Choose subscribe and its count option.",
+    "options": [
+      {
+        "label": "mosquitto_sub -h broker -t pizza/sim/battery -C 1",
+        "feedback": "Subscribe waits for a message."
+      },
+      {
+        "label": "mosquitto_pub -h broker -t pizza/sim/battery -s",
+        "feedback": "Publish sends a message."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Subscribe waits for a message."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which field identifies a retry of the same reading?",
+    "hint": "It refers to the event, not the whole device.",
+    "options": [
+      {
+        "label": "device_id",
+        "feedback": "A device generates many measurements."
+      },
+      {
+        "label": "event_id",
+        "feedback": "An event ID identifies this measurement."
+      }
+    ],
+    "answer": 1,
+    "explanation": "An event ID identifies this measurement.",
+    "code": "event_id: sim-battery-1\ndevice_id: ev-sim-7"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a lab telemetry handoff.",
+    "hint": "Get the reader ready before sending the sample.",
+    "steps": [
+      "Start the broker",
+      "Subscribe to the topic",
+      "Publish one reading",
+      "Read and check the payload"
+    ],
+    "explanation": "This matches a live message in the local lab."
+  }
+]

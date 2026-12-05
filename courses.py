@@ -69,6 +69,9 @@ def render_course(content, render):
     source = content / SOURCE
     course = json.loads((source / "syllabus.json").read_text(encoding="utf-8"))
     course["url"] = f"{ROUTE}/index.html"
+    course["cheat_url"] = f"{ROUTE}/cheat-sheet/index.html"
+    course["project_url"] = f"{ROUTE}/final-project/index.html"
+    course["completion_url"] = f"{ROUTE}/completion/index.html"
     course["glossary_url"] = f"{ROUTE}/glossary/index.html"
     course["glossary"] = yaml.safe_load((source / "glossary.yml").read_text(encoding="utf-8"))
     planned = []
@@ -108,6 +111,15 @@ def render_course(content, render):
         (course["glossary_url"], "glossary.html", "Pizza glossary"),
     ):
         render(url, f"course/{template}", title, section, course["summary"], course=course)
+    project = json.loads((source / "final-project.json").read_text(encoding="utf-8"))
+    render(course["cheat_url"], "course/resource.html", "kubectl cheat sheet", section, course["summary"],
+           course=course, resource=formatted((source / "cheat-sheet.md").read_text(encoding="utf-8")))
+    render(course["project_url"], "course/project.html", "Build a three-tier pizza order app", section, course["summary"],
+           course=course, project=project, resource=formatted((source / "final-project.md").read_text(encoding="utf-8")))
+    criteria = {"lessons": [item["id"] for _, item in planned], "tests": [level["id"] for level in course["levels"]],
+                "project": [item["id"] for item in project["checklist"]]}
+    render(course["completion_url"], "course/completion.html", "Course completion summary", section, course["summary"],
+           course=course, project=project, criteria=criteria)
     for index, (level, lesson) in enumerate(planned):
         if lesson["url"]:
             prev_lesson = planned[index - 1][1] if index else None

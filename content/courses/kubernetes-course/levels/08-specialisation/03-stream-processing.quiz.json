@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What does the receiver use to reject a duplicate?",
+    "hint": "Find the stamp specific to this reading.",
+    "options": [
+      {
+        "label": "The current receipt time",
+        "feedback": "Receipt time differs on every retry."
+      },
+      {
+        "label": "The original event ID",
+        "feedback": "A retry keeps the same ID."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A retry keeps the same ID."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Should the receiver confirm durable delivery before it saves the data?",
+    "hint": "Think of a power cut between receipt and write.",
+    "options": [
+      {
+        "label": "False",
+        "feedback": "Commit first so replay can recover if needed."
+      },
+      {
+        "label": "True",
+        "feedback": "Confirming too early can lose events."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Commit first so replay can recover if needed."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command repeats all the sample events against saved data?",
+    "hint": "Run the script a second time without removing the database.",
+    "options": [
+      {
+        "label": "kubectl rollout restart deployment/pizza-model",
+        "feedback": "A rollout does not rerun this exercise."
+      },
+      {
+        "label": "python3 pizza-replay.py",
+        "feedback": "The local script reopens its saved SQLite database."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The local script reopens its saved SQLite database."
+  },
+  {
+    "type": "choice",
+    "prompt": "What protects a small device when the network stays down?",
+    "hint": "Think of the bounded ticket rail.",
+    "options": [
+      {
+        "label": "Unlimited queued writes on the same disk",
+        "feedback": "A finite disk will fill."
+      },
+      {
+        "label": "A bounded buffer with a defined limit policy",
+        "feedback": "A limit protects storage."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A limit protects storage."
+  },
+  {
+    "type": "order",
+    "prompt": "Order safe processing.",
+    "hint": "The receipt comes after the record is saved.",
+    "steps": [
+      "Receive an event with a stable ID",
+      "Check and write uniquely",
+      "Commit the record",
+      "Acknowledge to the sender"
+    ],
+    "explanation": "Replays remain safe if a receipt is lost."
+  }
+]

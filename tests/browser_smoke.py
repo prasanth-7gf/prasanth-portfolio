@@ -104,7 +104,7 @@ def check_course(browser, base, width):
     home = base + "cource/kubernetes-course/"
     page.goto(home)
     expect(page.locator("[data-course-lesson]")).to_have_count(65)
-    expect(page.locator("[data-course-lesson-link]")).to_have_count(38)
+    expect(page.locator("[data-course-lesson-link]")).to_have_count(65)
     expect(page.locator("[data-course-resume]")).to_have_text("Start learning")
     page.locator("[data-course-search]").fill("nginx-no-match")
     expect(page.locator("[data-course-search-status]")).to_have_text("0 matching lessons")
@@ -226,10 +226,46 @@ def check_level(browser, base, level, lesson_count):
     for question in questions[:4]:
         answer(question, True)
     expect(quiz.locator("[data-quiz-body] h3")).to_have_text("Score: 12 of 12")
-    expect(quiz.locator("[data-quiz-body]")).to_contain_text("Next level badge unlocked")
+    message = "Final badge unlocked" if level == 8 else "Next level badge unlocked"
+    expect(quiz.locator("[data-quiz-body]")).to_contain_text(message)
     page.goto(home)
     expect(page.locator(f"[data-level-score=level-{level}]")).to_have_text("Best: 12/12")
-    expect(page.locator(f"[data-level-badge=level-{level}]")).to_have_text("✓ Badge unlocked")
+    badge = "✓ Final badge unlocked" if level == 8 else "✓ Badge unlocked"
+    expect(page.locator(f"[data-level-badge=level-{level}]")).to_have_text(badge)
+    context.close()
+
+
+
+def check_completion(browser, base):
+    context = browser.new_context(viewport={"width": 320, "height": 900}, color_scheme="dark")
+    page = context.new_page()
+    home = base + "cource/kubernetes-course/"
+    page.goto(base + "learning-paths/")
+    page.get_by_role("link", name=re.compile("Kubernetes from the kitchen")).click()
+    page.get_by_role("link", name="Final project").click()
+    expect(page.locator("[data-course-diagram] svg[role=img]")).to_be_visible()
+    for href in page.locator("[download]").evaluate_all("(links) => links.map(link => link.href)"):
+        assert page.request.get(href).ok
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("[data-project-item=rollout]").press("Space")
+    page.reload()
+    expect(page.locator("[data-project-item=rollout]")).to_be_checked()
+    page.get_by_role("link", name="View completion summary").click()
+    expect(page.locator("[data-summary-project]")).to_have_text("1 of 4 project checks complete")
+    expect(page.locator("[data-summary-print]")).to_be_hidden()
+    page.evaluate("""() => {
+        const criteria = JSON.parse(document.querySelector('[data-summary-criteria]').textContent);
+        const scores = Object.fromEntries(criteria.tests.map(id => [id, { correct: 9, total: 12 }]));
+        localStorage.setItem('portfolio.kubernetes-course.v1', JSON.stringify({
+            completed: criteria.lessons, scores: { level: scores }, project: criteria.project
+        }));
+    }""")
+    page.reload()
+    expect(page.locator("[data-summary-status]")).to_contain_text("Course complete")
+    expect(page.locator("[data-summary-print]")).to_be_visible()
+    page.goto(home)
+    page.get_by_role("link", name="kubectl cheat sheet").click()
+    expect(page.get_by_role("heading", name="kubectl cheat sheet", exact=True)).to_be_visible()
     context.close()
 
 
@@ -249,6 +285,12 @@ if __name__ == "__main__":
             check_level(browser, base, 2, 8)
             check_level(browser, base, 3, 7)
             check_level(browser, base, 4, 8)
+            check_level(browser, base, 5, 6)
+            check_level(browser, base, 6, 8)
+            check_level(browser, base, 7, 8)
+            check_level(browser, base, 8, 5)
+            check_completion(browser, base)
+            print("Passed all nine level tests and completion checks")
         finally:
             browser.close()
             server.shutdown()

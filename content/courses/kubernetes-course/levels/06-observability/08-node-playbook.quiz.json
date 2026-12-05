@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Several affected Pods share a machine. What do you inspect next?",
+    "hint": "Check the shared station.",
+    "options": [
+      {
+        "label": "Node conditions and events",
+        "feedback": "The machine is a common dependency."
+      },
+      {
+        "label": "All Service names in another namespace",
+        "feedback": "Unrelated names do not explain shared placement."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The machine is a common dependency."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does a cordon evict every existing Pod?",
+    "hint": "A closed sign applies to future orders.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Existing workload movement is a separate operation."
+      },
+      {
+        "label": "False",
+        "feedback": "A cordon marks the node unschedulable for most new Pods."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A cordon marks the node unschedulable for most new Pods."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows memory and disk pressure conditions?",
+    "hint": "Describe the machine itself.",
+    "options": [
+      {
+        "label": "kubectl describe node pizza-lab",
+        "feedback": "Describe shows node status and events."
+      },
+      {
+        "label": "kubectl logs pizza-lab",
+        "feedback": "Logs reads a Pod’s containers."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Describe shows node status and events."
+  },
+  {
+    "type": "choice",
+    "prompt": "Which field selects all Pods assigned to this node?",
+    "hint": "Match placement in each Pod spec.",
+    "options": [
+      {
+        "label": "metadata.name=pizza-lab",
+        "feedback": "Metadata name matches the Pod’s name."
+      },
+      {
+        "label": "spec.nodeName=pizza-lab",
+        "feedback": "Node name matches placement."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Node name matches placement."
+  },
+  {
+    "type": "order",
+    "prompt": "Order an investigation of several failing Pods.",
+    "hint": "Check you are looking at the correct restaurant first.",
+    "steps": [
+      "Verify cluster context",
+      "Map failing Pods to nodes",
+      "Inspect shared node conditions",
+      "Plan the smallest verified repair"
+    ],
+    "explanation": "The scope of the failure guides the repair."
+  }
+]

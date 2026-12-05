@@ -7,7 +7,9 @@
   {{ sidebar(course, url, link) }}
   <article class="course-article">
     <header class="course-lesson-head"><p class="course-label">Level {{ course_level.number }}</p><h1>{{ course_level.title }}</h1></header>
-    {{ quiz(course_level.id, "level", course_level.questions) }}
+    {% set final = course_level.number == (course.levels|length - 1) %}
+    {{ quiz(course_level.id, "level", course_level.questions, final) }}
+    {% if final %}<div class="course-actions"><a href="{{ link(course.project_url) }}">Final project</a><a href="{{ link(course.completion_url) }}">Completion summary</a></div>{% endif %}
   </article>
 </div>
 {% endblock %}

@@ -8,5 +8,10 @@
   <p class="result" aria-live="polite" id="result">{{ cases|length }} case studies</p>
   <div class="grid catalog">{% for c in cases %}{{ case_card(c,link) }}{% endfor %}</div>
   <div id="no-results" hidden><p>No case studies match these filters.</p><button class="reset" type="button">Clear filters</button></div>
-  {% else %}{% for t in tracks %}{{ track_row(t,link) }}{% endfor %}{% endif %}
+  {% else %}
+  <a class="track-row" href="{{ link('cource/kubernetes-course/index.html') }}"><span class="track-code">Course</span><div><h3>Kubernetes from the kitchen</h3><p>Learn from your first container to production troubleshooting, with diagrams, labs, and quizzes.</p></div><span class="module-count">9 levels</span></a>
+  {% for t in tracks if not t.url.startswith('learning-paths/kubernetes-') %}{{ track_row(t,link) }}{% endfor %}
+  <h2 class="reference-heading">Kubernetes reference</h2>
+  {% for t in tracks if t.url.startswith('learning-paths/kubernetes-') %}{{ track_row(t,link) }}{% endfor %}
+  {% endif %}
 </div>{% endblock %}

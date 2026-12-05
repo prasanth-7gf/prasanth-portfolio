@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What is the SLO in the example?",
+    "hint": "Look for the goal plus its time window.",
+    "options": [
+      {
+        "label": "992 successful orders in the sample",
+        "feedback": "This is one observed count."
+      },
+      {
+        "label": "99.5% of eligible orders accepted over 30 days",
+        "feedback": "This statement sets a target and window."
+      }
+    ],
+    "answer": 1,
+    "explanation": "This statement sets a target and window."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Can healthy Pods coexist with a missed order SLO?",
+    "hint": "Customers experience the entire request path.",
+    "options": [
+      {
+        "label": "False",
+        "feedback": "Other paths and dependencies can still fail."
+      },
+      {
+        "label": "True",
+        "feedback": "A healthy Pod does not prove each request succeeded."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A healthy Pod does not prove each request succeeded."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command runs the worked calculation?",
+    "hint": "It is a local Python script.",
+    "options": [
+      {
+        "label": "python3 pizza-slo.py",
+        "feedback": "Python runs the calculator."
+      },
+      {
+        "label": "kubectl apply -f pizza-slo.py",
+        "feedback": "The file is not a Kubernetes manifest."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Python runs the calculator."
+  },
+  {
+    "type": "choice",
+    "prompt": "How many bad orders does 99.5% allow out of 1,000?",
+    "hint": "The allowance is 0.5% of attempts.",
+    "options": [
+      {
+        "label": "5",
+        "feedback": "0.005 times 1,000 equals 5."
+      },
+      {
+        "label": "50",
+        "feedback": "Fifty would be a 5% allowance."
+      }
+    ],
+    "answer": 0,
+    "explanation": "0.005 times 1,000 equals 5."
+  },
+  {
+    "type": "order",
+    "prompt": "Put an SLO into use.",
+    "hint": "Define the result before comparing it.",
+    "steps": [
+      "Define good and eligible events",
+      "Set a target and window",
+      "Measure outcomes",
+      "Compare misses with the budget"
+    ],
+    "explanation": "The calculation depends on a clear definition."
+  }
+]

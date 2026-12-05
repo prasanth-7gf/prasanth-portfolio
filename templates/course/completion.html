@@ -1,0 +1,24 @@
+{% extends "course/layout.html" %}
+{% block course_main %}
+<article class="course-article course-certificate" data-course-summary>
+  <header class="course-lesson-head">
+    <p class="course-label">Kubernetes course</p>
+    <h1>Course completion summary</h1>
+    <p data-summary-status role="status">Finish the lessons, pass the level tests, and check off the final project to complete the course.</p>
+  </header>
+  <section class="course-panel" aria-label="Completion requirements">
+    <ul class="course-certificate-stats">
+      <li data-summary-lessons>0 of {{ course.count }} lessons complete</li>
+      <li data-summary-tests>0 of {{ course.levels|length }} level tests passed</li>
+      <li data-summary-project>0 of {{ project.checklist|length }} project checks complete</li>
+    </ul>
+    <script type="application/json" data-summary-criteria>{{ criteria|tojson }}</script>
+    <p>This summary reflects progress saved in this browser.</p>
+    <button type="button" class="course-button" data-summary-print hidden>Print summary</button>
+  </section>
+  <div class="course-actions">
+    <a href="{{ link(course.url) }}">Review course progress</a>
+    <a href="{{ link(course.project_url) }}">Open the final project</a>
+  </div>
+</article>
+{% endblock %}

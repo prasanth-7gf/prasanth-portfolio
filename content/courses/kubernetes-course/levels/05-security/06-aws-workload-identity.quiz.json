@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which policy controls whether this workload may assume the AWS role?",
+    "hint": "Look for the supplier guest list.",
+    "options": [
+      {
+        "label": "IAM trust policy",
+        "feedback": "Trust checks who can assume the role."
+      },
+      {
+        "label": "IAM permissions policy",
+        "feedback": "Permissions control calls made using the role."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Trust checks who can assume the role."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Will the annotation alone give a Minikube Pod AWS credentials?",
+    "hint": "Ask whether the local cluster is a trusted EKS issuer.",
+    "options": [
+      {
+        "label": "False",
+        "feedback": "The example does not set up an EKS issuer, role or trust."
+      },
+      {
+        "label": "True",
+        "feedback": "An annotation is only metadata in this lab."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The example does not set up an EKS issuer, role or trust."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command displays the ServiceAccount’s role annotation?",
+    "hint": "Read the identity object as YAML.",
+    "options": [
+      {
+        "label": "kubectl -n pizza-aws get sa menu-import -o yaml",
+        "feedback": "The annotation lives on the account’s metadata."
+      },
+      {
+        "label": "kubectl -n pizza-aws get secret menu-import",
+        "feedback": "A Secret does not carry this account annotation."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The annotation lives on the account’s metadata."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which subject matches this account?",
+    "hint": "Join the namespace and name after the standard prefix.",
+    "options": [
+      {
+        "label": "system:serviceaccount:default:menu-import",
+        "feedback": "The namespace in the subject must match exactly."
+      },
+      {
+        "label": "system:serviceaccount:pizza-aws:menu-import",
+        "feedback": "The account lives in pizza-aws."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The account lives in pizza-aws.",
+    "code": "kind: ServiceAccount\nmetadata: {name: menu-import, namespace: pizza-aws}"
+  },
+  {
+    "type": "order",
+    "prompt": "Order calls using IRSA.",
+    "hint": "The workload needs proof before asking for any supplier file.",
+    "steps": [
+      "Pod presents its token",
+      "AWS checks the role trust",
+      "AWS issues temporary credentials",
+      "App reads the allowed object"
+    ],
+    "explanation": "Trust is evaluated before the app receives credentials for AWS calls."
+  }
+]

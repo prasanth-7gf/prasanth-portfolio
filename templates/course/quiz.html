@@ -1,7 +1,7 @@
-{% macro quiz(id, kind, questions) %}
-<section class="course-panel course-quiz" aria-labelledby="quiz-title" data-quiz data-quiz-id="{{ id }}" data-quiz-kind="{{ kind }}">
+{% macro quiz(id, kind, questions, final=false) %}
+<section class="course-panel course-quiz" aria-labelledby="quiz-title" data-quiz data-quiz-id="{{ id }}" data-quiz-kind="{{ kind }}"{% if final %} data-quiz-final{% endif %}>
   <h2 id="quiz-title">{{ "Level test" if kind == "level" else "Check your understanding" }}</h2>
-  <p>{{ questions|length }} questions{% if kind == "level" %} · 70% to unlock the next badge{% endif %}</p>
+  <p>{{ questions|length }} questions{% if kind == "level" %} · 70% to unlock the {{ "final" if final else "next level" }} badge{% endif %}</p>
   <script type="application/json" data-quiz-questions>{{ questions|tojson }}</script>
   <noscript><p>Turn on JavaScript to answer the quiz and see your score.</p></noscript>
   <div data-quiz-body></div>

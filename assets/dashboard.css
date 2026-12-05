@@ -102,3 +102,5 @@ footer div { display: flex; flex-wrap: wrap; gap: 1rem; }
   .page-heading h1 { font-size: clamp(2.5rem,10vw,3.3rem); }
   footer { flex-direction: column; }
 }
+
+.reference-heading { margin-block: 1.75rem .75rem; }

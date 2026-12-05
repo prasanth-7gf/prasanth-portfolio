@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pizza-model}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: pizza-model}}
+  template:
+    metadata: {labels: {app: pizza-model}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: model
+          image: python:3.12-alpine
+          command: ["python", "/app/pizza-model.py"]
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /health, port: http}}
+          volumeMounts:
+            - {name: code, mountPath: /app, readOnly: true}
+      volumes:
+        - name: code
+          configMap: {name: pizza-model-code}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pizza-model}
+spec:
+  selector: {app: pizza-model}
+  ports:
+    - {port: 8080, targetPort: http}

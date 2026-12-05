@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What is inference?",
+    "hint": "Use the existing recipe on an order you have not seen.",
+    "options": [
+      {
+        "label": "Apply a model to new input",
+        "feedback": "Inference makes predictions."
+      },
+      {
+        "label": "Train a new version from past data",
+        "feedback": "Training changes the learned model."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Inference makes predictions."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does a Ready model server guarantee useful predictions?",
+    "hint": "A working counter can display a poor estimate.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Readiness checks serving state."
+      },
+      {
+        "label": "False",
+        "feedback": "Quality depends on how well predictions match outcomes."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Quality depends on how well predictions match outcomes."
+  },
+  {
+    "type": "command",
+    "prompt": "What request makes a prediction for two queued orders?",
+    "hint": "Call the prediction path with a number.",
+    "options": [
+      {
+        "label": "curl \"http://127.0.0.1:8092/predict?queue=2\"",
+        "feedback": "The prediction route uses the queue input."
+      },
+      {
+        "label": "curl \"http://127.0.0.1:8092/health\"",
+        "feedback": "The readiness route does not predict."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The prediction route uses the queue input."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which field helps compare performance after switching models?",
+    "hint": "Label each reply by the recipe it used.",
+    "options": [
+      {
+        "label": "Personal identity of the customer",
+        "feedback": "Identity is not needed for this comparison."
+      },
+      {
+        "label": "model version",
+        "feedback": "Version ties a measurement to deployed weights."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Version ties a measurement to deployed weights.",
+    "code": "minutes: 13.0\nmodel: demo-v1"
+  },
+  {
+    "type": "order",
+    "prompt": "Order an inference request.",
+    "hint": "Check inputs before calculating.",
+    "steps": [
+      "Load the selected model",
+      "Validate the request",
+      "Run the prediction",
+      "Return a value and version"
+    ],
+    "explanation": "The version helps connect the result to the exact deployed model."
+  }
+]

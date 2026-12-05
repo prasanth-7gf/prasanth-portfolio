@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: pizza-mqtt}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: broker-config, namespace: pizza-mqtt}
+data:
+  mosquitto.conf: |
+    listener 1883
+    allow_anonymous true
+    persistence false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: broker, namespace: pizza-mqtt}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: pizza-broker}}
+  template:
+    metadata: {labels: {app: pizza-broker}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: broker
+          image: eclipse-mosquitto:2
+          readinessProbe: {tcpSocket: {port: 1883}}
+          volumeMounts:
+            - {name: config, mountPath: /mosquitto/config, readOnly: true}
+      volumes:
+        - name: config
+          configMap: {name: broker-config}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: broker, namespace: pizza-mqtt}
+spec:
+  selector: {app: pizza-broker}
+  ports:
+    - {port: 1883, targetPort: 1883}

@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What tells Kubernetes how many devices a node has available for Pods?",
+    "hint": "Look for special equipment registration.",
+    "options": [
+      {
+        "label": "A Service name including GPU",
+        "feedback": "A Service does not advertise hardware."
+      },
+      {
+        "label": "Device plugin advertising a resource",
+        "feedback": "The plugin supplies device capacity to Kubernetes."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The plugin supplies device capacity to Kubernetes."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Can a Pod starting with this limit install its own physical GPU?",
+    "hint": "The equipment belongs to the station.",
+    "options": [
+      {
+        "label": "False",
+        "feedback": "The cluster must be equipped first."
+      },
+      {
+        "label": "True",
+        "feedback": "A request cannot create hardware."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The cluster must be equipped first."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command surfaces the missing GPU scheduling reason?",
+    "hint": "Inspect events on the waiting Pod.",
+    "options": [
+      {
+        "label": "kubectl logs pizza-gpu",
+        "feedback": "The container has not started."
+      },
+      {
+        "label": "kubectl describe pod pizza-gpu",
+        "feedback": "Describe includes FailedScheduling events."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Describe includes FailedScheduling events."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What quantity does this Pod request for placement?",
+    "hint": "A GPU limit alone also supplies a request.",
+    "options": [
+      {
+        "label": "One GPU",
+        "feedback": "The limit supplies the corresponding request."
+      },
+      {
+        "label": "No GPU until requests is added",
+        "feedback": "Placement uses the GPU quantity in this spec."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The limit supplies the corresponding request.",
+    "code": "limits: {nvidia.com/gpu: 1}"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a GPU workload setup.",
+    "hint": "Prepare the special station first.",
+    "steps": [
+      "Provide the hardware and driver",
+      "Advertise devices with a plugin",
+      "Schedule a matching Pod",
+      "Verify the program sees the device"
+    ],
+    "explanation": "Each step depends on the earlier configuration."
+  }
+]

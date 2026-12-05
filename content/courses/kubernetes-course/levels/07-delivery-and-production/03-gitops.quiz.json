@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What is the manual scale-down called in this lab?",
+    "hint": "It changes the roster without changing the approved plan.",
+    "options": [
+      {
+        "label": "A new Git revision",
+        "feedback": "The source did not change."
+      },
+      {
+        "label": "Drift",
+        "feedback": "Live and desired state differ."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Live and desired state differ."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Are auto-sync and deleting removed objects the same switch?",
+    "hint": "One moves toward the plan. The other removes objects.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Sync can be enabled without pruning."
+      },
+      {
+        "label": "False",
+        "feedback": "Review each policy explicitly."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Review each policy explicitly."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command previews differences against this file?",
+    "hint": "Ask for a comparison without applying the file.",
+    "options": [
+      {
+        "label": "kubectl scale deploy/pizza-plan --replicas=1",
+        "feedback": "Scale would modify live state."
+      },
+      {
+        "label": "kubectl diff -f pizza-plan.yaml",
+        "feedback": "Diff shows the live and proposed change."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Diff shows the live and proposed change."
+  },
+  {
+    "type": "yaml",
+    "prompt": "The file says two and live state says one. What should reconciliation restore?",
+    "hint": "Use the reviewed replica count.",
+    "options": [
+      {
+        "label": "2",
+        "feedback": "The source sets the desired count."
+      },
+      {
+        "label": "1",
+        "feedback": "One is the local drift."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The source sets the desired count.",
+    "code": "spec:\n  replicas: 2"
+  },
+  {
+    "type": "order",
+    "prompt": "Order a GitOps change.",
+    "hint": "Review the source before running it.",
+    "steps": [
+      "Review and merge a Git change",
+      "Controller reads the revision",
+      "Reconcile the cluster",
+      "Verify health"
+    ],
+    "explanation": "Automation does not replace verification."
+  }
+]

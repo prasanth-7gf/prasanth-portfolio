@@ -1,0 +1,16 @@
+rule_files: [pizza-alerts.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'pizza_orders_total{outcome="error"}'
+        values: '0+12x10'
+      - series: 'pizza_orders_total{outcome="ok"}'
+        values: '0+108x10'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: PizzaErrorRatioHigh
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations:
+              summary: "More than 5% of pizza orders failed at sufficient traffic"

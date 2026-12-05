@@ -8,8 +8,8 @@
     <p>For beginners and engineers who want to explain how each piece works.</p>
     <ul class="course-stats" aria-label="Course outline">
       <li><strong>{{ course.levels|length }}</strong> levels</li>
-      <li><strong>{{ course.count }}</strong> planned lessons</li>
-      <li><strong>{{ (course.minutes / 60)|round|int }} hours</strong> planned lesson time</li>
+      <li><strong>{{ course.count }}</strong> lessons</li>
+      <li><strong>{{ (course.minutes / 60)|round|int }} hours</strong> of lessons</li>
     </ul>
   </div>
   <aside class="course-resume" aria-labelledby="course-resume-heading">
@@ -21,7 +21,7 @@
     <p class="course-muted">Progress is saved in this browser.</p>
     <details data-course-reset hidden>
       <summary>Reset progress</summary>
-      <p>This clears your lesson progress and quiz scores here.</p>
+      <p>This clears lesson progress, quiz scores, and project checks in this browser.</p>
       <button type="button" class="course-button" data-confirm-reset>Clear course progress</button>
       <button type="button" class="course-button" data-cancel-reset>Cancel</button>
     </details>
@@ -32,7 +32,7 @@
 <div class="course-library">
   <div>
     <h2>The route through the restaurant</h2>
-    <p>{{ course.available }} {{ 'lesson' if course.available == 1 else 'lessons' }} available. Start with Foundations or open the Pods sample from Level 1.</p>
+    <p>Start with Foundations or choose a level below.</p>
     <ol class="course-route" aria-label="Jump to a level">
       {% for level in course.levels %}
       <li><a href="#{{ level.id }}" title="{{ level.title }}">{{ level.number }}<span>{{ level.title }}</span></a></li>
@@ -44,7 +44,9 @@
       <input type="search" data-course-search placeholder="Try Pods, YAML, or EKS">
     </label>
     <a href="{{ link(course.glossary_url) }}">Pizza glossary</a>
-    <a href="{{ link('learning-paths/kubernetes-delivery/command-reference/index.html') }}">kubectl command reference</a>
+    <a href="{{ link(course.cheat_url) }}">kubectl cheat sheet</a>
+    <a href="{{ link(course.project_url) }}">Final project</a>
+    <a href="{{ link(course.completion_url) }}">Completion summary</a>
   </div>
 </div>
 <p data-course-search-status role="status" hidden></p>
@@ -79,6 +81,7 @@
       {% else %}<span>Level test planned</span>{% endif %}
       <span data-level-score="{{ level.id }}">{% if level.quiz_url %}No score yet{% endif %}</span>
       <span class="course-status" {% if level.number %}data-level-badge="level-{{ level.number - 1 }}"{% endif %}>{% if level.number %}Badge locked{% else %}Starting level{% endif %}</span>
+      {% if loop.last %}<span class="course-status" data-level-badge="{{ level.id }}" data-final-badge>Final badge locked</span>{% endif %}
     </div>
   </section>
   {% endfor %}

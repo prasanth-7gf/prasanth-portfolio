@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pizza-route}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: pizza-route}}
+  template:
+    metadata: {labels: {app: pizza-route}}
+    spec:
+      containers:
+        - {name: web, image: "nginx:1.28-alpine"}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pizza-route}
+spec:
+  selector: {app: pizza-route-typo}
+  ports:
+    - {port: 80, targetPort: 80}

@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which target describes up to 15 minutes of lost writes?",
+    "hint": "Think of the last point you can return to.",
+    "options": [
+      {
+        "label": "RTO",
+        "feedback": "RTO is about service restoration."
+      },
+      {
+        "label": "RPO",
+        "feedback": "RPO describes tolerable lost data in time units."
+      }
+    ],
+    "answer": 1,
+    "explanation": "RPO describes tolerable lost data in time units."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Is a working restore proven by a successful backup job?",
+    "hint": "Test the saved ledger in a clean branch.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "The backup may be incomplete or unavailable when needed."
+      },
+      {
+        "label": "False",
+        "feedback": "A restore needs validation."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A restore needs validation."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command checks the restored value in the lab?",
+    "hint": "Read the copied order count.",
+    "options": [
+      {
+        "label": "kubectl get pods",
+        "feedback": "Pod status cannot prove the record was restored."
+      },
+      {
+        "label": "kubectl get cm pizza-ledger-restored -o jsonpath=\"{.data.orders}\"",
+        "feedback": "The JSONPath returns the saved field."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The JSONPath returns the saved field."
+  },
+  {
+    "type": "choice",
+    "prompt": "Why keep recoverable versions separate from live replicas?",
+    "hint": "Consider a deletion copied across branches.",
+    "options": [
+      {
+        "label": "A replica may copy the bad change",
+        "feedback": "History allows recovery before a bad event."
+      },
+      {
+        "label": "A replica is guaranteed to store yesterday’s state",
+        "feedback": "Normal replication follows the latest current state."
+      }
+    ],
+    "answer": 0,
+    "explanation": "History allows recovery before a bad event."
+  },
+  {
+    "type": "order",
+    "prompt": "Order a recovery drill.",
+    "hint": "Keep something to restore before simulating loss.",
+    "steps": [
+      "Make a backup and note its point",
+      "Simulate loss in practice",
+      "Restore in a clean area",
+      "Verify data and time"
+    ],
+    "explanation": "The test measures both RPO and RTO evidence."
+  }
+]

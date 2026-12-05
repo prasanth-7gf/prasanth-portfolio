@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What can a scanner report?",
+    "hint": "Think of checking ingredients against a recall list.",
+    "options": [
+      {
+        "label": "Known vulnerabilities in packages it recognizes",
+        "feedback": "The database and package inspection cover known findings."
+      },
+      {
+        "label": "Every programming bug in the image",
+        "feedback": "A package scan does not test every program path."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The database and package inspection cover known findings."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Can a tag point to new content after a scan?",
+    "hint": "A name can be moved to a new kit.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "A digest is the stable content identifier."
+      },
+      {
+        "label": "False",
+        "feedback": "Tags can be reassigned in many registries."
+      }
+    ],
+    "answer": 0,
+    "explanation": "A digest is the stable content identifier."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command scans the public image without starting a container?",
+    "hint": "Tell the tool to inspect an image.",
+    "options": [
+      {
+        "label": "trivy image --scanners vuln busybox:1.37.0",
+        "feedback": "Trivy inspects the image contents."
+      },
+      {
+        "label": "docker run busybox:1.37.0 id",
+        "feedback": "Docker run starts a program."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Trivy inspects the image contents."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What should replace the moving tag when deploying the checked image?",
+    "hint": "Use its fingerprint.",
+    "options": [
+      {
+        "label": "An image digest",
+        "feedback": "The digest identifies exact content."
+      },
+      {
+        "label": "A Deployment name",
+        "feedback": "A Deployment name says nothing about image contents."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The digest identifies exact content.",
+    "code": "image: example.org/pizza:latest"
+  },
+  {
+    "type": "order",
+    "prompt": "Put a release check in order.",
+    "hint": "You need the package before scanning it.",
+    "steps": [
+      "Build and identify the image",
+      "Scan the exact content",
+      "Decide whether it meets policy",
+      "Deploy the approved digest"
+    ],
+    "explanation": "Tie the release decision to the scanned content."
+  }
+]

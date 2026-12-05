@@ -1,0 +1,206 @@
+[
+  {
+    "type": "choice",
+    "prompt": "The same app needs different replica counts across environments. What captures a small edit to plain YAML?",
+    "hint": "Start with a base and change only the difference.",
+    "options": [
+      {
+        "label": "Kustomize overlay",
+        "feedback": "An overlay adjusts existing resource definitions."
+      },
+      {
+        "label": "CustomResourceDefinition",
+        "feedback": "A CRD introduces a new type."
+      }
+    ],
+    "answer": 0,
+    "explanation": "An overlay adjusts existing resource definitions."
+  },
+  {
+    "type": "choice",
+    "prompt": "Argo reports the source matches live settings. What remains?",
+    "hint": "A matching plan can still run badly.",
+    "options": [
+      {
+        "label": "Verify health and check a request",
+        "feedback": "Sync and application health are separate checks."
+      },
+      {
+        "label": "Assume every user request succeeds",
+        "feedback": "Matching manifests do not prove application behaviour."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Sync and application health are separate checks."
+  },
+  {
+    "type": "choice",
+    "prompt": "You need to send a small controlled share to the new version. Which plan fits?",
+    "hint": "Test a few orders at the trial counter.",
+    "options": [
+      {
+        "label": "Canary with a supported traffic router",
+        "feedback": "A controlled canary limits exposure."
+      },
+      {
+        "label": "Scale the old version down before testing",
+        "feedback": "Reducing old capacity can interrupt users."
+      }
+    ],
+    "answer": 0,
+    "explanation": "A controlled canary limits exposure."
+  },
+  {
+    "type": "choice",
+    "prompt": "After a zone outage your service restarts but recent orders are missing. Which target measures their acceptable age?",
+    "hint": "The question is how far back the restored records go.",
+    "options": [
+      {
+        "label": "RPO",
+        "feedback": "RPO is about tolerable loss."
+      },
+      {
+        "label": "RTO",
+        "feedback": "RTO measures time to restore service."
+      }
+    ],
+    "answer": 0,
+    "explanation": "RPO is about tolerable loss."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows past release revisions?",
+    "hint": "Read the kitchen’s release record.",
+    "options": [
+      {
+        "label": "helm template pizza-helm ./pizza-chart",
+        "feedback": "Template renders the chart locally."
+      },
+      {
+        "label": "helm history pizza-helm",
+        "feedback": "History reads release revisions."
+      }
+    ],
+    "answer": 1,
+    "explanation": "History reads release revisions."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command previews the overlay without sending it to the API?",
+    "hint": "Select the overlay folder.",
+    "options": [
+      {
+        "label": "kubectl apply -k pizza-kustom/practice",
+        "feedback": "Apply can change resources."
+      },
+      {
+        "label": "kubectl kustomize pizza-kustom/practice",
+        "feedback": "Kustomize prints the output."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Kustomize prints the output."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command previews differences against this file?",
+    "hint": "Ask for a comparison without applying the file.",
+    "options": [
+      {
+        "label": "kubectl scale deploy/pizza-plan --replicas=1",
+        "feedback": "Scale would modify live state."
+      },
+      {
+        "label": "kubectl diff -f pizza-plan.yaml",
+        "feedback": "Diff shows the live and proposed change."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Diff shows the live and proposed change."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command checks what the active Service currently serves?",
+    "hint": "Call it from the same cluster network.",
+    "options": [
+      {
+        "label": "kubectl exec pizza-release-check -- wget -qO- http://pizza-release",
+        "feedback": "The request goes through the active Service route."
+      },
+      {
+        "label": "kubectl logs pizza-release-check",
+        "feedback": "The sleeping client does not log the Service response."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The request goes through the active Service route."
+  },
+  {
+    "type": "command",
+    "prompt": "What waits for the type to be ready?",
+    "hint": "Wait on the definition’s condition.",
+    "options": [
+      {
+        "label": "kubectl wait --for=condition=Established crd/bakes.pizza.training",
+        "feedback": "Established shows the CRD was accepted."
+      },
+      {
+        "label": "kubectl logs bake/lunch",
+        "feedback": "Logs needs a workload container."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Established shows the CRD was accepted."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command adds a column showing the zone label?",
+    "hint": "Ask for the node’s label in output.",
+    "options": [
+      {
+        "label": "kubectl get svc -o wide",
+        "feedback": "Services do not show node zone labels."
+      },
+      {
+        "label": "kubectl get nodes -L topology.kubernetes.io/zone",
+        "feedback": "-L prints the selected label on nodes."
+      }
+    ],
+    "answer": 1,
+    "explanation": "-L prints the selected label on nodes."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows the namespace quota’s Used and Hard values?",
+    "hint": "Describe the capacity guard.",
+    "options": [
+      {
+        "label": "kubectl get nodes",
+        "feedback": "Node output does not show namespace budget use."
+      },
+      {
+        "label": "kubectl -n pizza-budget describe resourcequota counter-budget",
+        "feedback": "Describe lists the tracked quantities."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Describe lists the tracked quantities."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command checks the restored value in the lab?",
+    "hint": "Read the copied order count.",
+    "options": [
+      {
+        "label": "kubectl get pods",
+        "feedback": "Pod status cannot prove the record was restored."
+      },
+      {
+        "label": "kubectl get cm pizza-ledger-restored -o jsonpath=\"{.data.orders}\"",
+        "feedback": "The JSONPath returns the saved field."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The JSONPath returns the saved field."
+  }
+]

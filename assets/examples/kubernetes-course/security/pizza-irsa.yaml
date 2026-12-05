@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: pizza-aws}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: menu-import
+  namespace: pizza-aws
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/pizza-menu-reader

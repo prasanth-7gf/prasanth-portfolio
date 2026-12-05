@@ -1,7 +1,8 @@
 (() => {
   const key = 'portfolio.kubernetes-course.v1';
-  const empty = () => ({ started: [], completed: [], last: null, scores: { lesson: {}, level: {} } });
+  const empty = () => ({ started: [], completed: [], last: null, project: [], scores: { lesson: {}, level: {} } });
   const safeId = (id) => typeof id === 'string' && /^level-\d+(?:-[a-z0-9-]+)?$/.test(id);
+  const safeProjectKey = (key) => typeof key === 'string' && /^[a-z][a-z0-9-]*$/.test(key);
   let canSave = true;
 
   function decode(raw) {
@@ -12,6 +13,7 @@
       if (Array.isArray(source[field])) next[field] = [...new Set(source[field].filter(safeId))];
     }
     next.last = safeId(source.last) ? source.last : null;
+    if (Array.isArray(source.project)) next.project = [...new Set(source.project.filter(safeProjectKey))];
     for (const kind of ['lesson', 'level']) {
       for (const [id, score] of Object.entries(source.scores?.[kind] ?? {})) {
         if (safeId(id) && Number.isInteger(score?.correct) && Number.isInteger(score?.total)
@@ -70,6 +72,14 @@
         if (!current.started.includes(id)) current.started.push(id);
         if (!current.completed.includes(id)) current.completed.push(id);
         current.last = id;
+      });
+    },
+    projectDone(id) { return data.project.includes(id); },
+    setProjectItem(id, checked) {
+      if (!safeProjectKey(id)) return;
+      change((current) => {
+        if (checked && !current.project.includes(id)) current.project.push(id);
+        if (!checked) current.project = current.project.filter((key) => key !== id);
       });
     },
     score(kind, id) { return data.scores[kind][id]; },

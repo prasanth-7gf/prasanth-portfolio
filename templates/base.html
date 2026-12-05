@@ -25,7 +25,7 @@
     <div class="nav-item">
       <a class="nav-link" {% if section == label %}aria-current="{{ 'page' if url == path else 'location' }}"{% endif %} href="{{ link(path) }}">{{ label }}</a>
       <button class="disclose" aria-expanded="false" aria-controls="menu-{{ loop.index }}" aria-label="Show {{ label|lower }} menu"><i></i></button>
-      <div class="dropdown" id="menu-{{ loop.index }}" hidden><a class="all-link" href="{{ link(path) }}">All {{ label|lower }}</a>{% for item in entries %}<a href="{{ link(item.url) }}">{{ item.title }}</a>{% endfor %}</div>
+      <div class="dropdown" id="menu-{{ loop.index }}" hidden><a class="all-link" href="{{ link(path) }}">All {{ label|lower }}</a>{% if label == 'Learning paths' %}<a href="{{ link('cource/kubernetes-course/index.html') }}">Kubernetes course</a>{% endif %}{% for item in entries %}<a href="{{ link(item.url) }}">{{ item.title }}</a>{% endfor %}</div>
     </div>
     {% endfor %}
   </nav>

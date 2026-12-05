@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: pizza-rbac}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: menu-reader, namespace: pizza-rbac}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: read-trays, namespace: pizza-rbac}
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: menu-reader, namespace: pizza-rbac}
+subjects:
+  - {kind: ServiceAccount, name: menu-reader, namespace: pizza-rbac}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: read-trays}

@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What joins a counter entry and an oven entry?",
+    "hint": "Read the shared ticket number.",
+    "options": [
+      {
+        "label": "Pod name",
+        "feedback": "The apps have different Pod names."
+      },
+      {
+        "label": "Trace ID",
+        "feedback": "The ID follows the request."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The ID follows the request."
+  },
+  {
+    "type": "choice",
+    "prompt": "Which is one timed operation?",
+    "hint": "Think of just the oven step.",
+    "options": [
+      {
+        "label": "Trace",
+        "feedback": "A trace may contain multiple operations."
+      },
+      {
+        "label": "Span",
+        "feedback": "A span is a timed operation."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A span is a timed operation."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command reads the oven’s timing lines?",
+    "hint": "Ask for the program’s notes.",
+    "options": [
+      {
+        "label": "kubectl logs pizza-oven",
+        "feedback": "The oven process printed the timings."
+      },
+      {
+        "label": "kubectl describe service pizza-oven",
+        "feedback": "Service details do not include app logs."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The oven process printed the timings."
+  },
+  {
+    "type": "yaml",
+    "prompt": "What should you preserve in the outgoing request?",
+    "hint": "Track the same ticket through the kitchen.",
+    "options": [
+      {
+        "label": "Only the counter Pod IP",
+        "feedback": "A Pod IP cannot identify one request."
+      },
+      {
+        "label": "The original trace ID",
+        "feedback": "Preserving context connects the two hops."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Preserving context connects the two hops.",
+    "code": "headers:\n  X-Trace-Id: order-42"
+  },
+  {
+    "type": "order",
+    "prompt": "Follow the simulated ticket.",
+    "hint": "The front counter handles the incoming request first.",
+    "steps": [
+      "Receive the request at the counter",
+      "Forward the trace ID to the oven",
+      "Record the oven’s timed work",
+      "Compare both entries by trace ID"
+    ],
+    "explanation": "The same ticket crosses both stations."
+  }
+]

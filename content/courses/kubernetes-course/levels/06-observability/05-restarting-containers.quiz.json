@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What does CrashLoopBackOff prove?",
+    "hint": "Read only what the retry state tells you.",
+    "options": [
+      {
+        "label": "The image name is wrong",
+        "feedback": "Image pull errors stop the container from starting."
+      },
+      {
+        "label": "Kubernetes is delaying a retry after repeated exits",
+        "feedback": "The container has been starting and failing."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The container has been starting and failing."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does exit code 137 alone identify an OOM kill?",
+    "hint": "A process can receive the same signal for more than one reason.",
+    "options": [
+      {
+        "label": "False",
+        "feedback": "Use last state and memory evidence too."
+      },
+      {
+        "label": "True",
+        "feedback": "A signal alone is insufficient."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Use last state and memory evidence too."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows the last terminated process’s logs?",
+    "hint": "Ask for the earlier container instance.",
+    "options": [
+      {
+        "label": "kubectl logs pizza-crash --since=1m",
+        "feedback": "Since filters output from the selected instance by time."
+      },
+      {
+        "label": "kubectl logs pizza-crash --previous",
+        "feedback": "Previous selects the previous instance."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Previous selects the previous instance."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which field is the memory ceiling in this example?",
+    "hint": "Find the maximum, not the reservation.",
+    "options": [
+      {
+        "label": "32Mi under limits",
+        "feedback": "The memory limit constrains the process."
+      },
+      {
+        "label": "10m under requests",
+        "feedback": "10m describes requested CPU."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The memory limit constrains the process.",
+    "code": "requests: {cpu: 10m}\nlimits: {memory: 32Mi}"
+  },
+  {
+    "type": "order",
+    "prompt": "Order the restart playbook.",
+    "hint": "Start with evidence before changing anything.",
+    "steps": [
+      "Check restart count and last state",
+      "Read previous logs or memory evidence",
+      "Repair the cause",
+      "Verify readiness and restart count"
+    ],
+    "explanation": "The evidence determines which repair to choose."
+  }
+]

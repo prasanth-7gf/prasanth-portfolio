@@ -1,0 +1,83 @@
+[
+  {
+    "type": "choice",
+    "prompt": "Which control caps requested CPU in one namespace?",
+    "hint": "Look for the section capacity guard.",
+    "options": [
+      {
+        "label": "ResourceQuota",
+        "feedback": "The quota tracks declared requests."
+      },
+      {
+        "label": "IAM trust policy",
+        "feedback": "Trust says who can assume a role."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The quota tracks declared requests."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Does a quota cover load balancer and network charges?",
+    "hint": "Those are service charges in the cloud bill.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Cloud costs need their own measurement."
+      },
+      {
+        "label": "False",
+        "feedback": "The quota does not calculate those bills."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The quota does not calculate those bills."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command shows the namespace quota’s Used and Hard values?",
+    "hint": "Describe the capacity guard.",
+    "options": [
+      {
+        "label": "kubectl get nodes",
+        "feedback": "Node output does not show namespace budget use."
+      },
+      {
+        "label": "kubectl -n pizza-budget describe resourcequota counter-budget",
+        "feedback": "Describe lists the tracked quantities."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Describe lists the tracked quantities."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Can three Pods requesting 100m each fit this quota?",
+    "hint": "Compare 300m with the maximum.",
+    "options": [
+      {
+        "label": "Yes",
+        "feedback": "The third would exceed the total."
+      },
+      {
+        "label": "No",
+        "feedback": "300m exceeds 250m."
+      }
+    ],
+    "answer": 1,
+    "explanation": "300m exceeds 250m.",
+    "code": "hard: {requests.cpu: \"250m\"}"
+  },
+  {
+    "type": "order",
+    "prompt": "Review production cost safely.",
+    "hint": "Measure before changing capacity.",
+    "steps": [
+      "Measure usage and billing by workload",
+      "Compare requests with actual load",
+      "Adjust and test headroom",
+      "Verify performance and bill"
+    ],
+    "explanation": "This protects both cost and reliability."
+  }
+]

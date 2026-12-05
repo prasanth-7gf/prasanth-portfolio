@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pizza-stable
+  labels:
+    app: pizza-release
+    version: stable
+spec:
+  containers:
+  - name: server
+    image: busybox:1.37.0
+    command:
+    - sh
+    - -c
+    - echo stable > /tmp/index.html; exec httpd -f -p 8080 -h /tmp
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pizza-stable
+spec:
+  selector:
+    app: pizza-release
+    version: stable
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pizza-trial
+  labels:
+    app: pizza-release
+    version: trial
+spec:
+  containers:
+  - name: server
+    image: busybox:1.37.0
+    command:
+    - sh
+    - -c
+    - echo trial > /tmp/index.html; exec httpd -f -p 8080 -h /tmp
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pizza-trial
+spec:
+  selector:
+    app: pizza-release
+    version: trial
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pizza-release
+spec:
+  selector:
+    app: pizza-release
+    version: stable
+  ports:
+  - port: 80
+    targetPort: 8080

@@ -1,0 +1,200 @@
+[
+  {
+    "type": "choice",
+    "prompt": "A workload only reads Pod names. Which grant fits?",
+    "hint": "List the trays in one section.",
+    "options": [
+      {
+        "label": "list on Pods in its namespace",
+        "feedback": "The narrow grant matches the job."
+      },
+      {
+        "label": "Cluster administrator",
+        "feedback": "Administrator access grants unrelated powers."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The narrow grant matches the job."
+  },
+  {
+    "type": "choice",
+    "prompt": "A worker needs no Kubernetes API. What do you change?",
+    "hint": "Keep the badge but remove its mounted proof.",
+    "options": [
+      {
+        "label": "Grant the default account access to Secrets",
+        "feedback": "The new grant creates unnecessary access."
+      },
+      {
+        "label": "Disable the automatic ServiceAccount token mount",
+        "feedback": "The app can run without the automatic credential file."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The app can run without the automatic credential file."
+  },
+  {
+    "type": "choice",
+    "prompt": "A test passed with a client dry run but the API rejects it. Why?",
+    "hint": "Where does the safety inspector work?",
+    "options": [
+      {
+        "label": "The API server enforces admission rules",
+        "feedback": "A client dry run skipped the API admission check."
+      },
+      {
+        "label": "The scheduler applies a dry-run policy",
+        "feedback": "The scheduler works on accepted Pods."
+      }
+    ],
+    "answer": 0,
+    "explanation": "A client dry run skipped the API admission check."
+  },
+  {
+    "type": "choice",
+    "prompt": "A supplier accepts old and new codes. When should the old one stop?",
+    "hint": "Make sure customers reached the new code.",
+    "options": [
+      {
+        "label": "As soon as the Secret is edited",
+        "feedback": "An edit alone does not update every client."
+      },
+      {
+        "label": "After verifying the clients have moved",
+        "feedback": "This avoids breaking slow clients."
+      }
+    ],
+    "answer": 1,
+    "explanation": "This avoids breaking slow clients."
+  },
+  {
+    "type": "command",
+    "prompt": "Which check tests permission to read one Pod?",
+    "hint": "Use the verb for reading a named object.",
+    "options": [
+      {
+        "label": "kubectl auth can-i create pods",
+        "feedback": "Create asks about making a new object."
+      },
+      {
+        "label": "kubectl auth can-i get pod/menu",
+        "feedback": "Get reads one object."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Get reads one object."
+  },
+  {
+    "type": "command",
+    "prompt": "Which check safely verifies a token file is there?",
+    "hint": "Look for a command that returns file status.",
+    "options": [
+      {
+        "label": "test -f /var/run/secrets/kubernetes.io/serviceaccount/token",
+        "feedback": "The test command verifies the file exists."
+      },
+      {
+        "label": "echo /var/run/secrets/kubernetes.io/serviceaccount/token",
+        "feedback": "Echo only prints the path."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The test command verifies the file exists."
+  },
+  {
+    "type": "command",
+    "prompt": "Which option checks namespace admission without saving the Pod?",
+    "hint": "The check lives at the API server.",
+    "options": [
+      {
+        "label": "--dry-run=client",
+        "feedback": "The client does not run the server’s checks."
+      },
+      {
+        "label": "--dry-run=server",
+        "feedback": "The API server runs admission for this request."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The API server runs admission for this request."
+  },
+  {
+    "type": "command",
+    "prompt": "Which operation replaces a Deployment’s Pods to reload their environment?",
+    "hint": "Ask the shift manager to start a new set.",
+    "options": [
+      {
+        "label": "kubectl get secret pizza-note",
+        "feedback": "Get reads the resource and does not restart Pods."
+      },
+      {
+        "label": "kubectl rollout restart deployment/pizza-notes",
+        "feedback": "A rollout restart creates replacement Pods."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A rollout restart creates replacement Pods."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command scans the public image without starting a container?",
+    "hint": "Tell the tool to inspect an image.",
+    "options": [
+      {
+        "label": "trivy image --scanners vuln busybox:1.37.0",
+        "feedback": "Trivy inspects the image contents."
+      },
+      {
+        "label": "docker run busybox:1.37.0 id",
+        "feedback": "Docker run starts a program."
+      }
+    ],
+    "answer": 0,
+    "explanation": "Trivy inspects the image contents."
+  },
+  {
+    "type": "command",
+    "prompt": "Which command displays the ServiceAccount’s role annotation?",
+    "hint": "Read the identity object as YAML.",
+    "options": [
+      {
+        "label": "kubectl -n pizza-aws get sa menu-import -o yaml",
+        "feedback": "The annotation lives on the account’s metadata."
+      },
+      {
+        "label": "kubectl -n pizza-aws get secret menu-import",
+        "feedback": "A Secret does not carry this account annotation."
+      }
+    ],
+    "answer": 0,
+    "explanation": "The annotation lives on the account’s metadata."
+  },
+  {
+    "type": "choice",
+    "prompt": "The registry tag moved after scanning. What identifies the approved build?",
+    "hint": "Find the fingerprint.",
+    "options": [
+      {
+        "label": "The scanned digest",
+        "feedback": "A digest identifies content."
+      },
+      {
+        "label": "The original repository name",
+        "feedback": "A repository can hold many builds."
+      }
+    ],
+    "answer": 0,
+    "explanation": "A digest identifies content."
+  },
+  {
+    "type": "order",
+    "prompt": "An importer uses an AWS pass. Order the checks.",
+    "hint": "Set who may enter before asking what they may read.",
+    "steps": [
+      "Match trust to the intended ServiceAccount",
+      "Grant access to one AWS object",
+      "Verify with the workload identity"
+    ],
+    "explanation": "Trust and permission both need to match the workload."
+  }
+]

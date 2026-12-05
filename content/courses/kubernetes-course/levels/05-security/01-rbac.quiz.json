@@ -1,0 +1,82 @@
+[
+  {
+    "type": "choice",
+    "prompt": "What links permission rules to a staff badge?",
+    "hint": "Look for the signed assignment.",
+    "options": [
+      {
+        "label": "Role",
+        "feedback": "A Role lists rules and does not assign them."
+      },
+      {
+        "label": "RoleBinding",
+        "feedback": "A binding gives the named identity the listed rules."
+      }
+    ],
+    "answer": 1,
+    "explanation": "A binding gives the named identity the listed rules."
+  },
+  {
+    "type": "boolean",
+    "prompt": "Can one RoleBinding grant a namespaced permission in every namespace?",
+    "hint": "Ask how far the assignment travels.",
+    "options": [
+      {
+        "label": "True",
+        "feedback": "Cluster-wide grants require a different binding."
+      },
+      {
+        "label": "False",
+        "feedback": "Its namespaced grants stay within its own namespace."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Its namespaced grants stay within its own namespace."
+  },
+  {
+    "type": "command",
+    "prompt": "Which check tests permission to read one Pod?",
+    "hint": "Use the verb for reading a named object.",
+    "options": [
+      {
+        "label": "kubectl auth can-i create pods",
+        "feedback": "Create asks about making a new object."
+      },
+      {
+        "label": "kubectl auth can-i get pod/menu",
+        "feedback": "Get reads one object."
+      }
+    ],
+    "answer": 1,
+    "explanation": "Get reads one object."
+  },
+  {
+    "type": "yaml",
+    "prompt": "Which verb must be added to allow listing Pods?",
+    "hint": "Listing and reading a single object are separate checks.",
+    "options": [
+      {
+        "label": "watch",
+        "feedback": "Watch reports changes and does not grant list."
+      },
+      {
+        "label": "list",
+        "feedback": "The list verb allows a collection read."
+      }
+    ],
+    "answer": 1,
+    "explanation": "The list verb allows a collection read.",
+    "code": "resources: [\"pods\"]\nverbs: [\"get\"]"
+  },
+  {
+    "type": "order",
+    "prompt": "Put the permission workflow in order.",
+    "hint": "Write the permission list first.",
+    "steps": [
+      "Define allowed actions",
+      "Bind the Role to a badge",
+      "Check the badge’s access"
+    ],
+    "explanation": "The binding takes its permissions from the Role."
+  }
+]

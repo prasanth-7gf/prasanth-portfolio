@@ -78,9 +78,11 @@
       </nav>
       <div class="course-actions">
         {% if course_level.quiz_url and lesson.number == course_level.lessons|length %}<a href="{{ link(course_level.quiz_url) }}">Take the Level {{ course_level.number }} test</a>{% endif %}
+        {% if course_level.number == 6 %}<a href="{{ link(course.cheat_url) }}">kubectl cheat sheet</a>{% endif %}
+        {% if not next_lesson %}<a href="{{ link(course.project_url) }}">Final project</a>{% endif %}
         <a href="{{ link(course.url) }}">All lessons</a>
         <a href="{{ link(data.reference.url) }}">Reference · {{ data.reference.title }}</a>
-        <a href="{{ data.docs }}">Official Kubernetes docs</a>
+        <a href="{{ data.docs }}">Official documentation</a>
       </div>
     </footer>
   </article>
